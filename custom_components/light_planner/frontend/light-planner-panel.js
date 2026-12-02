@@ -1953,8 +1953,7 @@ class LightPlannerPanel extends HTMLElement {
     const switches = this._onlySwitches(row);
     const lookDecides = bar.look.mode !== "off" && bar.look.mode !== "unchanged";
     const action = lookDecides ? ICONS.at_start[bar.at_start] : ICONS.look[bar.look.mode];
-    let label = scene ? this._t("scene_bar") : this._lookLabel(bar.look);
-    if (switches && lookDecides) label = this._t("on");
+    const label = this._barLabel(row, bar);
     const content = [
       length >= 40 ? icon(ICONS.start[bar.start.type]) : null,
       length >= 90 && !scene && !(switches && lookDecides) ? icon(action) : null,
@@ -1970,6 +1969,8 @@ class LightPlannerPanel extends HTMLElement {
 
   _barLabel(row, bar) {
     if (this._onlyScenes(row)) return this._t("scene_bar");
+    const lookDecides = bar.look.mode !== "off" && bar.look.mode !== "unchanged";
+    if (this._onlySwitches(row) && lookDecides) return this._t("on");
     return this._lookLabel(bar.look);
   }
 
