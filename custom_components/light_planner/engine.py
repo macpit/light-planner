@@ -66,6 +66,7 @@ _OWN_CONTEXT_TIME = timedelta(minutes=1)
 _BRIGHTNESS_TOLERANCE = 8
 _KELVIN_TOLERANCE = 150
 _RGB_TOLERANCE = 25
+_COLOR_MODES = ("hs", "xy", "rgb", "rgbw", "rgbww")
 _MANUAL_KEPT = timedelta(hours=24)
 # Plain on/off entities. They join only when picked themselves or through their device:
 # an area or label would otherwise pull in pumps and heaters along with the lamps.
@@ -112,7 +113,10 @@ def _snapshot(hass: HomeAssistant, entity_id: str) -> dict[str, Any] | None:
         attributes = state.attributes
         if attributes.get("brightness") is not None:
             data["brightness"] = attributes["brightness"]
-        if attributes.get("color_mode") == "color_temp":
+        effect = attributes.get("effect")
+        if effect not in (None, "off") and effect in (attributes.get("effect_list") or []):
+            data["effect"] = effect
+        elif attributes.get("color_mode") == "color_temp":
             data["color_temp_kelvin"] = attributes.get("color_temp_kelvin")
         elif attributes.get("rgb_color") is not None:
             data["rgb_color"] = list(attributes["rgb_color"])
@@ -261,9 +265,12 @@ class Engine:
 
         Switches count only when picked themselves or through a picked device.
         """
-        target = {key: value for key, value in row.target.items() if key != "exclude"}
+        return self.lights_of_target(row.target)
+
+    def lights_of_target(self, target_with_exclude: Mapping[str, Any]) -> list[str]:
+        target = {key: value for key, value in target_with_exclude.items() if key != "exclude"}
         picked = {key: value for key, value in target.items() if key in ("entity_id", "device_id")}
-        excluded = self._resolve(row.target.get("exclude", {}))
+        excluded = self._resolve(target_with_exclude.get("exclude", {}))
         lights = {e for e in self._resolve(target) if e.startswith("light.")}
         switches = {
             e for e in self._resolve(picked) if e.split(".")[0] in SWITCH_DOMAINS
@@ -273,6 +280,42 @@ class Engine:
     def _resolve(self, target: Mapping[str, Any]) -> set[str]:
         selected = async_extract_referenced_entity_ids(self.hass, TargetSelection(target))
         return selected.referenced | selected.indirectly_referenced
+
+    def capabilities(self, target: Mapping[str, Any]) -> dict[str, Any] | None:
+        """What the lights of a target can show, so the panel offers only that.
+
+        None when nothing is known yet (no light, or none reporting its modes):
+        the panel then offers everything, as before.
+        """
+        white = color = brightness = False
+        effects: dict[str, None] = {}
+        known = 0
+        for entity_id in self.lights_of_target(target):
+            state = self.hass.states.get(entity_id)
+            if state is None or state.domain != "light":
+                continue
+            modes = state.attributes.get("supported_color_modes")
+            if not modes:
+                continue
+            known += 1
+            white = white or "color_temp" in modes
+            color = color or any(mode in _COLOR_MODES for mode in modes)
+            brightness = brightness or any(mode != "onoff" for mode in modes)
+            effects.update(
+                dict.fromkeys(
+                    effect
+                    for effect in state.attributes.get("effect_list") or []
+                    if effect != "off"
+                )
+            )
+        if not known:
+            return None
+        return {
+            "white": white,
+            "color": color,
+            "brightness": brightness,
+            "effects": list(effects),
+        }
 
     def _scene_entities(self, row: Row) -> list[str]:
         result: dict[str, None] = {}
@@ -534,7 +577,14 @@ class Engine:
         if only_if_on and not self.hass.states.is_state(entity_id, STATE_ON):
             return
         look = action.service_data() if domain == "light" else {}
+        if "effect" in look and not self._knows_effect(entity_id, look["effect"]):
+            # A row may reach lights without this effect: they just turn on.
+            del look["effect"]
         await self._call(domain, "turn_on", {"entity_id": entity_id, **look})
+
+    def _knows_effect(self, entity_id: str, effect: str) -> bool:
+        state = self.hass.states.get(entity_id)
+        return state is not None and effect in (state.attributes.get("effect_list") or [])
 
     async def _activate_scene(self, row: Row) -> None:
         self._note_command(self._scene_entities(row))

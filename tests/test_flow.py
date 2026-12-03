@@ -130,6 +130,7 @@ def test_complete_flow_has_no_reason() -> None:
         (flow(row(bar(start_block={"type": "time"}))), "Pick a start time."),
         (flow(row(bar(start_block={"type": "sun_elevation"}))), "Enter a sun elevation."),
         (flow(row(bar(end_block={"type": "time"}))), "Pick an end time."),
+        (flow(row(bar(look={"mode": "effect"}))), "Pick an effect."),
     ],
 )
 def test_incomplete_flows(data: dict[str, Any], reason: str) -> None:
@@ -218,3 +219,14 @@ def test_rows_stored_by_older_versions_are_upgraded(
 ) -> None:
     raw = {"id": "f", "name": "F", "days": [0], "rows": [{"id": "r", "target": old, "bars": []}]}
     assert FLOW_SCHEMA(upgrade_flow(raw))["rows"][0]["target"] == new
+
+
+def test_effect_look_sends_the_effect_and_brightness() -> None:
+    data = flow(row(bar(look={"mode": "effect", "effect": "1 Candy Cane", "brightness": 60})))
+    look = data["rows"][0]["bars"][0]["look"]
+    assert Look.from_dict(look).service_data() == {"effect": "1 Candy Cane", "brightness_pct": 60}
+    assert flow_incomplete_reason(data) is None
+
+
+def test_looks_stored_before_effects_still_load() -> None:
+    assert Look.from_dict({"mode": "white", "kelvin": 2200, "rgb": [1, 2, 3], "brightness": None}).effect is None

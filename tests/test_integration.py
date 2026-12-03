@@ -1253,3 +1253,76 @@ async def test_ticks_go_on_after_a_catch_up(hass, client, freezer, on, off) -> N
     await restart(hass, freezer, local(18, 30))
     await to(hass, freezer, local(23))
     assert "light.a" in calls(off)
+
+
+TWINKLY = {
+    "supported_color_modes": ["rgb"],
+    "effect_list": ["off", "0 Rotor", "1 Candy Cane"],
+}
+
+
+async def capabilities(client, target: dict[str, Any]) -> Any:
+    await client.send_json_auto_id({"type": f"{DOMAIN}/capabilities", "target": target})
+    result = await client.receive_json()
+    assert result["success"], result
+    return result["result"]
+
+
+async def test_capabilities_follow_the_lights_of_a_target(hass, client) -> None:
+    hass.states.async_set("light.a", "on", TWINKLY)
+    hass.states.async_set("light.b", "on", {"supported_color_modes": ["color_temp", "hs"]})
+    hass.states.async_set("light.c", "on", {"supported_color_modes": ["onoff"]})
+    assert await capabilities(client, {"entity_id": ["light.a"]}) == {
+        "white": False,
+        "color": True,
+        "brightness": True,
+        "effects": ["0 Rotor", "1 Candy Cane"],
+    }
+    assert await capabilities(client, {"entity_id": ["light.a", "light.b"]}) == {
+        "white": True,
+        "color": True,
+        "brightness": True,
+        "effects": ["0 Rotor", "1 Candy Cane"],
+    }
+    assert await capabilities(client, {"entity_id": ["light.c"]}) == {
+        "white": False,
+        "color": False,
+        "brightness": False,
+        "effects": [],
+    }
+    assert (
+        await capabilities(client, {"entity_id": ["light.a", "light.b"], "exclude": {"entity_id": ["light.a"]}})
+    )["effects"] == []
+
+
+async def test_capabilities_unknown_without_reported_modes(hass, client) -> None:
+    assert await capabilities(client, {"entity_id": ["light.a"]}) is None
+    assert await capabilities(client, {"entity_id": ["light.missing"]}) is None
+
+
+async def test_effect_goes_only_to_lights_that_have_it(hass, client, freezer, on) -> None:
+    hass.states.async_set("light.a", "on", TWINKLY)
+    hass.states.async_set("light.b", "on", {"supported_color_modes": ["hs"]})
+    await save(
+        client,
+        flow(
+            targets=[{"type": "light", "id": "light.a"}, {"type": "light", "id": "light.b"}],
+            look={"mode": "effect", "effect": "1 Candy Cane", "brightness": 70},
+        ),
+    )
+    await to(hass, freezer, local(18))
+    assert calls(on) == {
+        "light.a": {"effect": "1 Candy Cane", "brightness_pct": 70},
+        "light.b": {"brightness_pct": 70},
+    }
+
+
+async def test_restore_brings_back_a_running_effect(hass, client, freezer, on) -> None:
+    hass.states.async_set(
+        "light.a", "on", {**TWINKLY, "brightness": 90, "effect": "0 Rotor", "rgb_color": [1, 2, 3]}
+    )
+    await save(client, flow(at_end="restore"))
+    await to(hass, freezer, local(18))
+    on.clear()
+    await to(hass, freezer, local(23))
+    assert calls(on) == {"light.a": {"brightness": 90, "effect": "0 Rotor"}}

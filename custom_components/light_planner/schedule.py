@@ -29,7 +29,7 @@ def _time(value: Any) -> str:
 
 _LOOK = vol.Schema(
     {
-        vol.Required("mode"): vol.In(("keep", "white", "color", "off", "unchanged")),
+        vol.Required("mode"): vol.In(("keep", "white", "color", "effect", "off", "unchanged")),
         vol.Optional("kelvin", default=2700): vol.All(int, vol.Range(1000, 10000)),
         vol.Optional("rgb", default=[255, 255, 255]): vol.All(
             [vol.All(int, vol.Range(0, 255))], vol.Length(3, 3)
@@ -37,6 +37,7 @@ _LOOK = vol.Schema(
         vol.Optional("brightness", default=None): vol.Any(
             None, vol.All(int, vol.Range(1, 100))
         ),
+        vol.Optional("effect", default=None): vol.Any(None, str),
     }
 )
 
@@ -119,6 +120,8 @@ def _bar_incomplete(bar: Mapping[str, Any]) -> str | None:
         return "Pick an end time."
     if start["type"] == "time" and end["type"] == "time" and start["time"] == end["time"]:
         return "Start and end can't be the same time."
+    if bar["look"]["mode"] == "effect" and not bar["look"]["effect"]:
+        return "Pick an effect."
     return None
 
 
@@ -176,10 +179,17 @@ class Look:
     kelvin: int = 2700
     rgb: tuple[int, int, int] = (255, 255, 255)
     brightness: int | None = None
+    effect: str | None = None
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> Look:
-        return cls(data["mode"], data["kelvin"], tuple(data["rgb"]), data["brightness"])
+        return cls(
+            data["mode"],
+            data["kelvin"],
+            tuple(data["rgb"]),
+            data["brightness"],
+            data.get("effect"),
+        )
 
     def service_data(self) -> dict[str, Any]:
         result: dict[str, Any] = {}
@@ -187,6 +197,8 @@ class Look:
             result["color_temp_kelvin"] = self.kelvin
         elif self.mode == "color":
             result["rgb_color"] = list(self.rgb)
+        elif self.mode == "effect" and self.effect:
+            result["effect"] = self.effect
         if self.brightness is not None:
             result["brightness_pct"] = self.brightness
         return result

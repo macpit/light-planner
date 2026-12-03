@@ -25,6 +25,7 @@ def async_setup(hass: HomeAssistant) -> None:
         ws_preview,
         ws_apply_now,
         ws_clear_manual,
+        ws_capabilities,
     ):
         websocket_api.async_register_command(hass, command)
 
@@ -155,3 +156,13 @@ def ws_preview(hass: HomeAssistant, connection: Any, msg: dict[str, Any]) -> Non
         connection.send_error(msg["id"], "invalid", "Pick a time.")
         return
     connection.send_result(msg["id"], _engine(hass).preview(flows, msg["weekday"], clock))
+
+
+@websocket_api.websocket_command(
+    {vol.Required("type"): f"{DOMAIN}/capabilities", vol.Required("target"): dict}
+)
+@websocket_api.require_admin
+@callback
+def ws_capabilities(hass: HomeAssistant, connection: Any, msg: dict[str, Any]) -> None:
+    """What a row's lights can show: white, color, brightness and their effects."""
+    connection.send_result(msg["id"], _engine(hass).capabilities(msg["target"]))

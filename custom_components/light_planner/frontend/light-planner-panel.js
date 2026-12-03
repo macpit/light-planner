@@ -114,9 +114,13 @@ const I18N = {
     "look_mode.keep": "Keep color",
     "look_mode.white": "White",
     "look_mode.color": "Color",
+    "look_mode.effect": "Effect",
     "look_mode.off": "Off",
     "look_mode.unchanged": "Leave alone",
     set_brightness: "Set brightness",
+    effect: "Effect",
+    pick_effect: "Pick an effect",
+    no_effects: "These lights offer no effects. Effects saved in the light's own app show up here.",
     brightness: "Brightness",
     temperature: "Temperature",
     color: "Color",
@@ -290,9 +294,13 @@ const I18N = {
     "look_mode.keep": "Farbe beibehalten",
     "look_mode.white": "Weiß",
     "look_mode.color": "Farbe",
+    "look_mode.effect": "Effekt",
     "look_mode.off": "Aus",
     "look_mode.unchanged": "Nicht anfassen",
     set_brightness: "Helligkeit setzen",
+    effect: "Effekt",
+    pick_effect: "Effekt wählen",
+    no_effects: "Diese Lichter bieten keine Effekte an. Effekte, die in der App des Lichts gespeichert sind, erscheinen hier.",
     brightness: "Helligkeit",
     temperature: "Farbtemperatur",
     color: "Farbe",
@@ -355,6 +363,7 @@ const I18N = {
     "err.Pick a start time.": "Wähle eine Startzeit.",
     "err.Enter a sun elevation.": "Gib eine Sonnenhöhe ein.",
     "err.Pick an end time.": "Wähle eine Endzeit.",
+    "err.Pick an effect.": "Wähle einen Effekt.",
     "err.Start and end can't be the same time.": "Start und Ende dürfen nicht gleich sein.",
     "err.Give this flow a name.": "Gib diesem Flow einen Namen.",
     "err.Pick at least one day.": "Wähle mindestens einen Tag.",
@@ -610,8 +619,11 @@ function whiteName(kelvin) {
   return kelvin < 5000 ? "white.neutral" : "white.cool";
 }
 
+const EFFECT_PAINT = "linear-gradient(90deg,#ff5a5a,#ffb347,#ffe066,#6ddc8b,#5ab4ff,#b18cff)";
+
 function lookColors(look) {
   if (look.mode === "keep") return ["var(--secondary-background-color)", "var(--primary-text-color)"];
+  if (look.mode === "effect") return [EFFECT_PAINT, "#1a1a1a"];
   const rgb = look.mode === "white" ? kelvinToRgb(look.kelvin) : look.rgb;
   const luminance = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
   return [`rgb(${rgb.join(",")})`, luminance > 0.55 ? "#1a1a1a" : "#ffffff"];
@@ -816,7 +828,10 @@ class LightPlannerPanel extends HTMLElement {
     if (look.mode === "keep") {
       return percent === null ? this._t("s.look_on") : this._t("s.look_on_percent", { percent });
     }
-    const name = this._t(look.mode === "white" ? whiteName(look.kelvin) : hueName(look.rgb));
+    const name =
+      look.mode === "effect"
+        ? look.effect || this._t("look_mode.effect")
+        : this._t(look.mode === "white" ? whiteName(look.kelvin) : hueName(look.rgb));
     return percent === null
       ? this._t("s.look_named", { look: name })
       : this._t("s.look_named_percent", { look: name, percent });
@@ -2213,7 +2228,10 @@ class LightPlannerPanel extends HTMLElement {
       ),
       ...(scene
         ? [h("p", { class: "hint" }, this._t("scene_activates"))]
-        : [h("div", { class: "sec" }, this._t("look")), this._lookEditor(bar, switches)]),
+        : [
+            h("div", { class: "sec" }, this._t("look")),
+            this._lookEditor(bar, switches, switches ? null : this._capabilities(row)),
+          ]),
       ...(switches ? [h("p", { class: "hint" }, this._t("switch_hint"))] : []),
       h(
         "div",
@@ -2375,16 +2393,39 @@ class LightPlannerPanel extends HTMLElement {
     return fields;
   }
 
-  _lookEditor(bar, switches = false) {
+  // What the row's lights can show, asked from Home Assistant and kept for a short while.
+  // undefined: still asking; null: unknown, so everything is offered as before.
+  _capabilities(row) {
+    const key = JSON.stringify(row.target ?? {});
+    this._caps ??= new Map();
+    const cached = this._caps.get(key);
+    if (cached && Date.now() - cached.at < 30000) return cached.value;
+    if (!cached?.pending) {
+      this._caps.set(key, { ...cached, pending: true });
+      this._hass
+        .callWS({ type: "light_planner/capabilities", target: row.target ?? {} })
+        .catch(() => null)
+        .then((value) => {
+          this._caps.set(key, { value, at: Date.now() });
+          if (JSON.stringify(value) !== JSON.stringify(cached?.value)) this._renderDetail();
+        });
+    }
+    return cached?.value;
+  }
+
+  _lookEditor(bar, switches = false, caps = null) {
     const look = bar.look;
     const body = h("div", { class: "look" });
     const draw = () => {
-      const children = [this._lookModes(look, switches)];
+      const children = [this._lookModes(look, switches, caps)];
       if (!switches && look.mode !== "off" && look.mode !== "unchanged") {
-        if (look.mode !== "keep") children.push(this._swatches(look, draw));
+        if (look.mode === "white" || look.mode === "color") children.push(this._swatches(look, draw, caps));
         if (look.mode === "white") children.push(this._temperatureField(look));
         if (look.mode === "color") children.push(this._colorWheel(look));
-        children.push(...this._brightnessFields(look, draw));
+        if (look.mode === "effect") children.push(this._effectField(look, caps));
+        if (!caps || caps.brightness || look.brightness !== null) {
+          children.push(...this._brightnessFields(look, draw));
+        }
       }
       body.replaceChildren(...children);
     };
@@ -2392,8 +2433,31 @@ class LightPlannerPanel extends HTMLElement {
     return body;
   }
 
-  _lookModes(look, switches = false) {
-    const modes = switches ? ["keep", "off", "unchanged"] : ["keep", "white", "color", "off", "unchanged"];
+  // Only what the lights can show; a mode already chosen stays visible so it can be changed.
+  _lookModesFor(look, caps) {
+    const can = {
+      white: !caps || caps.white,
+      color: !caps || caps.color,
+      effect: !!caps && caps.effects.length > 0,
+    };
+    return ["keep", "white", "color", "effect", "off", "unchanged"].filter(
+      (mode) => (can[mode] ?? true) || look.mode === mode
+    );
+  }
+
+  _effectField(look, caps) {
+    const effects = [...(caps?.effects ?? [])];
+    if (look.effect && !effects.includes(look.effect)) effects.push(look.effect);
+    if (!effects.length) return h("p", { class: "hint" }, this._t("no_effects"));
+    const options = [["", this._t("pick_effect")], ...effects.map((effect) => [effect, effect])];
+    return this._select_(this._t("effect"), look.effect ?? "", options, (value) => {
+      look.effect = value || null;
+      this._changed();
+    });
+  }
+
+  _lookModes(look, switches = false, caps = null) {
+    const modes = switches ? ["keep", "off", "unchanged"] : this._lookModesFor(look, caps);
     const lit = (mode) => mode !== "off" && mode !== "unchanged";
     return h(
       "div",
@@ -2406,6 +2470,7 @@ class LightPlannerPanel extends HTMLElement {
             onclick: () => {
               look.mode = mode;
               if (switches && mode === "keep") look.brightness = null;
+              if (mode === "effect" && !look.effect && caps?.effects.length === 1) look.effect = caps.effects[0];
               this._renderDetail();
               this._changed();
             },
@@ -2416,11 +2481,12 @@ class LightPlannerPanel extends HTMLElement {
     );
   }
 
-  _swatches(look, draw) {
+  _swatches(look, draw, caps = null) {
+    const shown = PRESETS.filter(([, preset]) => !caps || caps[preset.mode] || preset.mode === look.mode);
     return h(
       "div",
       { class: "swatches" },
-      PRESETS.map(([key, preset]) => {
+      shown.map(([key, preset]) => {
         const [background] = lookColors({ ...newLook(), ...preset });
         return h("button", {
           "aria-label": this._t(key),
