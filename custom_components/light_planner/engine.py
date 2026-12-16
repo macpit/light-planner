@@ -318,10 +318,21 @@ class Engine:
         }
 
     def _scene_entities(self, row: Row) -> list[str]:
+        """Lights a scene names. End actions must not turn other domains on or off."""
         result: dict[str, None] = {}
         for scene in row.scenes:
-            if (state := self.hass.states.get(scene)) is not None:
-                result.update(dict.fromkeys(state.attributes.get("entity_id", [])))
+            if (state := self.hass.states.get(scene)) is None:
+                continue
+            listed = state.attributes.get("entity_id") or []
+            if isinstance(listed, str):
+                listed = (listed,)
+            result.update(
+                dict.fromkeys(
+                    entity_id
+                    for entity_id in listed
+                    if isinstance(entity_id, str) and entity_id.startswith("light.")
+                )
+            )
         return list(result)
 
     # Manual changes
@@ -561,6 +572,8 @@ class Engine:
             saved[light] = snapshot
 
     async def _restore(self, entity_id: str, snapshot: dict[str, Any]) -> None:
+        if not entity_id.startswith(_SWITCHABLE):
+            return
         domain = entity_id.split(".")[0]
         if snapshot["state"] == STATE_ON:
             await self._call(domain, "turn_on", {"entity_id": entity_id, **snapshot["data"]})
@@ -570,6 +583,8 @@ class Engine:
     # Switching
 
     async def _set(self, entity_id: str, action: Action, only_if_on: bool = False) -> None:
+        if not entity_id.startswith(_SWITCHABLE):
+            return
         domain = entity_id.split(".")[0]
         if action == OFF:
             await self._call(domain, "turn_off", {"entity_id": entity_id})
