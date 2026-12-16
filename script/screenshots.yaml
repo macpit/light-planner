@@ -1,0 +1,107 @@
+# Scene drawn for the README pictures. Sunset and sunrise follow the day the script runs.
+
+home:
+  name: Home
+  latitude: 39.7392
+  longitude: -104.9903
+  elevation: 1609
+  unit_system: metric
+  time_zone: America/Denver
+  currency: USD
+  country: US
+  language: en
+
+browser:
+  width: 1280
+  height: 1800
+  locale: en-US
+  color_scheme: dark
+
+# supports: what a light can do besides on and off (brightness, color_temp, hs).
+# The panel offers a slider only for what a row's lights support.
+lights:
+  - name: Porch
+    entity_id: light.porch
+    unique_id: porch
+    area: Outside
+    supports: [brightness, color_temp, hs]
+  - name: Kitchen Lights
+    entity_id: light.kitchen
+    unique_id: kitchen
+    area: Living room
+    supports: [brightness, color_temp]
+  - name: Sofa
+    entity_id: light.sofa
+    unique_id: sofa
+    area: Living room
+    supports: [brightness, color_temp]
+  - name: Reading lamp
+    entity_id: light.reading
+    unique_id: reading
+    area: Living room
+    supports: [brightness]
+  - name: Bed Light
+    entity_id: light.bed
+    unique_id: bed
+    area: Bedroom
+    supports: [brightness, color_temp, hs]
+
+# Quote clock times. Unquoted 22:00 is a number in YAML, not a time.
+flow:
+  id: evening
+  name: Evening
+  days: [0, 1, 2, 3, 4, 5, 6]
+  rows:
+    - id: living
+      area: Living room
+      exclude: [light.kitchen]
+      bars:
+        - id: living-0
+          start: sunset
+          end: "22:00"
+          look: {kelvin: 2200, brightness: 80}
+    - id: kitchen
+      entity_id: light.kitchen
+      bars:
+        - id: kitchen-0
+          start: "18:00"
+          end: "19:30"
+          look: {kelvin: 2200, brightness: 80}
+        - id: kitchen-1
+          start: "20:30"
+          end: "22:00"
+          look: {kelvin: 2200, brightness: 40}
+    - id: bed
+      entity_id: light.bed
+      bars:
+        - id: bed-0
+          start: "18:30"
+          end: "21:00"
+          look: {kelvin: 2200, brightness: 60}
+        - id: bed-1
+          start: "21:00"
+          end: "02:00"
+          look: {mode: color, rgb: [255, 30, 20], brightness: 15}
+    - id: porch
+      entity_id: light.porch
+      bars:
+        - id: porch-0
+          start: sunset
+          end: "23:00"
+          look: {mode: color, rgb: [255, 120, 20], brightness: 50}
+
+pictures:
+  editor:
+    file: editor.png
+    bar: Porch
+  target_picker:
+    file: target-picker.png
+    row: Living room
+  timeline:
+    file: timeline.gif
+    bar: living-0
+    dx: 160
+  simulation:
+    file: simulation.gif
+    from: 0.12
+    to: 0.78

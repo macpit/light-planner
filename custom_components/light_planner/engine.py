@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import asdict, replace
 from datetime import UTC, date, datetime, time, timedelta
 import logging
@@ -26,6 +26,7 @@ from homeassistant.core import (
     HomeAssistant,
     State,
     callback,
+    split_entity_id,
 )
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.event import async_track_point_in_utc_time
@@ -43,9 +44,9 @@ from .schedule import (
     Env,
     Event as PlanEvent,
     Flow,
-    Look,
     Row,
     active_bar,
+    day_events,
     day_segments,
     decide,
     events_between,
@@ -115,14 +116,18 @@ def _snapshot(hass: HomeAssistant, entity_id: str) -> dict[str, Any] | None:
     return {"state": state.state, "data": data, "at": dt_util.utcnow().isoformat()}
 
 
-@callback
-def _is_person(event_data: Mapping[str, Any]) -> bool:
-    return event_data["entity_id"].startswith("person.")
+def _of_domain(domain: str) -> Callable[[Mapping[str, Any]], bool]:
+    prefix = f"{domain}."
+
+    @callback
+    def matches(event_data: Mapping[str, Any]) -> bool:
+        return event_data["entity_id"].startswith(prefix)
+
+    return matches
 
 
-@callback
-def _is_light(event_data: Mapping[str, Any]) -> bool:
-    return event_data["entity_id"].startswith("light.")
+def _usable(*states: State | None) -> bool:
+    return all(state is not None and state.state not in _GONE for state in states)
 
 
 def _differs(old: Any, new: Any, tolerance: int) -> bool:
@@ -189,16 +194,12 @@ class Engine:
     def _arm(self, _hass: HomeAssistant) -> None:
         self._running = True
         self._home = self._current_home()
-        self._cancel.append(
-            self.hass.bus.async_listen(
-                EVENT_STATE_CHANGED, self._person_changed, event_filter=_is_person
+        for domain, handler in (("person", self._person_changed), ("light", self._light_changed)):
+            self._cancel.append(
+                self.hass.bus.async_listen(
+                    EVENT_STATE_CHANGED, handler, event_filter=_of_domain(domain)
+                )
             )
-        )
-        self._cancel.append(
-            self.hass.bus.async_listen(
-                EVENT_STATE_CHANGED, self._light_changed, event_filter=_is_light
-            )
-        )
         since = dt_util.parse_datetime(self.store.handled) if self.store.handled else None
         self._handled_until(dt_util.utcnow())
         self._plan()
@@ -284,14 +285,18 @@ class Engine:
             )
         return list(result)
 
+    def _entities_of(self, row: Row) -> tuple[str, ...]:
+        """Everything a row switches: its lights and what its scenes contain."""
+        return (*self.lights_of(row), *self._scene_entities(row))
+
     # Manual changes
 
     @callback
     def _light_changed(self, event: Event[EventStateChangedData]) -> None:
         old, new = event.data["old_state"], event.data["new_state"]
-        if old is None or new is None or old.state in _GONE or new.state in _GONE:
+        if not _usable(old, new) or not _really_changed(old, new):
             return
-        if not _really_changed(old, new) or not self._is_watched(new.entity_id):
+        if not self._is_watched(new.entity_id):
             return
         context = new.context
         now = dt_util.utcnow()
@@ -307,7 +312,7 @@ class Engine:
     def _is_watched(self, entity_id: str) -> bool:
         """Only flows with the setting need this; other lights may change as often as they like."""
         return any(
-            entity_id in (*self.lights_of(row), *self._scene_entities(row))
+            entity_id in self._entities_of(row)
             for flow in self.flows
             if flow.enabled and flow.respect_manual
             for row in flow.rows
@@ -334,7 +339,7 @@ class Engine:
         if not flow.respect_manual or run_start(flow, now, self.env) is not None:
             return
         for row in flow.rows:
-            for entity_id in (*self.lights_of(row), *self._scene_entities(row)):
+            for entity_id in self._entities_of(row):
                 if entity_id in self.store.manual and not self._kept_by_other_flow(flow, entity_id, now):
                     del self.store.manual[entity_id]
 
@@ -343,9 +348,8 @@ class Engine:
             if flow.id == ended.id or not flow.enabled or not flow.respect_manual:
                 continue
             for row in flow.rows:
-                if entity_id in (*self.lights_of(row), *self._scene_entities(row)):
-                    if active_bar(flow, row, now, self.env) is not None:
-                        return True
+                if entity_id in self._entities_of(row) and active_bar(flow, row, now, self.env):
+                    return True
         return False
 
     async def async_clear_manual(self, entity_id: str) -> None:
@@ -361,54 +365,25 @@ class Engine:
         }
 
     def _condition_met(self, flow: Flow) -> bool:
-        home = self._current_home()
-        match flow.condition:
-            case "anyone_home":
-                return any(home.values())
-            case "everyone_home":
-                return bool(home) and all(home.values())
-            case "nobody_home":
-                return not any(home.values())
-            case "person":
-                return home.get(flow.person, False)
-        return True
-
-    @staticmethod
-    def _became_true(flow: Flow, before: dict[str, bool], after: dict[str, bool]) -> bool:
-        match flow.condition:
-            case "everyone_home":
-                return bool(after) and all(after.values()) and not (before and all(before.values()))
-            case "nobody_home":
-                return any(before.values()) and not any(after.values())
-            case "person":
-                return not before.get(flow.person) and after.get(flow.person, False)
-        return not any(before.values()) and any(after.values())
-
-    @staticmethod
-    def _applies_on_change(flow: Flow) -> bool:
-        return flow.on_arrival == "apply" or flow.condition == "nobody_home"
+        return flow.present(self._current_home())
 
     async def _person_changed(self, event: Event[EventStateChangedData]) -> None:
-        old, new = event.data["old_state"], event.data["new_state"]
-        if old is None or new is None or old.state in _GONE or new.state in _GONE:
-            self._home = self._current_home()
-            return
         before, self._home = self._home, self._current_home()
-        if before == self._home:
+        if not _usable(event.data["old_state"], event.data["new_state"]) or before == self._home:
             return
         async with self._lock:
             now = dt_util.utcnow()
             triggered = {
                 flow.id
                 for flow in self.flows
-                if self._applies_on_change(flow) and self._became_true(flow, before, self._home)
+                if flow.reacts_to_presence and flow.arrival(before, self._home)
             }
             decisions = decide(
                 self.flows,
                 now,
                 self.env,
                 self.lights_of,
-                lambda f: self._condition_met(f) and self._applies_on_change(f),
+                lambda flow: flow.reacts_to_presence and self._condition_met(flow),
             )
             for light, decision in decisions.items():
                 if decision.flow.id in triggered and not self._is_manual(decision.flow, light, now):
@@ -479,9 +454,8 @@ class Engine:
         # Looked at just before the end: an own row ending at this moment still counts.
         before = event.moment - timedelta(microseconds=1)
         decisions = decide(self.flows, now, self.env, self.lights_of, self._condition_met)
-        saved = self.store.snapshots.get(flow.id, {})
-        snapshots = saved.pop(bar.id, {})
-        for light in (*self.lights_of(row), *self._scene_entities(row)):
+        snapshots = self.store.snapshots.get(flow.id, {}).pop(bar.id, {})
+        for light in self._entities_of(row):
             if bar.action != UNCHANGED and left_alone(flow, light, before, self.env):
                 continue
             decision = decisions.get(light)
@@ -495,16 +469,21 @@ class Engine:
                 continue
             elif bar.at_end == "turn_off":
                 await self._set(light, OFF)
-            elif bar.at_end == "restore" and light in snapshots:
-                await self._restore(light, snapshots[light])
+            elif bar.at_end == "restore" and light in snapshots and light.startswith("light."):
+                snapshot = snapshots[light]
+                on = snapshot["state"] == STATE_ON
+                await self._switch(light, "turn_on" if on else "turn_off", snapshot["data"] if on else {})
         self._forget_marks(flow, now)
 
     # Restoring
 
+    def _snapshots(self, flow_id: str, bar_id: str) -> dict[str, dict[str, Any]]:
+        return self.store.snapshots.setdefault(flow_id, {}).setdefault(bar_id, {})
+
     def _remember(self, flow: Flow, bar: Bar, entities: Iterable[str]) -> None:
         if bar.at_end != "restore":
             return
-        saved = self.store.snapshots.setdefault(flow.id, {}).setdefault(bar.id, {})
+        saved = self._snapshots(flow.id, bar.id)
         for entity_id in entities:
             if entity_id not in saved and (snapshot := _snapshot(self.hass, entity_id)):
                 saved[entity_id] = snapshot
@@ -515,37 +494,24 @@ class Engine:
         """Whoever restores next must restore the oldest state, not a bar's look."""
         if snapshot is None or decision.bar.at_end != "restore":
             return
-        saved = self.store.snapshots.setdefault(decision.flow.id, {})
-        saved = saved.setdefault(decision.bar.id, {})
+        saved = self._snapshots(decision.flow.id, decision.bar.id)
         if light not in saved or snapshot["at"] < saved[light]["at"]:
             saved[light] = snapshot
-
-    async def _restore(self, entity_id: str, snapshot: dict[str, Any]) -> None:
-        if not entity_id.startswith("light."):
-            return
-        domain = entity_id.split(".")[0]
-        if snapshot["state"] == STATE_ON:
-            await self._call(domain, "turn_on", {"entity_id": entity_id, **snapshot["data"]})
-        else:
-            await self._call(domain, "turn_off", {"entity_id": entity_id})
 
     # Switching
 
     async def _set(self, entity_id: str, action: Action, only_if_on: bool = False) -> None:
         if not entity_id.startswith("light."):
             return
-        domain = entity_id.split(".")[0]
         if action == OFF:
-            await self._call(domain, "turn_off", {"entity_id": entity_id})
-            return
-        if only_if_on and not self.hass.states.is_state(entity_id, STATE_ON):
-            return
-        await self._call(domain, "turn_on", {"entity_id": entity_id, **action.service_data()})
+            await self._switch(entity_id, "turn_off")
+        elif not only_if_on or self.hass.states.is_state(entity_id, STATE_ON):
+            await self._switch(entity_id, "turn_on", action.service_data())
 
     async def _activate_scene(self, row: Row) -> None:
         self._note_command(self._scene_entities(row))
         for scene in row.scenes:
-            await self._call("scene", "turn_on", {"entity_id": scene})
+            await self._switch(scene, "turn_on")
 
     def _note_command(self, entities: Iterable[str]) -> None:
         now = dt_util.utcnow()
@@ -562,15 +528,22 @@ class Engine:
         self._own_contexts[context.id] = now
         return context
 
-    async def _call(self, domain: str, service: str, data: dict[str, Any]) -> None:
+    async def _switch(
+        self, entity_id: str, service: str, data: Mapping[str, Any] | None = None
+    ) -> None:
         """One broken light must not stop the others."""
-        self._note_command([data["entity_id"]])
+        domain = split_entity_id(entity_id)[0]
+        self._note_command([entity_id])
         try:
             await self.hass.services.async_call(
-                domain, service, data, blocking=True, context=self._own_context()
+                domain,
+                service,
+                {"entity_id": entity_id, **(data or {})},
+                blocking=True,
+                context=self._own_context(),
             )
         except (HomeAssistantError, ValueError) as err:
-            _LOGGER.warning("%s.%s failed for %s: %s", domain, service, data["entity_id"], err)
+            _LOGGER.warning("%s.%s failed for %s: %s", domain, service, entity_id, err)
 
     # Panel
 
@@ -629,16 +602,31 @@ class Engine:
             "lights": [
                 {**self._named(light), **self._describe(decisions.get(light))} for light in lights
             ],
+            "agenda": self._agenda(flows, day),
         }
+
+    def _agenda(self, flows: list[Flow], day: date) -> list[dict[str, Any]]:
+        """Every start and end of the day, whatever presence says; an end handed straight
+        to another time window says so, since its end action is skipped then."""
+        items = []
+        for event in day_events(flows, day, self.env):
+            item = {
+                "at": dt_util.as_local(event.moment).strftime("%H:%M"),
+                "kind": event.kind,
+                "flow": event.flow.id,
+                "row": event.row.id,
+                "bar": event.bar.id,
+            }
+            if event.kind == "end":
+                following = decide(flows, event.moment, self.env, self.lights_of)
+                item["handover"] = any(light in following for light in self.lights_of(event.row))
+            items.append(item)
+        return items
 
     def _manual_lights(self, flow: Flow) -> list[dict[str, str]]:
         """What this flow leaves alone right now, whatever day the preview shows."""
         now = dt_util.utcnow()
-        entities = dict.fromkeys(
-            entity_id
-            for row in flow.rows
-            for entity_id in (*self.lights_of(row), *self._scene_entities(row))
-        )
+        entities = dict.fromkeys(entity_id for row in flow.rows for entity_id in self._entities_of(row))
         return [
             {**self._named(entity_id), "at": self.store.manual[entity_id]}
             for entity_id in entities
@@ -671,11 +659,8 @@ class Engine:
         if decision is None:
             return {"flow": None, "row": None, "action": None}
         action = decision.action
-        result = {"kind": "off"} if action == OFF else {"kind": "look", **_look(action)}
+        if action == OFF:
+            result: dict[str, Any] = {"kind": "off"}
+        else:
+            result = {"kind": "look", **asdict(action), "rgb": list(action.rgb)}
         return {"flow": decision.flow.name, "row": decision.row.id, "action": result}
-
-
-def _look(look: Look) -> dict[str, Any]:
-    data = asdict(look)
-    data["rgb"] = list(look.rgb)
-    return data
