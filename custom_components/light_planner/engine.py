@@ -529,7 +529,7 @@ class Engine:
             saved[light] = snapshot
 
     async def _restore(self, entity_id: str, snapshot: dict[str, Any]) -> None:
-        if not entity_id.startswith("light."):
+        if not entity_id.startswith(_SWITCHABLE):
             return
         domain = entity_id.split(".")[0]
         if snapshot["state"] == STATE_ON:
@@ -540,7 +540,7 @@ class Engine:
     # Switching
 
     async def _set(self, entity_id: str, action: Action, only_if_on: bool = False) -> None:
-        if not entity_id.startswith("light."):
+        if not entity_id.startswith(_SWITCHABLE):
             return
         domain = entity_id.split(".")[0]
         if action == OFF:
