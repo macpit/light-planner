@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
 from homeassistant.components import frontend, panel_custom
@@ -16,6 +17,13 @@ from .engine import Engine
 from .store import PlannerStore
 
 _REGISTERED = f"{DOMAIN}_registered"
+_FRONTEND = Path(__file__).parent / "frontend"
+
+
+def _fingerprint() -> str:
+    """A short hash of the panel's code, so a browser never keeps an old copy after it changes."""
+    code = (_FRONTEND / f"{PANEL_COMPONENT}.js").read_bytes()
+    return hashlib.sha256(code).hexdigest()[:12]
 
 
 async def _async_register_panel(hass: HomeAssistant) -> None:
@@ -25,15 +33,16 @@ async def _async_register_panel(hass: HomeAssistant) -> None:
         hass.data[_REGISTERED] = True
         websocket_api.async_setup(hass)
         await hass.http.async_register_static_paths(
-            [StaticPathConfig(STATIC_URL, str(Path(__file__).parent / "frontend"), False)]
+            [StaticPathConfig(STATIC_URL, str(_FRONTEND), False)]
         )
+    fingerprint = await hass.async_add_executor_job(_fingerprint)
     await panel_custom.async_register_panel(
         hass,
         frontend_url_path=PANEL_PATH,
         webcomponent_name=PANEL_COMPONENT,
         sidebar_title="Light Planner",
         sidebar_icon="mdi:lightbulb-auto-outline",
-        module_url=f"{STATIC_URL}/{PANEL_COMPONENT}.js?v={integration.version}",
+        module_url=f"{STATIC_URL}/{PANEL_COMPONENT}.js?v={integration.version}-{fingerprint}",
         require_admin=True,
     )
 
