@@ -14,6 +14,9 @@ START_TYPES = ("time", "sunset", "sunrise", "sun_elevation")
 END_TYPES = ("time", "sunset", "sunrise")
 TARGET_KEYS = ("entity_id", "device_id", "area_id", "floor_id", "label_id")
 CONDITIONS = ("always", "anyone_home", "everyone_home", "nobody_home", "person")
+OFF = "off"
+UNCHANGED = "unchanged"
+LOOK_MODES = ("keep", "white", "color", OFF, UNCHANGED)
 NOON = time(12)
 
 
@@ -29,7 +32,7 @@ def _time(value: Any) -> str:
 
 _LOOK = vol.Schema(
     {
-        vol.Required("mode"): vol.In(("keep", "white", "color", "off", "unchanged")),
+        vol.Required("mode"): vol.In(LOOK_MODES),
         vol.Optional("kelvin", default=2700): vol.All(int, vol.Range(1000, 10000)),
         vol.Optional("rgb", default=[255, 255, 255]): vol.All(
             [vol.All(int, vol.Range(0, 255))], vol.Length(3, 3)
@@ -127,13 +130,13 @@ def _fixed_span(bar: Mapping[str, Any]) -> tuple[int, int] | None:
     start, end = bar["start"], bar["end"]
     if start["type"] != "time" or end["type"] != "time":
         return None
-    begin = time.fromisoformat(start["time"])
-    finish = time.fromisoformat(end["time"])
-    begin_minutes = begin.hour * 60 + begin.minute
-    finish_minutes = finish.hour * 60 + finish.minute
-    if finish_minutes <= begin_minutes:
-        finish_minutes += 1440
-    return begin_minutes, finish_minutes
+    begin, finish = _minutes(start["time"]), _minutes(end["time"])
+    return begin, (finish if finish > begin else finish + 1440)
+
+
+def _minutes(clock: str) -> int:
+    parsed = time.fromisoformat(clock)
+    return parsed.hour * 60 + parsed.minute
 
 
 def _overlap(first: tuple[int, int], second: tuple[int, int]) -> bool:
@@ -192,17 +195,16 @@ class Look:
         return result
 
 
-OFF = "off"
-UNCHANGED = "unchanged"
 type Action = Look | str
 
 
 def _action(data: Mapping[str, Any]) -> Action:
-    if data["mode"] == OFF:
-        return OFF
-    if data["mode"] == UNCHANGED:
-        return UNCHANGED
-    return Look.from_dict(data)
+    """OFF and UNCHANGED stay plain strings; everything else becomes a Look."""
+    return data["mode"] if data["mode"] in (OFF, UNCHANGED) else Look.from_dict(data)
+
+
+def _clock(value: str | None) -> time | None:
+    return time.fromisoformat(value) if value else None
 
 
 @dataclass(frozen=True)
@@ -227,11 +229,11 @@ class Bar:
         return cls(
             id=data["id"],
             start_type=start["type"],
-            start_time=time.fromisoformat(start["time"]) if start["time"] else None,
+            start_time=_clock(start["time"]),
             elevation=start["elevation"],
             start_offset=start["offset"],
             end_type=end["type"],
-            end_time=time.fromisoformat(end["time"]) if end["time"] else None,
+            end_time=_clock(end["time"]),
             end_offset=end["offset"],
             at_start=data["at_start"],
             at_end=data["at_end"],
@@ -294,6 +296,35 @@ class Flow:
             manual_hours=data["manual_hours"],
             rows=tuple(Row.from_dict(row) for row in data["rows"]),
         )
+
+    def present(self, home: Mapping[str, bool]) -> bool:
+        """Whether the presence condition holds; home maps each person to being home."""
+        return _presence_met(self.condition, self.person, home)
+
+    def arrival(self, before: Mapping[str, bool], after: Mapping[str, bool]) -> bool:
+        """The condition just became true; for "always" that means somebody came home."""
+        condition = "anyone_home" if self.condition == "always" else self.condition
+        return not _presence_met(condition, self.person, before) and _presence_met(
+            condition, self.person, after
+        )
+
+    @property
+    def reacts_to_presence(self) -> bool:
+        """Applied on arrival if wanted, and always once everybody has left."""
+        return self.on_arrival == "apply" or self.condition == "nobody_home"
+
+
+def _presence_met(condition: str, person: str | None, home: Mapping[str, bool]) -> bool:
+    match condition:
+        case "anyone_home":
+            return any(home.values())
+        case "everyone_home":
+            return bool(home) and all(home.values())
+        case "nobody_home":
+            return not any(home.values())
+        case "person":
+            return person is not None and home.get(person, False)
+    return True
 
 
 class Sun(Protocol):
@@ -496,13 +527,10 @@ def _windows(
     flows: Iterable[Flow], since: datetime, until: datetime, env: Env
 ) -> Iterator[tuple[Flow, Row, Bar, Window]]:
     first = since.astimezone(env.tz).date() - timedelta(days=2)
-    last = until.astimezone(env.tz).date()
+    days = (until.astimezone(env.tz).date() - first).days + 1
     for flow, row, bar in _bars(flows):
-        day = first
-        while day <= last:
-            found = window(flow, bar, day, env)
-            day += timedelta(days=1)
-            if found is not None:
+        for offset in range(days):
+            if (found := window(flow, bar, first + timedelta(days=offset), env)) is not None:
                 yield flow, row, bar, found
 
 
@@ -536,6 +564,13 @@ def missed_events(
     return _in_order(events)
 
 
+def day_events(flows: Iterable[Flow], day: date, env: Env) -> list[Event]:
+    """Every start and end falling on this local day, in the order they are handled."""
+    just_before = timedelta(microseconds=1)
+    midnight, next_midnight = _day_bounds(day, env)
+    return events_between(flows, midnight - just_before, next_midnight - just_before, env)
+
+
 def next_moment(flows: Iterable[Flow], after: datetime, env: Env) -> datetime | None:
     """Next start or end of any enabled flow within the coming days."""
     moments: list[datetime] = []
@@ -551,19 +586,20 @@ def next_moment(flows: Iterable[Flow], after: datetime, env: Env) -> datetime | 
 
 def day_segments(flow: Flow, bar: Bar, day: date, env: Env) -> list[tuple[float, float]]:
     """Parts of the given day this bar covers, in hours, for the timeline."""
-    day_start = env.at(day, time(0))
-    day_end = env.at(day + timedelta(days=1), time(0))
+    day_start, day_end = _day_bounds(day, env)
+
+    def hours(moment: datetime) -> float:
+        return round((moment - day_start).total_seconds() / 3600, 3)
+
     segments = []
     for candidate in (day - timedelta(days=1), day):
-        found = window(flow, bar, candidate, env)
-        if found is None:
+        if (found := window(flow, bar, candidate, env)) is None:
             continue
         begin, finish = max(found.start, day_start), min(found.end, day_end)
         if begin < finish:
-            segments.append(
-                (
-                    round((begin - day_start).total_seconds() / 3600, 3),
-                    round((finish - day_start).total_seconds() / 3600, 3),
-                )
-            )
+            segments.append((hours(begin), hours(finish)))
     return segments
+
+
+def _day_bounds(day: date, env: Env) -> tuple[datetime, datetime]:
+    return env.at(day, time(0)), env.at(day + timedelta(days=1), time(0))

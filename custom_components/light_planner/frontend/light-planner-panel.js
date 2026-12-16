@@ -1,4 +1,4 @@
-// Light Planner panel. Plain web component without a build step.
+// Light Planner panel. A plain web component without a build step, made of Home Assistant's own elements.
 
 const I18N = {
   en: {
@@ -8,127 +8,75 @@ const I18N = {
     default_name: "New flow",
     unnamed: "Unnamed",
     empty_title: "Create your first flow",
-    empty_body: "A flow has a name and a timeline: each row is a target like a light, switch, device, area, label or scene, and each bar is a time window for it.",
-    showing: "Showing {day}",
-    row_one: "{count} row",
-    row_other: "{count} rows",
+    empty_body:
+      "A flow is a timeline for your lights. Each row is a target, like a light, switch, device, area, label, or scene, and each bar is a time window for it.",
+    back: "Back",
+    more: "More options",
     enabled: "Enabled",
-    name: "Flow name",
-    name_placeholder: "Evening lights",
-    remove: "Remove {name}",
-    no_options: "Nothing available",
+    disabled: "Disabled",
+    disabled_alert: "This flow is disabled, so it doesn't change any lights.",
+    enable: "Enable",
+    disable: "Disable",
+    days: "Days",
+    name: "Name",
+    on_arrival: "On arrival",
+    on_arrival_helper: "What happens when someone comes home during a time window.",
+    "on_arrival.apply": "Apply what's scheduled",
+    "on_arrival.nothing": "Do nothing",
+    time_windows: "Time windows",
+    timeline_hint: "Select an empty spot to add a time window. Drag a bar to move it, or drag its edge to change the time.",
+    timeline_hint_touch:
+      "Tap an empty spot to add a time window. Tap a bar to select it, then drag the bar to move it or drag its arrows to change the time.",
+    own_row_hint:
+      "A row that names a light wins wherever it has a bar. Outside of that bar, the light follows the rows that reach it through a device, area, floor, or label.",
+    no_rows: "Add a light, switch, device, area, label, or scene to get started.",
     add_row: "Add row",
-    row_section: "Row",
+    row: "Row",
     left_out: "{count} left out",
-    row_target: "Row target",
-    timeline: "Timeline",
-    timeline_hint: "Drag a bar to move it, drag its edge to change the time, click an empty spot to add a time window.",
-    timeline_hint_touch: "Tap a bar to select it. Then drag its arrows to change the time, or the bar itself to move it. Tapping an empty spot clears the selection, after that it adds a time window.",
-    own_row_hint: "A row naming a light wins wherever it has a bar. Outside that bar, the light follows the rows reaching it through a device, area, floor or label.",
-    no_rows: "Add a light, switch, device, area, label or scene to start.",
     light_one: "{count} light",
     light_other: "{count} lights",
+    row_one: "{count} row",
+    row_other: "{count} rows",
     not_this_day: "Doesn't run on {day}",
-    selected: "Time window: {who}",
     select_bar: "Select a row or a bar to edit it.",
-    remove_bar: "Remove time window",
+    window: "Time window",
+    remove_window: "Remove time window",
     remove_bar_named: "Remove time window {time}",
     bars_of_row: "Time windows of this row",
+    remove: "Remove {name}",
     starts: "Starts",
     ends: "Ends",
     time: "Time",
     not_before: "Not before",
-    offset: "Offset (min)",
-    sun_below: "Sun drops below (°)",
+    offset: "Offset",
+    sun_below: "Sun elevation below",
     at_start: "At start",
-    on_arrival: "On arrival",
     at_end: "At end",
-    only_when: "Only when",
-    person: "Person",
-    respect_manual: "Don't touch manually changed lights",
-    manual_hint: "Counts every change that doesn't come from Light Planner, also from other automations.",
-    manual_hours: "Changed in the last (hours), or while the flow runs",
-    manual_now: "Left alone right now",
-    manual_since: "{name}, changed at {time}",
-    manual_clear: "Follow the flow again: {name}",
-    look: "Look",
-    scene_activates: "This scene is activated when the time window starts.",
-    switch_hint: "Switches only turn on and off. They join when picked themselves or through their device, not through an area, floor or label.",
-    on: "On",
-    plain_words: "In plain words",
-    icons: "What the icons mean",
-    icons_when: "When",
-    icons_what: "What",
-    icons_after: "Afterwards",
-    icons_condition: "Condition",
-    icons_arrival: "Arriving home",
-    icons_row: "Row",
-    save: "Save",
-    saved: "Saved",
-    unsaved: "Unsaved changes",
-    apply_now: "Apply now",
-    apply_now_title: "Applies what this flow schedules for this moment, whatever its condition says.",
-    applied: "Applied",
-    delete: "Delete",
-    duplicate: "Duplicate",
-    duplicate_title: "Creates an unsaved copy of this flow, for example for other weekdays.",
-    copy_name: "{name} (copy)",
-    delete_confirm: "Really delete?",
-    discard: "Discard changes",
-    simulation: "Simulation",
-    day: "Day",
-    at: "at",
-    now: "Now",
-    no_lights: "No lights in any flow yet.",
-    unchanged: "Unchanged",
-    off: "Off",
-    also_activated: "Also activated: {scenes}",
-    scene_bar: "Scene",
-    "type.light": "Light",
-    "type.switch": "Switch",
-    "type.device": "Device",
-    "type.area": "Area",
-    "type.floor": "Floor",
-    "type.label": "Label",
-    "type.scene": "Scene",
-    "type.several": "Several targets",
-    "start.time": "Time",
-    "start.sunset": "Sunset",
-    "start.sunrise": "Sunrise",
-    "start.sun_elevation": "Sun elevation",
-    "end.time": "Time",
-    "end.sunset": "Sunset",
-    "end.sunrise": "Sunrise",
+    "start.time": "At a set time",
+    "start.sunset": "At sunset",
+    "start.sunrise": "At sunrise",
+    "start.sun_elevation": "At a sun elevation",
+    "end.time": "At a set time",
+    "end.sunset": "At sunset",
+    "end.sunrise": "At sunrise",
     "at_start.turn_on": "Turn on",
-    "at_start.adjust": "Only adjust if on",
-    "on_arrival.apply": "Apply",
-    "on_arrival.nothing": "Do nothing",
+    "at_start.adjust": "Only adjust lights that are on",
     "at_end.turn_off": "Turn off",
     "at_end.restore": "Restore previous state",
     "at_end.nothing": "Do nothing",
-    "condition.always": "Presence doesn't matter",
-    "condition.anyone_home": "Anyone is home",
-    "condition.everyone_home": "Everyone is home",
-    "condition.nobody_home": "Nobody is home",
-    "condition.person": "A specific person is home",
-    "look_mode.keep": "Keep color",
-    "look_mode.white": "White",
-    "look_mode.color": "Color",
+    look: "Light",
     "look_mode.off": "Off",
-    "look_mode.unchanged": "Leave alone",
-    set_brightness: "Set brightness",
-    brightness: "Brightness",
-    temperature: "Temperature",
-    color: "Color",
-    "preset.warm": "Warm white",
-    "preset.neutral": "Neutral white",
-    "preset.cool": "Cool white",
-    "preset.red": "Red",
-    "preset.orange": "Orange",
-    "preset.pink": "Pink",
-    "preset.purple": "Purple",
-    "preset.blue": "Blue",
-    "preset.green": "Green",
+    "look_mode.unchanged": "Do nothing",
+    keep_brightness: "Keep brightness",
+    unchanged_hint: "The lights stay as they are",
+    light_dialog_failed: "The light's controls didn't load. Reload the page and try again.",
+    "control.toggle": "Toggle",
+    "control.brightness": "Brightness",
+    "control.color": "Color",
+    "control.color_temp": "Color temperature",
+    look_nothing: "Do nothing",
+    keep_color: "Keep color",
+    keep_as_is: "Keep as is",
     "hue.red": "red",
     "hue.orange": "orange",
     "hue.yellow": "yellow",
@@ -143,7 +91,83 @@ const I18N = {
     "days.all": "Every day",
     "days.weekdays": "Weekdays",
     "days.weekend": "Weekends",
-    "s.pick_day": "Pick at least one day to see what this flow does.",
+    conditions: "And if",
+    optional: "(optional)",
+    add_condition: "Add condition",
+    "ctype.presence": "Presence",
+    "ctype.presence_desc": "Only run when certain people are home.",
+    "ctype.manual": "Manual changes",
+    "ctype.manual_desc": "Leave lights alone that were changed outside of Light Planner.",
+    presence: "Who is home",
+    "presence.anyone_home": "Anyone",
+    "presence.everyone_home": "Everyone",
+    "presence.nobody_home": "Nobody",
+    "presence.person": "A specific person",
+    person: "Person",
+    "csum.anyone_home": "If anyone is home",
+    "csum.everyone_home": "If everyone is home",
+    "csum.nobody_home": "If nobody is home",
+    "csum.person": "If {person} is home",
+    "csum.manual": "If a light wasn't changed outside of Light Planner in the last {hours} hours or during this run",
+    manual_hours: "Hours",
+    manual_hint: "Any change that doesn't come from Light Planner counts, including changes from other automations.",
+    manual_now: "Left alone right now",
+    manual_since: "{name}, changed at {time}",
+    remove_condition: "Remove condition",
+    plain_words: "In plain words",
+    help: "How the timeline works",
+    icons: "What the icons mean",
+    icons_when: "When",
+    icons_what: "What",
+    icons_after: "Afterwards",
+    icons_row: "Row",
+    save: "Save",
+    saved: "Saved",
+    unsaved: "Unsaved changes",
+    discard: "Discard",
+    apply_now: "Apply now",
+    applied: "Applied {name}",
+    duplicate: "Duplicate",
+    duplicated: "Created a copy. Change what should be different, like the days, and save it.",
+    copy_name: "{name} (copy)",
+    delete: "Delete",
+    delete_confirm: "Delete {name}?",
+    delete_body: "This removes the flow and all of its time windows.",
+    cancel: "Cancel",
+    done: "Done",
+    deleted: "Deleted {name}",
+    day: "Day",
+    now: "Now",
+    time_cursor: "Simulated time",
+    lights_at: "Lights at {time}",
+    sim_note: "What you'd see if you came home at this time.",
+    schedule: "Schedule for {day}",
+    nothing_scheduled: "Nothing is scheduled on {day}.",
+    no_lights: "None of your flows include lights yet.",
+    unchanged: "Not changed",
+    off: "Off",
+    also_activated: "Also activated: {scenes}",
+    scene_bar: "Scene",
+    "agenda.scene": "Scene activated",
+    "agenda.off": "Turns off",
+    "agenda.unchanged": "Left alone",
+    "agenda.adjust": "{look}, only if on",
+    "agenda.keep": "Stays as it is if on",
+    "agenda.end": "Ends",
+    "agenda.end_off": "Ends and turns off",
+    "agenda.end_restore": "Ends and restores the previous state",
+    "agenda.handover": "Ends, the next time window takes over",
+    "type.light": "Light",
+    "type.switch": "Switch",
+    on: "On",
+    switch_hint: "Switches only turn on and off. They join when picked themselves or through their device, not through an area, floor, or label.",
+    "type.device": "Device",
+    "type.area": "Area",
+    "type.floor": "Floor",
+    "type.label": "Label",
+    "type.scene": "Scene",
+    "type.several": "Several targets",
+    "s.pick_day": "Select at least one day to see what this flow does.",
     "s.no_bars": "Add a time window to see what this flow does.",
     "s.intro": "{days}{condition}:",
     "s.cond.always": "",
@@ -155,8 +179,9 @@ const I18N = {
     "s.sun.sunrise": "sunrise",
     "s.after": "{minutes} min after {sun}",
     "s.before": "{minutes} min before {sun}",
+    "s.at": "{when} ({time})",
     "s.elevation": "the sun dropping below {deg}°",
-    "s.not_before": "{start} (not before {time})",
+    "s.not_before": "{start}, not before {time}",
     "s.area": "the area {name}",
     "s.floor": "the floor {name}",
     "s.label": "the label {name}",
@@ -169,9 +194,10 @@ const I18N = {
     "s.bar_scene": "{who}: activated from {start} until {end}",
     "s.then_off": ", then off",
     "s.then_restore": ", then back to how it was",
-    "s.arrival_apply": "If you arrive home during this time, whatever is scheduled at that moment is applied right away.",
-    "s.arrival_nothing": "Arriving home during this time changes nothing.",
-    "s.manual": "Lights changed by hand or by anything else in the last {hours} hours, or while this flow runs, stay as they are until the end action.",
+    "s.arrival_apply": "If you come home during this time, what's scheduled at that moment is applied right away.",
+    "s.arrival_nothing": "Coming home during this time doesn't change anything.",
+    "s.manual":
+      "Lights changed outside of Light Planner in the last {hours} hours, or while this flow runs, stay as they are until the end action.",
     "s.look_on": "on",
     "s.look_on_percent": "on at {percent}%",
     "s.look_named": "{look}",
@@ -184,127 +210,76 @@ const I18N = {
     default_name: "Neuer Flow",
     unnamed: "Ohne Namen",
     empty_title: "Erstelle deinen ersten Flow",
-    empty_body: "Ein Flow hat einen Namen und eine Zeitleiste: Jede Zeile ist ein Ziel wie ein Licht, Schalter, Gerät, Bereich, Label oder eine Szene, und jeder Balken ist ein Zeitfenster dafür.",
-    showing: "Anzeige für {day}",
-    row_one: "{count} Zeile",
-    row_other: "{count} Zeilen",
+    empty_body:
+      "Ein Flow ist eine Zeitleiste für deine Lichter. Jede Zeile ist ein Ziel, etwa ein Licht, Schalter, Gerät, Bereich, Label oder eine Szene, und jeder Balken ist ein Zeitfenster dafür.",
+    back: "Zurück",
+    more: "Weitere Optionen",
     enabled: "Aktiv",
-    name: "Name des Flows",
-    name_placeholder: "Abendlicht",
-    remove: "{name} entfernen",
-    no_options: "Nichts verfügbar",
-    add_row: "Zeile hinzufügen",
-    row_section: "Zeile",
-    left_out: "{count} ausgenommen",
-    row_target: "Ziel der Zeile",
-    timeline: "Zeitleiste",
-    timeline_hint: "Ziehe einen Balken zum Verschieben, ziehe seine Kante zum Ändern der Zeit, klicke auf eine freie Stelle für ein neues Zeitfenster.",
-    timeline_hint_touch: "Tippe auf einen Balken zum Auswählen. Dann ziehst du die Pfeile zum Ändern der Zeit oder den Balken zum Verschieben. Tippen auf eine freie Stelle hebt die Auswahl auf, danach legt es ein neues Zeitfenster an.",
-    own_row_hint: "Eine Zeile, die ein Licht direkt nennt, gewinnt überall dort, wo sie einen Balken hat. Außerhalb davon folgt das Licht den Zeilen, die es über ein Gerät, einen Bereich, eine Etage oder ein Label erreichen.",
+    disabled: "Deaktiviert",
+    disabled_alert: "Dieser Flow ist deaktiviert und ändert keine Lichter.",
+    enable: "Aktivieren",
+    disable: "Deaktivieren",
+    days: "Tage",
+    name: "Name",
+    on_arrival: "Beim Heimkommen",
+    on_arrival_helper: "Was passiert, wenn jemand während eines Zeitfensters heimkommt.",
+    "on_arrival.apply": "Geplantes anwenden",
+    "on_arrival.nothing": "Nichts tun",
+    time_windows: "Zeitfenster",
+    timeline_hint:
+      "Wähle eine freie Stelle für ein neues Zeitfenster. Ziehe einen Balken zum Verschieben oder seine Kante zum Ändern der Zeit.",
+    timeline_hint_touch:
+      "Tippe auf eine freie Stelle für ein neues Zeitfenster. Tippe auf einen Balken zum Auswählen, dann ziehe den Balken zum Verschieben oder seine Pfeile zum Ändern der Zeit.",
+    own_row_hint:
+      "Eine Zeile, die ein Licht direkt nennt, gewinnt überall dort, wo sie einen Balken hat. Außerhalb davon folgt das Licht den Zeilen, die es über ein Gerät, einen Bereich, eine Etage oder ein Label erreichen.",
     no_rows: "Füge ein Licht, einen Schalter, ein Gerät, einen Bereich, ein Label oder eine Szene hinzu.",
+    add_row: "Zeile hinzufügen",
+    row: "Zeile",
+    left_out: "{count} ausgenommen",
     light_one: "{count} Licht",
     light_other: "{count} Lichter",
+    row_one: "{count} Zeile",
+    row_other: "{count} Zeilen",
     not_this_day: "Läuft nicht am {day}",
-    selected: "Zeitfenster: {who}",
     select_bar: "Wähle eine Zeile oder einen Balken zum Bearbeiten aus.",
-    remove_bar: "Zeitfenster entfernen",
+    window: "Zeitfenster",
+    remove_window: "Zeitfenster entfernen",
     remove_bar_named: "Zeitfenster {time} entfernen",
     bars_of_row: "Zeitfenster dieser Zeile",
+    remove: "{name} entfernen",
     starts: "Start",
     ends: "Ende",
     time: "Uhrzeit",
     not_before: "Nicht vor",
-    offset: "Versatz (Min.)",
-    sun_below: "Sonne sinkt unter (°)",
+    offset: "Versatz",
+    sun_below: "Sonnenhöhe unter",
     at_start: "Zum Start",
-    on_arrival: "Beim Heimkommen",
     at_end: "Zum Ende",
-    only_when: "Nur wenn",
-    person: "Person",
-    respect_manual: "Manuell geänderte Lichter nicht anfassen",
-    manual_hint: "Zählt jede Änderung, die nicht von Light Planner kommt, auch von anderen Automationen.",
-    manual_hours: "Geändert in den letzten (Stunden) oder während der Flow läuft",
-    manual_now: "Gerade ausgelassen",
-    manual_since: "{name}, geändert um {time}",
-    manual_clear: "Wieder dem Flow folgen: {name}",
-    look: "Stimmung",
-    scene_activates: "Diese Szene wird aktiviert, wenn das Zeitfenster beginnt.",
-    switch_hint: "Schalter werden nur ein- und ausgeschaltet. Sie gehören dazu, wenn sie selbst oder über ihr Gerät gewählt sind, nicht über einen Bereich, eine Etage oder ein Label.",
-    on: "An",
-    plain_words: "In einfachen Worten",
-    icons: "Was die Symbole bedeuten",
-    icons_when: "Wann",
-    icons_what: "Was",
-    icons_after: "Danach",
-    icons_condition: "Bedingung",
-    icons_arrival: "Heimkommen",
-    icons_row: "Zeile",
-    save: "Speichern",
-    saved: "Gespeichert",
-    unsaved: "Nicht gespeicherte Änderungen",
-    apply_now: "Jetzt anwenden",
-    apply_now_title: "Setzt, was dieser Flow für diesen Moment vorsieht, egal was seine Bedingung sagt.",
-    applied: "Angewendet",
-    delete: "Löschen",
-    duplicate: "Duplizieren",
-    duplicate_title: "Legt eine ungespeicherte Kopie dieses Flows an, zum Beispiel für andere Wochentage.",
-    copy_name: "{name} (Kopie)",
-    delete_confirm: "Wirklich löschen?",
-    discard: "Änderungen verwerfen",
-    simulation: "Simulation",
-    day: "Tag",
-    at: "um",
-    now: "Jetzt",
-    no_lights: "Noch keine Lichter in einem Flow.",
-    unchanged: "Unverändert",
-    off: "Aus",
-    also_activated: "Außerdem aktiviert: {scenes}",
-    scene_bar: "Szene",
-    "type.light": "Licht",
-    "type.switch": "Schalter",
-    "type.device": "Gerät",
-    "type.area": "Bereich",
-    "type.floor": "Etage",
-    "type.label": "Label",
-    "type.scene": "Szene",
-    "type.several": "Mehrere Ziele",
-    "start.time": "Uhrzeit",
-    "start.sunset": "Sonnenuntergang",
-    "start.sunrise": "Sonnenaufgang",
-    "start.sun_elevation": "Sonnenhöhe",
-    "end.time": "Uhrzeit",
-    "end.sunset": "Sonnenuntergang",
-    "end.sunrise": "Sonnenaufgang",
+    "start.time": "Zu einer Uhrzeit",
+    "start.sunset": "Bei Sonnenuntergang",
+    "start.sunrise": "Bei Sonnenaufgang",
+    "start.sun_elevation": "Bei einer Sonnenhöhe",
+    "end.time": "Zu einer Uhrzeit",
+    "end.sunset": "Bei Sonnenuntergang",
+    "end.sunrise": "Bei Sonnenaufgang",
     "at_start.turn_on": "Einschalten",
-    "at_start.adjust": "Nur anpassen, wenn an",
-    "on_arrival.apply": "Anwenden",
-    "on_arrival.nothing": "Nichts tun",
+    "at_start.adjust": "Nur eingeschaltete Lichter anpassen",
     "at_end.turn_off": "Ausschalten",
     "at_end.restore": "Vorherigen Zustand herstellen",
     "at_end.nothing": "Nichts tun",
-    "condition.always": "Anwesenheit egal",
-    "condition.anyone_home": "Jemand ist zu Hause",
-    "condition.everyone_home": "Alle sind zu Hause",
-    "condition.nobody_home": "Niemand ist zu Hause",
-    "condition.person": "Eine bestimmte Person ist zu Hause",
-    "look_mode.keep": "Farbe beibehalten",
-    "look_mode.white": "Weiß",
-    "look_mode.color": "Farbe",
+    look: "Licht",
     "look_mode.off": "Aus",
-    "look_mode.unchanged": "Nicht anfassen",
-    set_brightness: "Helligkeit setzen",
-    brightness: "Helligkeit",
-    temperature: "Farbtemperatur",
-    color: "Farbe",
-    "preset.warm": "Warmweiß",
-    "preset.neutral": "Neutralweiß",
-    "preset.cool": "Kaltweiß",
-    "preset.red": "Rot",
-    "preset.orange": "Orange",
-    "preset.pink": "Pink",
-    "preset.purple": "Lila",
-    "preset.blue": "Blau",
-    "preset.green": "Grün",
+    "look_mode.unchanged": "Nichts tun",
+    keep_brightness: "Helligkeit beibehalten",
+    unchanged_hint: "Die Lichter bleiben, wie sie sind",
+    light_dialog_failed: "Die Lichtsteuerung wurde nicht geladen. Lade die Seite neu und versuche es noch einmal.",
+    "control.toggle": "Umschalten",
+    "control.brightness": "Helligkeit",
+    "control.color": "Farbe",
+    "control.color_temp": "Farbtemperatur",
+    look_nothing: "Nichts tun",
+    keep_color: "Farbe beibehalten",
+    keep_as_is: "Beibehalten",
     "hue.red": "rot",
     "hue.orange": "orange",
     "hue.yellow": "gelb",
@@ -319,6 +294,83 @@ const I18N = {
     "days.all": "Jeden Tag",
     "days.weekdays": "Montag bis Freitag",
     "days.weekend": "Am Wochenende",
+    conditions: "Und wenn",
+    optional: "(optional)",
+    add_condition: "Bedingung hinzufügen",
+    "ctype.presence": "Anwesenheit",
+    "ctype.presence_desc": "Nur ausführen, wenn bestimmte Personen zu Hause sind.",
+    "ctype.manual": "Manuelle Änderungen",
+    "ctype.manual_desc": "Lichter nicht anfassen, die außerhalb von Light Planner geändert wurden.",
+    presence: "Wer zu Hause ist",
+    "presence.anyone_home": "Jemand",
+    "presence.everyone_home": "Alle",
+    "presence.nobody_home": "Niemand",
+    "presence.person": "Eine bestimmte Person",
+    person: "Person",
+    "csum.anyone_home": "Wenn jemand zu Hause ist",
+    "csum.everyone_home": "Wenn alle zu Hause sind",
+    "csum.nobody_home": "Wenn niemand zu Hause ist",
+    "csum.person": "Wenn {person} zu Hause ist",
+    "csum.manual":
+      "Wenn ein Licht in den letzten {hours} Stunden oder während dieses Laufs nicht außerhalb von Light Planner geändert wurde",
+    manual_hours: "Stunden",
+    manual_hint: "Jede Änderung, die nicht von Light Planner kommt, zählt, auch von anderen Automationen.",
+    manual_now: "Gerade ausgelassen",
+    manual_since: "{name}, geändert um {time}",
+    remove_condition: "Bedingung entfernen",
+    plain_words: "In einfachen Worten",
+    help: "So funktioniert die Zeitleiste",
+    icons: "Was die Symbole bedeuten",
+    icons_when: "Wann",
+    icons_what: "Was",
+    icons_after: "Danach",
+    icons_row: "Zeile",
+    save: "Speichern",
+    saved: "Gespeichert",
+    unsaved: "Nicht gespeicherte Änderungen",
+    discard: "Verwerfen",
+    apply_now: "Jetzt anwenden",
+    applied: "{name} angewendet",
+    duplicate: "Duplizieren",
+    duplicated: "Kopie erstellt. Ändere, was anders sein soll, etwa die Tage, und speichere sie.",
+    copy_name: "{name} (Kopie)",
+    delete: "Löschen",
+    delete_confirm: "{name} löschen?",
+    delete_body: "Damit werden der Flow und alle seine Zeitfenster entfernt.",
+    cancel: "Abbrechen",
+    done: "Fertig",
+    deleted: "{name} gelöscht",
+    day: "Tag",
+    now: "Jetzt",
+    time_cursor: "Simulierte Uhrzeit",
+    lights_at: "Lichter um {time}",
+    sim_note: "Was du siehst, wenn du um diese Zeit heimkommst.",
+    schedule: "Ablauf am {day}",
+    nothing_scheduled: "Am {day} ist nichts geplant.",
+    no_lights: "Noch keine Lichter in einem Flow.",
+    unchanged: "Unverändert",
+    off: "Aus",
+    also_activated: "Außerdem aktiviert: {scenes}",
+    scene_bar: "Szene",
+    "agenda.scene": "Szene aktiviert",
+    "agenda.off": "Schaltet aus",
+    "agenda.unchanged": "Nicht angefasst",
+    "agenda.adjust": "{look}, nur wenn an",
+    "agenda.keep": "Bleibt wie es ist, wenn an",
+    "agenda.end": "Endet",
+    "agenda.end_off": "Endet und schaltet aus",
+    "agenda.end_restore": "Endet und stellt den vorherigen Zustand her",
+    "agenda.handover": "Endet, das nächste Zeitfenster übernimmt",
+    "type.light": "Licht",
+    "type.switch": "Schalter",
+    on: "An",
+    switch_hint: "Schalter werden nur ein- und ausgeschaltet. Sie gehören dazu, wenn sie selbst oder über ihr Gerät gewählt sind, nicht über einen Bereich, eine Etage oder ein Label.",
+    "type.device": "Gerät",
+    "type.area": "Bereich",
+    "type.floor": "Etage",
+    "type.label": "Label",
+    "type.scene": "Szene",
+    "type.several": "Mehrere Ziele",
     "s.pick_day": "Wähle mindestens einen Tag, um zu sehen, was dieser Flow tut.",
     "s.no_bars": "Füge ein Zeitfenster hinzu, um zu sehen, was dieser Flow tut.",
     "s.intro": "{days}{condition}:",
@@ -331,8 +383,9 @@ const I18N = {
     "s.sun.sunrise": "Sonnenaufgang",
     "s.after": "{minutes} Min. nach {sun}",
     "s.before": "{minutes} Min. vor {sun}",
+    "s.at": "{when} ({time})",
     "s.elevation": "Sonnenhöhe unter {deg}°",
-    "s.not_before": "{start} (nicht vor {time})",
+    "s.not_before": "{start}, nicht vor {time}",
     "s.area": "Bereich {name}",
     "s.floor": "Etage {name}",
     "s.label": "Label {name}",
@@ -347,7 +400,8 @@ const I18N = {
     "s.then_restore": ", danach wie vorher",
     "s.arrival_apply": "Kommst du in dieser Zeit heim, wird sofort angewendet, was in dem Moment geplant ist.",
     "s.arrival_nothing": "Heimkommen ändert in dieser Zeit nichts.",
-    "s.manual": "Lichter, die in den letzten {hours} Stunden oder während dieser Flow läuft von Hand oder anderweitig geändert wurden, bleiben bis zur Endaktion, wie sie sind.",
+    "s.manual":
+      "Lichter, die in den letzten {hours} Stunden oder während dieser Flow läuft außerhalb von Light Planner geändert wurden, bleiben bis zur Endaktion, wie sie sind.",
     "s.look_on": "an",
     "s.look_on_percent": "an mit {percent} %",
     "s.look_named": "{look}",
@@ -367,272 +421,22 @@ const I18N = {
   },
 };
 
-const PRESETS = [
-  ["preset.warm", { mode: "white", kelvin: 2200 }],
-  ["preset.neutral", { mode: "white", kelvin: 4000 }],
-  ["preset.cool", { mode: "white", kelvin: 6000 }],
-  ["preset.red", { mode: "color", rgb: [255, 30, 20] }],
-  ["preset.orange", { mode: "color", rgb: [255, 120, 20] }],
-  ["preset.pink", { mode: "color", rgb: [255, 60, 150] }],
-  ["preset.purple", { mode: "color", rgb: [140, 70, 255] }],
-  ["preset.blue", { mode: "color", rgb: [30, 90, 255] }],
-  ["preset.green", { mode: "color", rgb: [40, 200, 80] }],
-];
-
-const HANDLE = 36;
-
-const STYLE = `
-:host { display: block; min-height: 100%; background: var(--primary-background-color); color: var(--primary-text-color);
-  font-family: var(--paper-font-body1_-_font-family, var(--ha-font-family-body, sans-serif)); font-size: 14px; }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-header { display: flex; align-items: center; gap: 8px; height: var(--header-height, 56px); padding: 0 16px;
-  background: var(--app-header-background-color, var(--primary-color)); color: var(--app-header-text-color, #fff); font-size: 20px; }
-header button { background: none; border: 0; color: inherit; padding: 8px; font-size: 20px; line-height: 1; min-height: 0; }
-main { max-width: 960px; margin: 0 auto; padding: 16px; }
-.card { background: var(--card-background-color); border: 1px solid var(--divider-color); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-.head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-.muted { color: var(--secondary-text-color); font-size: 12px; }
-.sec { color: var(--secondary-text-color); font-size: 12px; font-weight: 500; margin: 18px 0 8px; }
-button, select, input { font: inherit; color: var(--primary-text-color); }
-button { background: transparent; border: 1px solid var(--divider-color); border-radius: 8px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
-button:hover { background: var(--secondary-background-color); }
-button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }
-button.primary { background: var(--primary-color); border-color: var(--primary-color); color: var(--text-primary-color, #fff); }
-button.primary:hover { filter: brightness(1.08); background: var(--primary-color); }
-button.danger { color: var(--error-color); }
-select, input[type=text], input[type=time], input[type=number] { width: 100%; min-height: 36px; padding: 4px 8px; border-radius: 8px;
-  border: 1px solid var(--divider-color); background: var(--secondary-background-color); }
-input[type=range] { width: 100%; accent-color: var(--primary-color); }
-input[type=checkbox] { accent-color: var(--primary-color); width: 18px; height: 18px; margin: 0; }
-label.fld { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--secondary-text-color); min-width: 0; }
-label.check { display: inline-flex; align-items: center; gap: 8px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-.scroll { overflow-x: auto; }
-.lines { min-width: 760px; }
-.line { display: grid; grid-template-columns: 170px minmax(0, 1fr); border-top: 1px solid var(--divider-color); }
-.line.axis { border-top: 0; }
-.line-name { position: sticky; left: 0; z-index: 4; background: var(--card-background-color); display: flex; align-items: center; gap: 6px;
-  padding: 4px 6px 4px 2px; font-size: 13px; font-weight: 500; line-height: 1.25; min-width: 0; overflow-wrap: break-word; }
-.line-name ha-icon { color: var(--secondary-text-color); flex: none; }
-.line-name small { display: block; font-weight: 400; font-size: 11px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.line-name .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; hyphens: auto; }
-.line-name > span { min-width: 0; }
-.line-name { cursor: pointer; }
-.line-name.sel { box-shadow: inset 2px 0 0 var(--primary-color); }
-.add-row ha-selector, .detail ha-selector { display: block; }
-.line-name button { border: 0; padding: 0 4px; min-height: 24px; margin-left: auto; font-size: 15px; line-height: 1; color: var(--secondary-text-color); }
-.grid-track { position: relative; background-image: linear-gradient(to right, var(--divider-color) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
-.track { height: 50px; cursor: copy; overflow: hidden; }
-.axis .grid-track { height: 42px; background: none; }
-.tick { position: absolute; bottom: 2px; font-size: 11px; color: var(--secondary-text-color); transform: translateX(-50%); font-variant-numeric: tabular-nums; }
-.tick.first { transform: none; }
-.sunmark { position: absolute; top: 0; font-size: 11px; color: var(--warning-color, #e08a00); display: flex; align-items: center; gap: 2px; transform: translateX(-50%); white-space: nowrap; --mdc-icon-size: 15px; }
-.sunline { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--warning-color, #e08a00); pointer-events: none; }
-.simline { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid var(--error-color); pointer-events: none; z-index: 3; }
-.tbar { position: absolute; top: 8px; bottom: 8px; border-radius: 6px; display: flex; align-items: center; gap: 4px; padding: 0 5px; font-size: 11px;
-  white-space: nowrap; overflow: hidden; cursor: grab; touch-action: pan-x pan-y; user-select: none; z-index: 2; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18); --mdc-icon-size: 15px; }
-.tbar:active { cursor: grabbing; }
-.tbar .txt { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.tbar .spacer { flex: 1; }
-.tbar.sel { box-shadow: inset 0 0 0 2px var(--primary-text-color); touch-action: none; }
-.tbar:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 1px; }
-.tbar.dim { opacity: .45; }
-.tbar.wrapping { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-.tbar.wrapped { border-top-left-radius: 0; border-bottom-left-radius: 0; }
-.tbar.wrapping .grip.r, .tbar.wrapped .grip.l { display: none; }
-.paint-off { background: repeating-linear-gradient(135deg, var(--secondary-background-color), var(--secondary-background-color) 5px, var(--divider-color) 5px, var(--divider-color) 10px); color: var(--primary-text-color); }
-.paint-unchanged { background: var(--card-background-color); color: var(--secondary-text-color); box-shadow: inset 0 0 0 1px var(--secondary-text-color); }
-.paint-scene { background: color-mix(in srgb, var(--primary-color) 30%, transparent); color: var(--primary-text-color); }
-.grip { position: absolute; top: 0; bottom: 0; width: 10px; cursor: ew-resize; }
-.grip.l { left: 0; }
-.grip.r { right: 0; }
-.handle { position: absolute; top: 0; bottom: 0; width: ${HANDLE}px; display: flex; align-items: center; cursor: ew-resize; touch-action: none; user-select: none; z-index: 3; --mdc-icon-size: 18px; }
-.handle.start { justify-content: flex-end; }
-.handle ha-icon { display: flex; align-items: center; height: 34px; border-radius: 6px; background: var(--primary-color); color: var(--text-primary-color, #fff); }
-.bubble { position: fixed; z-index: 50; background: var(--primary-text-color); color: var(--card-background-color); padding: 4px 8px; border-radius: 6px; font-size: 12px;
-  pointer-events: none; transform: translate(-50%, -140%); white-space: nowrap; }
-.flows .axis-all { position: relative; height: 18px; }
-.flows .axis-all span { position: absolute; font-size: 11px; color: var(--secondary-text-color); }
-.flow { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: stretch; width: 100%; padding: 0; min-height: 48px; border: 0; border-top: 1px solid var(--divider-color); border-radius: 0; text-align: left; }
-.flow.sel { background: color-mix(in srgb, var(--primary-color) 14%, transparent); }
-.flow-name { padding: 4px 8px; line-height: 1.3; font-weight: 500; font-size: 13px; overflow-wrap: break-word; hyphens: auto; min-width: 0; }
-.flow-name .muted { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-weight: 400; font-size: 11px; --mdc-icon-size: 14px; }
-.flow-axis { display: grid; grid-template-columns: 170px minmax(0, 1fr); }
-.dot { color: var(--primary-color); }
-.mini { position: relative; overflow: hidden; min-height: 48px; }
-.mini div { position: absolute; border-radius: 2px; }
-.mini.off div { opacity: .35; }
-.now { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--error-color); }
-.inline { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-.inline select { flex: 1; min-width: 140px; width: auto; }
-.inline select.type { flex: 0 0 110px; min-width: 0; }
-.days { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 12px; }
-.days button { font-size: 12px; padding: 4px 10px; }
-.days button[aria-pressed=true] { background: var(--primary-color); border-color: var(--primary-color); color: var(--text-primary-color, #fff); }
-.where { display: block; font-size: 11px; color: var(--secondary-text-color); }
-.chips { display: flex; gap: 6px; flex-wrap: wrap; }
-.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 3px 4px 3px 10px; border-radius: 8px;
-  background: color-mix(in srgb, var(--primary-color) 18%, transparent); }
-.chip button { border: 0; padding: 0 6px; min-height: 22px; line-height: 1; font-size: 15px; }
-.hint { font-size: 12px; color: var(--secondary-text-color); margin: 8px 0 0; }
-.field-icon { display: inline-flex; align-items: center; gap: 4px; --mdc-icon-size: 15px; }
-.detail { margin-top: 12px; padding-top: 4px; border-top: 1px solid var(--divider-color); }
-details.legend { margin-top: 12px; font-size: 13px; }
-details.legend summary { cursor: pointer; color: var(--secondary-text-color); font-size: 12px; font-weight: 500; }
-.legend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 16px; margin-top: 8px; --mdc-icon-size: 18px; }
-.legend-grid h3 { grid-column: 1 / -1; font-size: 12px; font-weight: 500; color: var(--secondary-text-color); margin: 8px 0 0; }
-.legend-grid div { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.look { display: flex; flex-direction: column; gap: 10px; }
-.bar-list { display: flex; flex-direction: column; gap: 4px; }
-.bar-item { display: flex; align-items: center; gap: 4px; }
-.bar-item .pick { flex: 1; display: flex; align-items: center; gap: 8px; text-align: left; }
-.bar-item .pick[aria-pressed=true] { border-color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 12%, transparent); }
-.bar-item .swatch { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 1px solid var(--divider-color); }
-.bar-item .del { border: 0; color: var(--secondary-text-color); padding: 0 8px; }
-.bar-item .del:hover { color: var(--error-color); }
-.modes { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-.modes button { font-size: 12px; padding: 4px 10px; }
-.modes button[aria-pressed=true] { background: var(--primary-color); border-color: var(--primary-color); color: var(--text-primary-color, #fff); }
-.swatches { display: flex; flex-wrap: wrap; gap: 6px; }
-.wheel { position: relative; width: min(100%, 240px); aspect-ratio: 1; border-radius: 50%; cursor: crosshair; touch-action: none;
-  background: radial-gradient(closest-side, #fff, transparent), conic-gradient(from 90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
-.wheel:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
-.wheel i { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; box-sizing: border-box; border: 3px solid #fff; border-radius: 50%; pointer-events: none; box-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
-.swatches button { width: 28px; height: 28px; min-height: 0; padding: 0; border-radius: 50%; }
-.summary { font-size: 14px; line-height: 1.6; margin: 0; }
-.summary ul { margin: 4px 0; padding-left: 18px; }
-.plain { border-top: 1px solid var(--divider-color); margin-top: 18px; }
-.actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-.actions .status { margin-right: auto; }
-.error { color: var(--error-color); font-size: 13px; margin: 6px 0 0; }
-.sim-head { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
-.sim-head .days { margin: 4px 0 0; }
-.sim-time { display: flex; align-items: flex-end; gap: 8px; }
-.sim-time input { width: 110px; }
-input.sim-slider { -webkit-appearance: none; appearance: none; display: block; height: 32px; margin: 8px 0 0; padding: 0; background: transparent; --pos: 0%; }
-input.sim-slider::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--primary-color) var(--pos), var(--divider-color) var(--pos)); }
-input.sim-slider::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--primary-color) var(--pos), var(--divider-color) var(--pos)); }
-input.sim-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--primary-color); }
-input.sim-slider::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--primary-color); }
-.sim-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; margin-top: 8px; }
-.sim-tile { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 8px 12px; border: 1px solid var(--divider-color); border-radius: var(--ha-card-border-radius, 12px); }
-.sim-badge { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; color: var(--tint); background: color-mix(in srgb, var(--tint) 20%, transparent); --mdc-icon-size: 20px; }
-.sim-text { min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.3; }
-.sim-text > * { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.sim-text small { font-size: 12px; font-weight: 400; color: var(--secondary-text-color); }
-.empty { text-align: center; padding: 32px 16px; }
-.empty h2 { font-size: 18px; font-weight: 500; margin: 0 0 8px; }
-.empty p { color: var(--secondary-text-color); margin: 0 auto 16px; max-width: 420px; }
-@media (pointer: coarse) {
-  .grip { display: none; }
-  .track { height: 56px; }
-}
-@media (max-width: 600px) {
-  main { padding: 8px; }
-  .lines { min-width: 640px; }
-  .line, .flow, .flow-axis { grid-template-columns: 124px minmax(0, 1fr); }
-  .line-name:not(.sel) button { display: none; }
-}
-`;
-
-function h(tag, props = {}, ...children) {
-  const element = document.createElement(tag);
-  for (const [key, value] of Object.entries(props)) {
-    if (key.startsWith("on")) element.addEventListener(key.slice(2), value);
-    else if (key === "class") element.className = value;
-    else if (key === "style") element.style.cssText = value;
-    else if (key in element && key !== "list") element[key] = value;
-    else element.setAttribute(key, value);
-  }
-  for (const child of children.flat()) {
-    if (child !== null && child !== undefined) element.append(child);
-  }
-  return element;
-}
-
-function clockOf(date) {
-  return `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
-}
-
-function isTouch() {
-  return matchMedia("(pointer: coarse)").matches;
-}
-
-function hsToRgb(hue, saturation) {
-  const channel = (n) => {
-    const k = (n + hue / 60) % 6;
-    return Math.round(255 * (1 - saturation * Math.max(0, Math.min(k, 4 - k, 1))));
-  };
-  return [channel(5), channel(3), channel(1)];
-}
-
-function rgbToHs([r, g, b]) {
-  const max = Math.max(r, g, b);
-  const delta = max - Math.min(r, g, b);
-  if (!delta) return [0, 0];
-  let hue;
-  if (max === r) hue = (g - b) / delta;
-  else if (max === g) hue = (b - r) / delta + 2;
-  else hue = (r - g) / delta + 4;
-  return [mod(hue * 60, 360), delta / max];
-}
-
-function kelvinToRgb(kelvin) {
-  const share = Math.min(1, Math.max(0, (kelvin - 2000) / 4500));
-  const warm = [255, 170, 90];
-  const cool = [215, 228, 255];
-  return warm.map((v, i) => Math.round(v + (cool[i] - v) * share));
-}
-
-function hueName(rgb) {
-  const [r, g, b] = rgb.map((v) => v / 255);
-  const max = Math.max(r, g, b);
-  const delta = max - Math.min(r, g, b);
-  if (max === 0 || delta / max < 0.15) return "white.neutral";
-  let hue;
-  if (max === r) hue = ((g - b) / delta + 6) % 6;
-  else if (max === g) hue = (b - r) / delta + 2;
-  else hue = (r - g) / delta + 4;
-  hue *= 60;
-  if (hue < 15 || hue >= 345) return "hue.red";
-  if (hue < 45) return "hue.orange";
-  if (hue < 70) return "hue.yellow";
-  if (hue < 165) return "hue.green";
-  if (hue < 200) return "hue.cyan";
-  if (hue < 260) return "hue.blue";
-  if (hue < 300) return "hue.purple";
-  return "hue.pink";
-}
-
-function whiteName(kelvin) {
-  if (kelvin < 3300) return "white.warm";
-  return kelvin < 5000 ? "white.neutral" : "white.cool";
-}
-
-function lookColors(look) {
-  if (look.mode === "keep") return ["var(--secondary-background-color)", "var(--primary-text-color)"];
-  const rgb = look.mode === "white" ? kelvinToRgb(look.kelvin) : look.rgb;
-  const luminance = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
-  return [`rgb(${rgb.join(",")})`, luminance > 0.55 ? "#1a1a1a" : "#ffffff"];
-}
-
-function randomId() {
-  return Array.from({ length: 16 }, () => Math.floor(Math.random() * 16).toString(16)).join("");
-}
-
-function clone(value) {
-  return JSON.parse(JSON.stringify(value));
-}
-
-function newLook() {
-  return { mode: "white", kelvin: 2700, rgb: [255, 255, 255], brightness: 80 };
-}
-
-const TARGET_KEYS = ["entity_id", "device_id", "area_id", "floor_id", "label_id"];
+// Minutes of a day, the grid bars snap to, the shortest bar, and the width of a drag handle.
 const DAY = 1440;
 const SNAP = 5;
 const SHORTEST = 15;
+const HANDLE = 36;
+
+const TARGET_KEYS = ["entity_id", "device_id", "area_id", "floor_id", "label_id"];
+const PRESENCE = ["anyone_home", "everyone_home", "nobody_home", "person"];
+const LIT = ["keep", "white", "color"];
+// The colors Home Assistant offers as a light's favorites until some are saved.
+const DEFAULT_FAVORITE_COLORS = [[127, 172, 255], [215, 150, 255], [255, 158, 243], [255, 110, 84]];
+const START_TYPES = ["time", "sunset", "sunrise", "sun_elevation"];
+const END_TYPES = ["time", "sunset", "sunrise"];
+const CLOCK = { time: { no_second: true } };
+// Before or after the sun, as Home Assistant's sun trigger asks it; older versions show a signed duration instead.
+const SUN_OFFSET = { duration: { mode: "offset", allow_negative: true, enable_second: false } };
 
 const ICONS = {
   start: {
@@ -645,7 +449,6 @@ const ICONS = {
   look: { off: "mdi:power", unchanged: "mdi:hand-back-right-off-outline" },
   at_end: { turn_off: "mdi:power", restore: "mdi:undo" },
   condition: {
-    always: "mdi:account-off-outline",
     anyone_home: "mdi:home-account",
     everyone_home: "mdi:account-group",
     nobody_home: "mdi:home-export-outline",
@@ -665,6 +468,403 @@ const ICONS = {
   },
 };
 
+const STYLE = `
+:host {
+  --lp-name-col: 184px;
+  --lp-list-col: 232px;
+  --lp-radius: var(--ha-card-border-radius, 12px);
+  --lp-hover: color-mix(in srgb, var(--primary-text-color) 6%, transparent);
+  --lp-fill: color-mix(in srgb, var(--primary-text-color) 4%, transparent);
+  --lp-tint: color-mix(in srgb, var(--primary-color) 16%, var(--card-background-color));
+  --lp-night: color-mix(in srgb, var(--primary-text-color) 5%, transparent);
+  --lp-sun: var(--warning-color, #e08a00);
+  --lp-cursor: var(--error-color, #db4437);
+  display: block; min-height: 100%; background: var(--primary-background-color); color: var(--primary-text-color);
+  font-family: var(--ha-font-family-body, Roboto, sans-serif); font-size: 14px; line-height: 1.43; -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+h1, h2, h3, h4, p { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+ha-icon { flex: none; }
+.hint { font-size: 13px; color: var(--secondary-text-color); }
+.label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 500; color: var(--secondary-text-color); }
+
+/* Page */
+.toolbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 4px; height: var(--header-height, 56px); padding: 0 4px 0 12px;
+  background: var(--app-header-background-color, var(--primary-color)); color: var(--app-header-text-color, #fff); border-bottom: var(--app-header-border-bottom, none); }
+.toolbar h1 { flex: 1; min-width: 0; margin-left: 4px; font-size: var(--ha-font-size-xl, 20px); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toolbar > ha-icon-button:first-child + h1 { margin-left: 20px; }
+main { max-width: 1040px; margin: 0 auto; padding: 16px 16px 96px; display: flex; flex-direction: column; gap: 16px; }
+.card-content { padding: 16px; }
+.section { display: flex; align-items: baseline; gap: 6px; margin-top: 12px; font-size: var(--ha-font-size-2xl, 22px); font-weight: 400; }
+.section small { font-size: 13px; color: var(--secondary-text-color); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.tile { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 8px 12px; border: 1px solid var(--divider-color); border-radius: var(--lp-radius); }
+.badge { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%;
+  color: var(--tint); background: color-mix(in srgb, var(--tint) 20%, transparent); --mdc-icon-size: 20px; }
+.two-line { min-width: 0; font-weight: 500; line-height: 1.35; }
+.two-line > * { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.two-line small { font-size: 12px; font-weight: 400; color: var(--secondary-text-color); }
+
+/* Overview: flows on a shared day, with the simulated moment */
+.ov-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 8px; }
+.ov-head h2 { font-size: var(--ha-card-header-font-size, 24px); font-weight: 400; }
+.ov-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 0 16px 16px; }
+.day-select { flex: 1 1 360px; max-width: 560px; height: 40px; --control-select-padding: 3px; --control-select-border-radius: 12px; }
+/* The day scrolls sideways under a red line that stays in the middle; where it stands is the simulated time. */
+.timeline { position: relative; --lp-side: 0px; --lp-day: 1000px; }
+.tl-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; cursor: grab; }
+.tl-scroll.panning { cursor: grabbing; }
+.tl-content { width: max-content; user-select: none; -webkit-user-select: none; }
+.ov-row { display: flex; border-top: 1px solid var(--divider-color); }
+.ov-row.axis { border-top: 0; }
+.ov-row > :first-child { position: sticky; left: 0; z-index: 2; flex: none; width: var(--lp-list-col); background: var(--ha-card-background, var(--card-background-color));
+  border-right: 1px solid var(--divider-color); }
+.tl-day { position: relative; flex: none; width: var(--lp-day); margin: 0 var(--lp-side); min-height: 56px; box-shadow: -1px 0 var(--divider-color), 1px 0 var(--divider-color);
+  background-image: linear-gradient(to right, var(--divider-color) 1px, transparent 1px); background-size: calc(100% / 24) 100%; }
+.axis .tl-day { min-height: 30px; }
+.tl-day span { position: absolute; bottom: 6px; padding-left: 4px; font-size: 11px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+.tl-day i { position: absolute; top: 0; bottom: 0; background: var(--lp-night); }
+.playhead { position: absolute; top: 0; bottom: 0; left: calc(var(--lp-list-col) + var(--lp-side)); z-index: 3; width: 2px; margin-left: -1px; background: var(--lp-cursor); pointer-events: none; }
+.knob { position: absolute; top: 4px; left: 50%; padding: 1px 8px; border-radius: 10px; transform: translateX(-50%); pointer-events: auto; cursor: default;
+  font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; background: var(--lp-cursor); color: #fff; white-space: nowrap; }
+.flow-name { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; padding: 8px 12px 8px 16px; transition: background-color .15s; }
+.flow-name:hover { background: color-mix(in srgb, var(--primary-text-color) 6%, var(--ha-card-background, var(--card-background-color))); }
+.flow-name:focus-visible { outline-offset: -2px; }
+.flow-title { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-weight: 500; line-height: 1.3; }
+.flow-title > span:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.ov-row.off .flow-title > span:first-child { color: var(--secondary-text-color); }
+.flow-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 12px; color: var(--secondary-text-color); --mdc-icon-size: 14px; }
+.dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--warning-color, #ffa600); }
+.pill { flex: none; padding: 1px 6px; border-radius: 4px; font-size: 11px; font-weight: 500; color: var(--secondary-text-color); background: color-mix(in srgb, var(--secondary-text-color) 18%, transparent); }
+.mark { position: absolute; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .1); }
+.ov-row.off .mark { opacity: .4; filter: grayscale(1); }
+.ov-bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; padding: 16px; border-top: 1px solid var(--divider-color); }
+.ov-bottom h3 { font-size: 16px; font-weight: 500; }
+.ov-bottom .hint { margin: 2px 0 12px; }
+.agenda { display: flex; flex-direction: column; margin-top: 8px; }
+.agenda-item { display: grid; grid-template-columns: 48px 36px minmax(0, 1fr); align-items: center; gap: 10px; padding: 6px 8px; margin: 0 -8px; border-radius: 10px; transition: background-color .15s; }
+.agenda-item:hover { background: var(--lp-hover); }
+.agenda-item.past { opacity: .55; }
+.agenda-item time { font-weight: 500; font-variant-numeric: tabular-nums; }
+.agenda-now { display: flex; align-items: center; gap: 8px; margin: 2px 0; font-size: 12px; font-weight: 500; color: var(--lp-cursor); font-variant-numeric: tabular-nums; }
+.agenda-now::after { content: ""; flex: 1; height: 2px; background: var(--lp-cursor); border-radius: 1px; }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 40px 16px; text-align: center; }
+.empty .art { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 8px; border-radius: 50%;
+  background: var(--lp-tint); color: var(--primary-color); --mdc-icon-size: 32px; }
+.empty h2 { font-size: 18px; font-weight: 500; }
+.empty p { max-width: 440px; margin-bottom: 12px; color: var(--secondary-text-color); }
+
+/* Editor */
+.settings-head { display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: flex-end; gap: 8px 16px; }
+.settings-head ha-form { flex: 1 1 320px; min-width: 0; }
+.switch-label { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; white-space: nowrap; }
+.days { margin: 16px 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.frame { border: 1px solid var(--divider-color); border-radius: var(--lp-radius); overflow: hidden; background: var(--card-background-color); }
+.scroll { overflow-x: auto; }
+.lines { position: relative; min-width: 760px; }
+.line { display: grid; grid-template-columns: var(--lp-name-col) minmax(0, 1fr); border-top: 1px solid var(--divider-color); }
+.line.axis { border-top: 0; }
+.line.sel { background: color-mix(in srgb, var(--primary-color) 6%, transparent); }
+.line-name { position: sticky; left: 0; z-index: 4; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 0 4px 12px; cursor: pointer;
+  background: var(--card-background-color); border-right: 1px solid var(--divider-color); font-size: 13px; font-weight: 500; line-height: 1.25; }
+.line.axis .line-name { cursor: default; }
+.line-name:hover { background: color-mix(in srgb, var(--primary-text-color) 4%, var(--card-background-color)); }
+.line-name.sel { background: color-mix(in srgb, var(--primary-color) 14%, var(--card-background-color)); }
+.line-name > ha-icon { color: var(--secondary-text-color); --mdc-icon-size: 20px; }
+.line-name.sel > ha-icon { color: var(--primary-color); }
+.line-name > span { flex: 1; min-width: 0; }
+.line-name small { display: block; margin-top: 1px; font-weight: 400; font-size: 12px; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.line-name .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: break-word; hyphens: auto; }
+.line-name ha-icon-button { --mdc-icon-button-size: 36px; --mdc-icon-size: 18px; color: var(--secondary-text-color); }
+@media (hover: hover) {
+  .line-name ha-icon-button { opacity: 0; transition: opacity .15s; }
+  .line-name:hover ha-icon-button, .line-name.sel ha-icon-button, .line-name ha-icon-button:focus-within { opacity: 1; }
+}
+.grid-track { position: relative; background-image: linear-gradient(to right, var(--divider-color) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+.track { height: 52px; cursor: copy; overflow: hidden; }
+/* One red line for the simulated time, from the hour labels through every row; the sticky names stay above it. */
+.cursor { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--lp-cursor); pointer-events: none; z-index: 3;
+  left: calc(var(--lp-name-col) + (100% - var(--lp-name-col)) * var(--at, 0)); }
+.night { position: absolute; top: 0; bottom: 0; background: var(--lp-night); pointer-events: none; }
+.axis .grid-track { height: 44px; }
+.tick { position: absolute; bottom: 6px; font-size: 11px; color: var(--secondary-text-color); transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.tick:first-child { transform: none; padding-left: 4px; }
+.sunmark { position: absolute; top: 4px; display: flex; align-items: center; gap: 2px; font-size: 11px; font-weight: 500; color: var(--lp-sun);
+  transform: translateX(-50%); white-space: nowrap; font-variant-numeric: tabular-nums; --mdc-icon-size: 15px; }
+.sunline { position: absolute; top: 0; bottom: 0; border-left: 1px dashed color-mix(in srgb, var(--lp-sun) 70%, transparent); pointer-events: none; }
+.tbar { position: absolute; top: 10px; bottom: 10px; display: flex; align-items: center; gap: 4px; padding: 0 8px; border-radius: 8px; font-size: 12px; font-weight: 500;
+  white-space: nowrap; overflow: hidden; cursor: grab; touch-action: pan-x pan-y; user-select: none; z-index: 2; --mdc-icon-size: 16px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); transition: box-shadow .15s, opacity .15s; }
+.tbar:hover { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2), 0 1px 4px rgba(0, 0, 0, .25); }
+.tbar:active { cursor: grabbing; }
+.tbar .txt { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tbar .spacer { flex: 1; }
+.tbar.sel { outline: 2px solid var(--primary-text-color); outline-offset: 2px; touch-action: none; z-index: 3; }
+.tbar.dim { opacity: .4; }
+.tbar.wrapping { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.tbar.wrapped { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.tbar.wrapping .grip.r, .tbar.wrapped .grip.l { display: none; }
+.paint-off { background: repeating-linear-gradient(135deg, var(--secondary-background-color) 0 5px, var(--divider-color) 5px 10px); color: var(--primary-text-color); }
+.paint-unchanged { background: var(--card-background-color); color: var(--secondary-text-color); box-shadow: none; border: 1.5px dashed color-mix(in srgb, var(--secondary-text-color) 70%, transparent); }
+.paint-scene { background: color-mix(in srgb, var(--primary-color) 30%, var(--card-background-color)); color: var(--primary-text-color); }
+/* Above the bar's icons, which on a short bar reach its edges; never more than a quarter each, so its middle still moves it. */
+.grip { position: absolute; top: 0; bottom: 0; z-index: 1; width: min(10px, 25%); cursor: ew-resize; }
+.grip.l { left: 0; }
+.grip.r { right: 0; }
+.handle { position: absolute; top: 0; bottom: 0; width: ${HANDLE}px; display: flex; align-items: center; cursor: ew-resize; touch-action: none; user-select: none; z-index: 3; --mdc-icon-size: 18px; }
+.handle.start { justify-content: flex-end; padding-right: 4px; }
+.handle.end { padding-left: 4px; }
+.handle ha-icon { display: flex; align-items: center; height: 32px; border-radius: 6px; background: var(--primary-color); color: var(--text-primary-color, #fff); box-shadow: 0 1px 3px rgba(0, 0, 0, .3); }
+.bubble { position: fixed; z-index: 50; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; pointer-events: none;
+  background: var(--primary-text-color); color: var(--card-background-color); box-shadow: 0 2px 8px rgba(0, 0, 0, .3); transform: translate(-50%, -150%); white-space: nowrap; }
+.timeline-hint, .empty-rows { padding: 12px; }
+.add-row ha-selector { display: block; }
+.outlined { border: 1px solid var(--divider-color); border-radius: var(--lp-radius); background: var(--card-background-color); }
+.detail { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.placeholder { display: flex; align-items: center; gap: 10px; color: var(--secondary-text-color); font-size: 13px; --mdc-icon-size: 20px; }
+.detail-head { scroll-margin-top: calc(var(--header-height, 56px) + 16px); display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--divider-color); --mdc-icon-size: 22px; }
+.detail-head > ha-icon { color: var(--secondary-text-color); }
+.detail-head h3 { flex: 1; min-width: 0; font-size: 15px; font-weight: 500; overflow-wrap: anywhere; }
+.bar-list { display: flex; flex-direction: column; gap: 4px; }
+.bar-item { display: flex; align-items: center; gap: 4px; }
+.bar-item .bar-pick { flex: 1; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px; border: 1px solid transparent; border-radius: 8px; text-align: left; }
+.bar-item .bar-pick[aria-pressed=true] { border-color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 12%, transparent); }
+.bar-item .swatch { width: 12px; height: 12px; border-radius: 50%; flex: none; border: 1px solid var(--divider-color); }
+.triggers { display: flex; flex-direction: column; gap: 12px; }
+.when-card { --expansion-panel-content-padding: 0 16px 16px; --expansion-panel-summary-padding: 0 8px; border-radius: var(--ha-card-border-radius, 12px);
+  background: var(--card-background-color); }
+.when-card ha-icon[slot=leading-icon] { margin-inline-end: 8px; color: var(--secondary-text-color); --mdc-icon-size: 22px; }
+/* The window's light as a light's tile on a dashboard; tapping it opens the light's dialog. */
+.look-tile { border: 1px solid var(--divider-color); border-radius: var(--ha-card-border-radius, 12px); background: var(--ha-card-background, var(--card-background-color)); overflow: hidden; }
+.look-tile:empty { min-height: 56px; }
+.look-tile hui-tile-card { display: block; --ha-card-border-width: 0; --ha-card-box-shadow: none; --ha-card-background: transparent; }
+/* In the dialog, laid out as Home Assistant lays out a light's: the state, the slider or wheel with Keep under it,
+   the buttons that pick between them, then the favorite colors. Doing nothing folds the light away around the buttons. */
+.real-light { display: flex; flex-direction: column; align-items: center; gap: var(--ha-space-6, 24px); padding-top: var(--ha-space-2, 8px); }
+.lp-state { margin: 0; font-size: 36px; line-height: var(--ha-line-height-condensed, 1.2); text-align: center; }
+.real-light .hint { margin: calc(-1 * var(--ha-space-4, 16px)) 0 0; text-align: center; }
+.real-light .hint:empty { display: none; }
+.lp-fold { align-self: stretch; display: grid; grid-template-rows: 1fr; transition: grid-template-rows .25s ease, margin .25s ease; }
+.lp-fold > div { min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; }
+.real-light.idle .lp-fold { grid-template-rows: 0fr; margin-top: calc(-1 * var(--ha-space-6, 24px)); }
+@media (prefers-reduced-motion: reduce) { .lp-fold { transition: none; } }
+.lp-main-box { gap: var(--ha-space-3, 12px); }
+.real-light .wheel { display: block; flex: none; width: 28px; height: 28px; border-radius: 50%; }
+.real-light .wheel.color { background: url(/static/images/color_wheel.png) center / cover; }
+.real-light .wheel.color-temp { background: linear-gradient(#ffa000 0%, #fff 50%, #a6d1ff 100%); }
+.real-light [disabled] .wheel { filter: grayscale(1) opacity(.5); }
+.conditions { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.cond { align-self: stretch; }
+.cond-head { display: flex; align-items: center; min-height: 48px; padding-right: 4px; }
+.cond-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: var(--lp-radius); --mdc-icon-size: 22px; }
+.cond-toggle > ha-icon:first-child { color: var(--secondary-text-color); }
+.cond-toggle > span { flex: 1; min-width: 0; }
+.cond-body { display: flex; flex-direction: column; gap: 12px; padding: 16px; border-top: 1px solid var(--divider-color); }
+.picker { align-self: stretch; display: flex; flex-direction: column; padding: 4px; }
+.pick { display: flex; align-items: center; gap: 16px; padding: 10px 12px; border-radius: 8px; --mdc-icon-size: 24px; }
+.pick:hover { background: var(--lp-hover); }
+.pick > ha-icon { color: var(--secondary-text-color); }
+.summary { padding: 16px; line-height: 1.6; }
+.summary ul { margin: 6px 0; padding-left: 20px; }
+.summary > div { margin-top: 6px; }
+.help-body { display: flex; flex-direction: column; gap: 12px; }
+.help-body h3 { margin-top: 8px; font-size: 16px; font-weight: 500; }
+.legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 16px; font-size: 13px; --mdc-icon-size: 18px; }
+.legend h4 { grid-column: 1 / -1; margin-top: 8px; font-size: 12px; font-weight: 500; color: var(--secondary-text-color); }
+.legend div { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.legend ha-icon { color: var(--secondary-text-color); }
+.savebar { position: sticky; bottom: 16px; z-index: 6; align-self: flex-end; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border-radius: 28px;
+  background: var(--card-background-color); box-shadow: 0 2px 12px rgba(0, 0, 0, .3); }
+.savebar > span { font-size: 13px; color: var(--secondary-text-color); }
+
+@media (pointer: coarse) {
+  .grip { display: none; }
+  .track { height: 56px; }
+}
+@media (max-width: 600px) {
+  :host { --lp-name-col: 128px; --lp-list-col: 132px; }
+  main { padding: 8px 8px 96px; gap: 12px; }
+  .lines { min-width: 640px; }
+  .flow-name { padding-left: 12px; }
+  .line-name:not(.sel) ha-icon-button, .line-name > ha-icon { display: none; }
+  .savebar > span { display: none; }
+}
+`;
+
+// Small helpers
+
+function h(tag, props = {}, ...children) {
+  const element = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (value === undefined || value === null) continue;
+    if (key.startsWith("on")) element.addEventListener(key.slice(2), value);
+    else if (key === "class") element.className = value;
+    else if (key === "style") element.style.cssText = value;
+    else if (key in element && key !== "list") element[key] = value;
+    else if (value === true) element.setAttribute(key, "");
+    else if (value !== false) element.setAttribute(key, value);
+  }
+  for (const child of children.flat()) {
+    if (child !== null && child !== undefined && child !== false) element.append(child);
+  }
+  return element;
+}
+
+// Replaces an element's content, skipping parts that are left out.
+function fill(element, ...children) {
+  element.replaceChildren(...children.flat().filter((child) => child !== null && child !== undefined && child !== false));
+}
+
+function icon(name, title) {
+  return h("ha-icon", { icon: name, title });
+}
+
+// The label sits in its own span, so it can change without losing the icon.
+function haButton(label, { icon: iconName, appearance = "filled", ...props } = {}) {
+  return h("ha-button", { appearance, ...props }, iconName && h("ha-icon", { slot: "start", icon: iconName }), h("span", {}, label));
+}
+
+// One choice out of a few, as Home Assistant's segmented control.
+function segmented(options, value, onchange, { label, className }) {
+  const control = h("ha-control-select", { class: className, label });
+  control.options = options;
+  control.value = value;
+  control.addEventListener("value-changed", (event) => {
+    event.stopPropagation();
+    onchange(event.detail.value);
+  });
+  return control;
+}
+
+function iconButton(iconName, label, onclick, props = {}) {
+  return h("ha-icon-button", { label, title: label, onclick, ...props }, icon(iconName));
+}
+
+const pad = (number) => String(number).padStart(2, "0");
+const mod = (value, base = DAY) => ((value % base) + base) % base;
+const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+const lerp = (from, to, share) => from + (to - from) * share;
+const snap = (minutes) => Math.round(minutes / SNAP) * SNAP;
+const snap50 = (kelvin) => Math.round(kelvin / 50) * 50;
+const percent = (minutes) => `${(minutes / DAY) * 100}%`;
+const placed = (from, length) => `left:${percent(from)};width:${percent(length)}`;
+const weekdayOf = (date) => (date.getDay() + 6) % 7;
+const minuteOf = (date) => date.getHours() * 60 + date.getMinutes();
+const clone = (value) => JSON.parse(JSON.stringify(value));
+const randomId = () => Array.from({ length: 16 }, () => Math.floor(Math.random() * 16).toString(16)).join("");
+const isTouch = () => matchMedia("(pointer: coarse)").matches;
+const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+
+function toClock(minutes) {
+  const value = mod(Math.round(minutes));
+  return `${pad(Math.floor(value / 60))}:${pad(value % 60)}`;
+}
+
+// Minutes, as the duration Home Assistant's selector reads and writes: negative is before.
+function toDuration(minutes) {
+  return { hours: Math.trunc(minutes / 60), minutes: minutes % 60, seconds: 0 };
+}
+
+function fromDuration(value) {
+  if (!value) return 0;
+  if (typeof value === "string") {
+    const sign = value.trim().startsWith("-") ? -1 : 1;
+    const [hours = 0, minutes = 0] = value.replace("-", "").split(":").map(Number);
+    return clamp(sign * (hours * 60 + minutes), -720, 720);
+  }
+  const { days = 0, hours = 0, minutes = 0, seconds = 0 } = value;
+  return clamp(Math.round(days * 1440 + hours * 60 + minutes + seconds / 60), -720, 720);
+}
+
+function toMinutes(text) {
+  const [hours, minutes] = text.split(":").map(Number);
+  return hours * 60 + minutes;
+}
+
+// Home Assistant's time picker may add seconds; flows store HH:MM.
+const clockValue = (value) => (value ? value.slice(0, 5) : null);
+
+function ensureList(value) {
+  if (value === undefined || value === null) return [];
+  return Array.isArray(value) ? value : [value];
+}
+
+function cleanTarget(value) {
+  const clean = (source) =>
+    Object.fromEntries(TARGET_KEYS.filter((key) => ensureList(source?.[key]).length).map((key) => [key, ensureList(source[key])]));
+  const target = clean(value);
+  const exclude = clean(value?.exclude);
+  return Object.keys(exclude).length ? { ...target, exclude } : target;
+}
+
+// Colors
+
+function hueOf([r, g, b]) {
+  const max = Math.max(r, g, b);
+  const delta = max - Math.min(r, g, b);
+  if (!delta) return [0, 0];
+  const sector = max === r ? (g - b) / delta : max === g ? (b - r) / delta + 2 : (r - g) / delta + 4;
+  return [mod(sector * 60, 360), delta / max];
+}
+
+function kelvinToRgb(kelvin) {
+  const share = clamp((kelvin - 2000) / 4500, 0, 1);
+  const cool = [215, 228, 255];
+  return [255, 170, 90].map((warm, i) => Math.round(lerp(warm, cool[i], share)));
+}
+
+function hsToRgb(hue, saturation) {
+  const channel = (n) => {
+    const k = (n + hue / 60) % 6;
+    return Math.round(255 * (1 - saturation * Math.max(0, Math.min(k, 4 - k, 1))));
+  };
+  return [channel(5), channel(3), channel(1)];
+}
+
+// Home Assistant's own formula, so a white light shows the color Home Assistant gives it.
+function temperatureRgb(kelvin) {
+  const t = kelvin / 100;
+  const red = t <= 66 ? 255 : 329.698727446 * (t - 60) ** -0.1332047592;
+  const green = t <= 66 ? 99.4708025861 * Math.log(t) - 161.1195681661 : 288.1221695283 * (t - 60) ** -0.0755148492;
+  const blue = t >= 66 ? 255 : t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307;
+  return [red, green, blue].map((channel) => clamp(Math.round(channel), 0, 255));
+}
+
+function hueName(rgb) {
+  const [hue, saturation] = hueOf(rgb);
+  if (saturation < 0.15) return "white.neutral";
+  const names = [
+    [15, "red"],
+    [45, "orange"],
+    [70, "yellow"],
+    [165, "green"],
+    [200, "cyan"],
+    [260, "blue"],
+    [300, "purple"],
+    [345, "pink"],
+  ];
+  return `hue.${names.find(([limit]) => hue < limit)?.[1] ?? "red"}`;
+}
+
+function whiteName(kelvin) {
+  if (kelvin < 3300) return "white.warm";
+  return kelvin < 5000 ? "white.neutral" : "white.cool";
+}
+
+function lookColors(look) {
+  // Keeping the color still means on: a soft version of Home Assistant's color for lights that are on.
+  if (look.mode === "keep") {
+    return ["color-mix(in srgb, var(--state-light-active-color, #ffc107) 45%, var(--card-background-color))", "var(--primary-text-color)"];
+  }
+  const rgb = look.mode === "white" ? kelvinToRgb(look.kelvin) : look.rgb;
+  const luminance = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
+  return [`rgb(${rgb.join(",")})`, luminance > 0.55 ? "#1a1a1a" : "#ffffff"];
+}
+
 // Plain on/off entities: no color or brightness, and the engine takes them only when picked
 // themselves or through their device.
 function isSwitch(entityId) {
@@ -675,80 +875,51 @@ function isEntityType(type) {
   return type === "light" || type === "switch" || type === "scene";
 }
 
-function ensureList(value) {
-  if (value === undefined || value === null) return [];
-  return Array.isArray(value) ? value : [value];
-}
-
-function cleanTarget(value) {
-  const clean = (source) =>
-    Object.fromEntries(
-      TARGET_KEYS.filter((key) => ensureList(source?.[key]).length).map((key) => [key, ensureList(source[key])])
-    );
-  const target = clean(value);
-  const exclude = clean(value?.exclude);
-  return Object.keys(exclude).length ? { ...target, exclude } : target;
-}
-
-function icon(name, title) {
-  return h("ha-icon", title ? { icon: name, title } : { icon: name });
-}
-
-function mod(value, base = DAY) {
-  return ((value % base) + base) % base;
-}
-
-function toMinutes(text) {
-  const [hours, minutes] = text.split(":").map(Number);
-  return hours * 60 + minutes;
-}
-
-function toClock(minutes) {
-  const value = mod(Math.round(minutes));
-  return `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`;
-}
-
-function snap(minutes) {
-  return Math.round(minutes / SNAP) * SNAP;
+function newLook() {
+  return { mode: "white", kelvin: 2700, rgb: [255, 255, 255], brightness: 80 };
 }
 
 class LightPlannerPanel extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    this._ready = false;
     this._flows = [];
     this._saved = {};
-    this._selected = null;
-    this._selectedBar = null;
-    this._selectedRow = null;
     this._options = { light: [], area: [], label: [], scene: [], person: [] };
+    this._selected = null;
+    this._selectedRow = null;
+    this._selectedBar = null;
+    this._expanded = new Set();
+    // How a time window's light was set before it went off, did nothing or kept a part, so switching back restores it.
+    this._lastLit = new WeakMap();
+    // Which of a time window's trigger cards, start and end, are open.
+    this._openTriggers = new Set();
     this._preview = null;
     this._previewSeq = 0;
-    this._drag = null;
     const now = new Date();
-    this._pvDay = (now.getDay() + 6) % 7;
-    this._pvTime = clockOf(now);
+    this._day = weekdayOf(now);
+    this._minute = minuteOf(now);
   }
 
   set hass(hass) {
+    const first = !this._hass;
     this._hass = hass;
-    if (!this._ready) {
-      this._ready = true;
-      this._init();
-    }
     this.style.colorScheme = hass.themes?.darkMode ? "dark" : "light";
-    for (const picker of this.shadowRoot.querySelectorAll("ha-selector")) picker.hass = hass;
+    if (first) this._init();
+    for (const element of this.shadowRoot.querySelectorAll("ha-form, ha-selector, ha-menu-button")) element.hass = hass;
   }
 
   set narrow(narrow) {
     this._narrow = narrow;
-    if (this._menu) this._menu.hidden = !narrow;
+    if (this._menuButton) this._menuButton.narrow = narrow;
+  }
+
+  set route(route) {
+    this._route = route;
+    if (this._loaded) this._followRoute();
   }
 
   set panel(_panel) {}
-
-  set route(_route) {}
 
   // Texts
 
@@ -762,22 +933,22 @@ class LightPlannerPanel extends HTMLElement {
     return text.replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "");
   }
 
-  get _locale() {
-    return this._language;
-  }
-
   _plural(prefix, count) {
-    const rule = new Intl.PluralRules(this._locale).select(count);
+    const rule = new Intl.PluralRules(this._language).select(count);
     return this._t(`${prefix}_${rule === "one" ? "one" : "other"}`, { count });
   }
 
   _list(items) {
-    return new Intl.ListFormat(this._locale, { style: "long", type: "conjunction" }).format(items);
+    return new Intl.ListFormat(this._language, { style: "long", type: "conjunction" }).format(items);
+  }
+
+  _weekdays(style) {
+    const format = new Intl.DateTimeFormat(this._language, { weekday: style });
+    return [...Array(7).keys()].map((i) => format.format(new Date(2024, 0, 1 + i)));
   }
 
   get _dayNames() {
-    const format = new Intl.DateTimeFormat(this._locale, { weekday: "short" });
-    return [...Array(7).keys()].map((i) => format.format(new Date(2024, 0, 1 + i)));
+    return this._weekdays("short");
   }
 
   _daysText(days) {
@@ -788,8 +959,16 @@ class LightPlannerPanel extends HTMLElement {
     return this._list(sorted.map((d) => this._dayNames[d]));
   }
 
+  _choices(prefix, values, mode = "dropdown") {
+    return { select: { mode, options: values.map((value) => ({ value, label: this._t(`${prefix}.${value}`) })) } };
+  }
+
   _nameOf(type, id) {
-    return this._options[type].find((item) => item.id === id)?.name ?? id;
+    return this._options[type]?.find((item) => item.id === id)?.name ?? id;
+  }
+
+  _personName(id) {
+    return id ? (this._hass.states[id]?.attributes.friendly_name ?? this._nameOf("person", id)) : "?";
   }
 
   // Names like Home Assistant's own pickers: the entity's name, then "Area ▸ Device".
@@ -799,11 +978,12 @@ class LightPlannerPanel extends HTMLElement {
     const entity = part("entity");
     const device = part("device");
     const area = part("area");
-    const friendly = state?.attributes.friendly_name;
     // A light without its own name reports its device's name as the entity's name too.
     const ownDevice = entity && entity !== device ? device : "";
-    const secondary = [area, part("parent_device"), ownDevice].filter(Boolean).join(" ▸ ");
-    return { primary: entity || device || friendly || entityId, secondary, area, device };
+    const primary = entity || device || state?.attributes.friendly_name || entityId;
+    // A light named like its room needs no "Hallway ▸ Hallway".
+    const secondary = [area, part("parent_device"), ownDevice].filter((name) => name && name !== primary).join(" ▸ ");
+    return { primary, secondary, area: area === primary ? "" : area, device };
   }
 
   _entityLabel(entityId) {
@@ -813,33 +993,32 @@ class LightPlannerPanel extends HTMLElement {
 
   _lookPhrase(look) {
     const percent = look.brightness;
-    if (look.mode === "keep") {
-      return percent === null ? this._t("s.look_on") : this._t("s.look_on_percent", { percent });
-    }
+    if (look.mode === "keep") return percent === null ? this._t("s.look_on") : this._t("s.look_on_percent", { percent });
     const name = this._t(look.mode === "white" ? whiteName(look.kelvin) : hueName(look.rgb));
-    return percent === null
-      ? this._t("s.look_named", { look: name })
-      : this._t("s.look_named_percent", { look: name, percent });
+    return this._t(percent === null ? "s.look_named" : "s.look_named_percent", { look: name, percent });
   }
 
   _lookLabel(look) {
     if (look.mode === "off") return this._t("off");
     if (look.mode === "unchanged") return this._t("look_mode.unchanged");
-    const phrase = this._lookPhrase(look);
-    return phrase.charAt(0).toUpperCase() + phrase.slice(1);
+    return capitalize(this._lookPhrase(look));
   }
 
+  // "15 min before sunset (16:12)": the sun's moment on the simulated day, so it reads as a time.
   _sunText(anchor) {
     const sun = this._t(`s.sun.${anchor.type}`);
-    if (!anchor.offset) return sun;
-    return this._t(anchor.offset > 0 ? "s.after" : "s.before", { minutes: Math.abs(anchor.offset), sun });
+    const when = anchor.offset ? this._t(anchor.offset > 0 ? "s.after" : "s.before", { minutes: Math.abs(anchor.offset), sun }) : sun;
+    return this._t("s.at", { when, time: toClock(this._sunMinutes(anchor.type) + (anchor.offset ?? 0)) });
   }
 
   _startText(start) {
     if (start.type === "time") return start.time || "?";
     const text =
       start.type === "sun_elevation"
-        ? this._t("s.elevation", { deg: start.elevation ?? "?" })
+        ? this._t("s.at", {
+            when: this._t("s.elevation", { deg: start.elevation ?? "?" }),
+            time: toClock(this._belowMinutes(start.elevation ?? 12)),
+          })
         : this._sunText(start);
     return start.time ? this._t("s.not_before", { start: text, time: start.time }) : text;
   }
@@ -854,8 +1033,13 @@ class LightPlannerPanel extends HTMLElement {
       ensureList(target?.[key]).map((id) => ({
         type: key === "entity_id" ? (id.startsWith("scene.") ? "scene" : isSwitch(id) ? "switch" : "light") : types[key],
         id,
-      }))
+      })),
     );
+  }
+
+  _onlyScenes(row) {
+    const items = this._targetItems(row.target);
+    return items.length > 0 && items.every((item) => item.type === "scene");
   }
 
   // Every pick is a switch, or a device holding switches and no light: color makes no sense there.
@@ -871,9 +1055,9 @@ class LightPlannerPanel extends HTMLElement {
     return items.length > 0 && items.every(switchOnly);
   }
 
-  _onlyScenes(row) {
-    const items = this._targetItems(row.target);
-    return items.length > 0 && items.every((item) => item.type === "scene");
+  // A switch row's time window only turns things on, off, or leaves them alone.
+  _switchedOn(row, look) {
+    return this._onlySwitches(row) && look.mode !== "off" && look.mode !== "unchanged";
   }
 
   _deviceArea(id) {
@@ -909,115 +1093,89 @@ class LightPlannerPanel extends HTMLElement {
   _targetText(row) {
     const names = this._list(this._targetItems(row.target).map((item) => this._itemText(item)));
     const excluded = this._targetItems(row.target.exclude).map((item) => this._itemText(item));
-    if (!excluded.length) return names;
-    return this._t("s.without", { names, excluded: this._list(excluded) });
+    return excluded.length ? this._t("s.without", { names, excluded: this._list(excluded) }) : names;
+  }
+
+  _rowName(row) {
+    return (
+      this._targetItems(row.target)
+        .map((item) => this._itemName(item))
+        .join(", ") || "?"
+    );
   }
 
   _barSentence(row, bar) {
+    const { mode } = bar.look;
     const vars = {
       who: this._targetText(row),
       start: this._startText(bar.start),
       end: this._endText(bar.end),
-      look: bar.look.mode === "off" || bar.look.mode === "unchanged" ? "" : this._lookPhrase(bar.look),
+      look: mode === "off" || mode === "unchanged" ? "" : this._lookPhrase(bar.look),
     };
+    if (this._switchedOn(row, bar.look)) vars.look = this._t("s.look_on");
     let key = "s.bar_on";
-    const switches = this._onlySwitches(row);
-    if (switches && vars.look) vars.look = this._t("s.look_on");
     if (this._onlyScenes(row)) key = "s.bar_scene";
-    else if (bar.look.mode === "off") key = "s.bar_off";
-    else if (bar.look.mode === "unchanged") key = "s.bar_unchanged";
-    else if (bar.at_start === "adjust" && !switches) {
-      key = bar.look.mode === "keep" && bar.look.brightness === null ? "s.bar_keep" : "s.bar_adjust";
-    }
+    else if (mode === "off" || mode === "unchanged") key = `s.bar_${mode}`;
+    else if (bar.at_start === "adjust" && !this._onlySwitches(row)) key = mode === "keep" && bar.look.brightness === null ? "s.bar_keep" : "s.bar_adjust";
     let after = "";
-    if (bar.look.mode !== "unchanged") {
+    if (mode !== "unchanged") {
       if (bar.at_end === "restore") after = this._t("s.then_restore");
-      else if (bar.at_end === "turn_off" && bar.look.mode !== "off") after = this._t("s.then_off");
+      else if (bar.at_end === "turn_off" && mode !== "off") after = this._t("s.then_off");
     }
-    const sentence = `${this._t(key, vars)}${after}.`;
-    return sentence.charAt(0).toUpperCase() + sentence.slice(1);
+    return capitalize(`${this._t(key, vars)}${after}.`);
   }
 
-  _renderSummary(flow) {
-    const bars = flow.rows.flatMap((row) => row.bars.map((bar) => [this._span(bar)[0], row, bar]));
+  _summary(flow) {
     if (!flow.days.length) return [this._t("s.pick_day")];
+    const bars = flow.rows.flatMap((row) => row.bars.map((bar) => [this._span(bar)[0], row, bar]));
     if (!bars.length) return [this._t("s.no_bars")];
     const hour = this._axisHour(flow);
     bars.sort((a, b) => this._relative(a[0], hour) - this._relative(b[0], hour));
-    const person = flow.person ? this._nameOf("person", flow.person) : "?";
     const intro = this._t("s.intro", {
       days: this._daysText(flow.days),
-      condition: this._t(`s.cond.${flow.condition}`, { person }),
+      condition: this._t(`s.cond.${flow.condition}`, { person: this._personName(flow.person) }),
     });
     return [
       intro,
-      h("ul", {}, bars.map(([, row, bar]) => h("li", {}, this._barSentence(row, bar)))),
-      flow.condition === "nobody_home"
-        ? null
-        : this._t(flow.on_arrival === "apply" ? "s.arrival_apply" : "s.arrival_nothing"),
+      h(
+        "ul",
+        {},
+        bars.map(([, row, bar]) => h("li", {}, this._barSentence(row, bar))),
+      ),
+      flow.condition === "nobody_home" ? null : this._t(flow.on_arrival === "apply" ? "s.arrival_apply" : "s.arrival_nothing"),
       flow.respect_manual ? h("div", {}, this._t("s.manual", { hours: flow.manual_hours })) : null,
     ];
+  }
+
+  // Home Assistant's form: a schema of selectors, labeled from our texts.
+  _form(schema, data, labels, onchange, helpers = {}) {
+    const form = document.createElement("ha-form");
+    form.hass = this._hass;
+    form.schema = schema;
+    form.data = data;
+    form.computeLabel = (item) => labels[item.name] ?? "";
+    form.computeHelper = (item) => helpers[item.name];
+    form.addEventListener("value-changed", (event) => {
+      event.stopPropagation();
+      onchange(event.detail.value, form);
+    });
+    return form;
+  }
+
+  _toast(message) {
+    this.dispatchEvent(new CustomEvent("hass-notification", { detail: { message }, bubbles: true, composed: true }));
   }
 
   // Data
 
   async _init() {
-    const root = this.shadowRoot;
-    this._menu = h(
-      "button",
-      {
-        "aria-label": "Menu",
-        hidden: !this._narrow,
-        onclick: () => this.dispatchEvent(new Event("hass-toggle-menu", { bubbles: true, composed: true })),
-      },
-      "☰"
-    );
-    this._flowsEl = h("div");
-    this._showingEl = h("span", { class: "muted" });
-    this._editorEl = h("div");
-    this._previewEl = h("div", { class: "card" });
-    this._pageError = h("p", { class: "error" });
-    root.replaceChildren(
-      h("style", {}, STYLE),
-      h("header", {}, this._menu, this._t("title")),
-      h(
-        "main",
-        {},
-        this._pageError,
-        h(
-          "div",
-          { class: "card flows" },
-          h(
-            "div",
-            { class: "head" },
-            h("div", {}, h("div", {}, this._t("flows")), this._showingEl),
-            h("button", { class: "primary", onclick: () => this._addFlow() }, `+ ${this._t("new_flow")}`)
-          ),
-          h(
-            "div",
-            { class: "flow-axis" },
-            h("div"),
-            h(
-              "div",
-              { class: "axis-all" },
-              [0, 6, 12, 18, 24].map((hour) =>
-                h(
-                  "span",
-                  {
-                    style: `left:${(hour / 24) * 100}%;transform:translateX(${hour === 24 ? "-100%" : hour === 0 ? "0" : "-50%"})`,
-                  },
-                  String(hour)
-                )
-              )
-            )
-          ),
-          this._flowsEl
-        ),
-        this._editorEl,
-        this._previewEl
-      )
-    );
-    this._buildPreviewControls();
+    this._menuButton = h("ha-menu-button");
+    this._menuButton.hass = this._hass;
+    this._menuButton.narrow = this._narrow;
+    this._toolbar = h("header", { class: "toolbar" });
+    this._main = h("main");
+    this._pageError = h("ha-alert", { "alert-type": "error", hidden: true });
+    this.shadowRoot.replaceChildren(h("style", {}, STYLE), this._toolbar, this._main);
     try {
       const [options, list] = await Promise.all([
         this._hass.callWS({ type: "light_planner/options" }),
@@ -1027,19 +1185,100 @@ class LightPlannerPanel extends HTMLElement {
       this._flows = list.flows.map(clone);
       for (const flow of list.flows) this._saved[flow.id] = JSON.stringify(flow);
     } catch (err) {
-      this._pageError.textContent = err.message;
+      this._showPageError(err.message);
     }
-    this._renderFlows();
-    this._renderEditor();
+    this._loaded = true;
+    this._followRoute(true);
     this._requestPreview();
   }
 
+  _showPageError(text) {
+    this._pageError.textContent = text;
+    this._pageError.hidden = !text;
+  }
+
   get _current() {
-    return this._flows.find((f) => f.id === this._selected) ?? null;
+    return this._flows.find((flow) => flow.id === this._selected) ?? null;
   }
 
   _isDirty(flow) {
     return this._saved[flow.id] !== JSON.stringify(flow);
+  }
+
+  // The open flow lives in the URL, so the back button and links work like elsewhere in Home Assistant.
+  _followRoute(force = false) {
+    const id = /^\/flow\/([^/]+)/.exec(this._route?.path ?? "")?.[1] ?? null;
+    const known = id && this._flows.some((flow) => flow.id === id) ? id : null;
+    if (force || known !== this._selected) this._open(known);
+  }
+
+  _navigate(id) {
+    const prefix = this._route?.prefix ?? "/light-planner";
+    history.pushState(null, "", id ? `${prefix}/flow/${id}` : prefix);
+    window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
+    // Outside of Home Assistant's router nobody hands the route back, so follow it here as well.
+    this.route = { prefix, path: id ? `/flow/${id}` : "" };
+  }
+
+  _open(id) {
+    this._selected = id;
+    this._selectedRow = null;
+    this._selectedBar = null;
+    this._expanded.clear();
+    this._pickingCondition = false;
+    this._render();
+    window.scrollTo?.({ top: 0 });
+  }
+
+  _render() {
+    const flow = this._current;
+    this._ov = null;
+    this._ed = null;
+    this._renderToolbar();
+    fill(this._main, this._pageError, flow ? this._buildEditor(flow) : this._buildOverview());
+  }
+
+  _renderToolbar() {
+    const flow = this._current;
+    if (!flow) {
+      fill(this._toolbar, this._menuButton, h("h1", {}, this._t("title")));
+      return;
+    }
+    const actions = [
+      ["duplicate", "mdi:content-copy"],
+      flow.enabled ? ["disable", "mdi:toggle-switch-off-outline"] : ["enable", "mdi:toggle-switch-outline"],
+      ["delete", "mdi:delete-outline", "danger"],
+    ];
+    const menu = h(
+      "ha-dropdown",
+      { placement: "bottom-end" },
+      iconButton("mdi:dots-vertical", this._t("more"), null, { slot: "trigger" }),
+      actions.map(([action, iconName, variant]) =>
+        h("ha-dropdown-item", { value: action, variant }, h("ha-icon", { slot: "icon", icon: iconName }), this._t(action)),
+      ),
+    );
+    menu.addEventListener("wa-select", (event) => this._menuAction(event.detail.item.value));
+    this._toolbarEnabled = flow.enabled;
+    this._titleEl = h("h1", {}, flow.name.trim() || this._t("unnamed"));
+    fill(
+      this._toolbar,
+      iconButton("mdi:arrow-left", this._t("back"), () => this._navigate(null)),
+      this._titleEl,
+      iconButton("mdi:help-circle-outline", this._t("help"), () => this._showHelp()),
+      iconButton("mdi:play", this._t("apply_now"), () => this._applyNow()),
+      menu,
+    );
+  }
+
+  _menuAction(action) {
+    const flow = this._current;
+    if (action === "duplicate") this._duplicate();
+    else if (action === "delete") this._confirmDelete();
+    else {
+      flow.enabled = action === "enable";
+      this._ed.enabled.checked = flow.enabled;
+      this._changed();
+    }
   }
 
   _addFlow() {
@@ -1056,20 +1295,14 @@ class LightPlannerPanel extends HTMLElement {
       rows: [],
     };
     this._flows.push(flow);
-    this._selected = flow.id;
-    this._selectedBar = null;
-    this._selectedRow = null;
-    this._renderFlows();
-    this._renderEditor();
-    this._revealEditor();
+    this._navigate(flow.id);
     this._requestPreview();
   }
 
-  // The copy stays unsaved until the user has changed what should differ, usually the weekdays.
+  // The copy stays unsaved until you've changed what should differ, usually the days.
   _duplicate() {
     const source = this._current;
-    if (!source) return;
-    const flow = JSON.parse(JSON.stringify(source));
+    const flow = clone(source);
     flow.id = randomId();
     flow.name = this._t("copy_name", { name: source.name });
     for (const row of flow.rows) {
@@ -1077,40 +1310,20 @@ class LightPlannerPanel extends HTMLElement {
       for (const bar of row.bars) bar.id = randomId();
     }
     this._flows.splice(this._flows.indexOf(source) + 1, 0, flow);
-    this._selected = flow.id;
-    this._selectedBar = null;
-    this._selectedRow = null;
-    this._renderFlows();
-    this._renderEditor();
-    this._revealEditor();
+    this._navigate(flow.id);
+    this._toast(this._t("duplicated"));
     this._requestPreview();
-  }
-
-  // A second tap on the open flow closes it.
-  _select(id) {
-    this._selected = id === this._selected ? null : id;
-    this._selectedBar = null;
-    this._selectedRow = null;
-    this._renderFlows();
-    this._renderEditor();
-    this._syncSimulation();
-    if (this._selected) this._revealEditor();
-  }
-
-  // On a phone the editor opens below the list, out of sight.
-  _revealEditor() {
-    if (isTouch()) this._editorEl.scrollIntoView({ block: "start" });
   }
 
   _changed() {
-    this._renderFlows();
-    this._renderTimeline();
-    this._refreshEditorState();
-    this._renderPreviewResult();
+    if (this._ed) {
+      this._renderTimeline();
+      this._refreshEditor();
+    }
     this._requestPreview();
   }
 
-  // Merged, not restarted: while the slider moves, every round trip shows the latest time.
+  // Merged, not restarted: while the cursor moves, every round trip shows the latest time.
   _requestPreview() {
     if (this._previewLoading) {
       this._previewAgain = true;
@@ -1129,22 +1342,15 @@ class LightPlannerPanel extends HTMLElement {
       const result = await this._hass.callWS({
         type: "light_planner/preview",
         flows: this._flows,
-        weekday: this._pvDay,
-        time: this._pvTime,
+        weekday: this._day,
+        time: toClock(this._minute),
       });
       if (seq !== this._previewSeq) return;
       this._preview = result;
-      this._pageError.textContent = "";
-      this._renderFlows();
-      this._renderPreviewResult();
-      if (!this._drag) this._renderTimeline();
-      this._refreshEditorState();
-      if (JSON.stringify(result.flows?.[this._selected]?.manual ?? []) !== this._manualShown) {
-        this._manualShown = JSON.stringify(result.flows?.[this._selected]?.manual ?? []);
-        this._renderManual();
-      }
+      this._showPageError("");
+      this._previewArrived();
     } catch (err) {
-      this._pageError.textContent = err.message;
+      this._showPageError(err.message);
     } finally {
       this._previewLoading = false;
       if (this._previewAgain) {
@@ -1154,59 +1360,84 @@ class LightPlannerPanel extends HTMLElement {
     }
   }
 
+  _previewArrived() {
+    if (this._ov) {
+      this._renderRows();
+      this._renderLights();
+      this._renderAgenda();
+    }
+    if (this._ed) {
+      if (!this._drag) this._renderTimeline();
+      this._refreshEditor();
+      // The light card offers sliders for what the row's lights support, which the preview has just told.
+      const row = this._current?.rows.find((r) => r.id === this._selectedRow);
+      if (row && this._selectedBar && this._shownAbilities && JSON.stringify(this._abilities(row)) !== this._shownAbilities) this._renderDetail();
+      this._renderManualNow();
+    }
+  }
+
+  async _call(message) {
+    this._showError("");
+    try {
+      return await this._hass.callWS(message);
+    } catch (err) {
+      this._showError(err.message);
+      throw err;
+    }
+  }
+
+  _showError(text) {
+    const translated = I18N[this._language][`err.${text}`] ?? text;
+    const target = this._ed?.error ?? this._pageError;
+    target.textContent = translated;
+    target.hidden = !translated;
+  }
+
   async _save() {
     const flow = this._current;
-    if (!flow) return;
-    this._error("");
-    try {
-      const result = await this._hass.callWS({ type: "light_planner/save", flow });
-      Object.assign(flow, result.flow);
-      this._saved[flow.id] = JSON.stringify(flow);
-      this._renderFlows();
-      this._refreshEditorState();
-      this._requestPreview();
-    } catch (err) {
-      this._error(err.message);
-    }
+    const result = await this._call({ type: "light_planner/save", flow }).catch(() => null);
+    if (!result) return;
+    Object.assign(flow, result.flow);
+    this._saved[flow.id] = JSON.stringify(flow);
+    this._toast(this._t("saved"));
+    this._refreshEditor();
+    this._requestPreview();
   }
 
-  async _applyNow(button) {
-    this._error("");
-    try {
-      await this._hass.callWS({ type: "light_planner/apply_now", flow: this._current });
-      button.textContent = this._t("applied");
-      setTimeout(() => (button.textContent = this._t("apply_now")), 1500);
-    } catch (err) {
-      this._error(err.message);
-    }
-  }
-
-  async _delete(button) {
-    if (!button.dataset.armed) {
-      button.dataset.armed = "1";
-      button.textContent = this._t("delete_confirm");
-      setTimeout(() => {
-        delete button.dataset.armed;
-        button.textContent = this._t("delete");
-      }, 4000);
-      return;
-    }
+  async _applyNow() {
     const flow = this._current;
-    try {
-      if (this._saved[flow.id]) {
-        await this._hass.callWS({ type: "light_planner/delete", flow_id: flow.id });
-      }
-      delete this._saved[flow.id];
-      this._flows = this._flows.filter((f) => f.id !== flow.id);
-      this._selected = null;
-      this._selectedBar = null;
-      this._selectedRow = null;
-      this._renderFlows();
-      this._renderEditor();
-      this._requestPreview();
-    } catch (err) {
-      this._error(err.message);
+    if ((await this._call({ type: "light_planner/apply_now", flow }).catch(() => false)) !== false) {
+      this._toast(this._t("applied", { name: flow.name }));
     }
+  }
+
+  _confirmDelete() {
+    const flow = this._current;
+    const alert = h(
+      "ha-alert",
+      { "alert-type": "warning", title: this._t("delete_confirm", { name: flow.name.trim() || this._t("unnamed") }) },
+      this._t("delete_body"),
+      h(
+        "div",
+        { slot: "action", style: "display:flex;gap:4px" },
+        haButton(this._t("cancel"), { appearance: "plain", onclick: () => alert.remove() }),
+        haButton(this._t("delete"), { appearance: "accent", variant: "danger", onclick: () => this._delete() }),
+      ),
+    );
+    fill(this._ed.alerts, alert);
+    window.scrollTo?.({ top: 0, behavior: "smooth" });
+  }
+
+  async _delete() {
+    const flow = this._current;
+    if (this._saved[flow.id]) {
+      if ((await this._call({ type: "light_planner/delete", flow_id: flow.id }).catch(() => false)) === false) return;
+    }
+    delete this._saved[flow.id];
+    this._flows = this._flows.filter((item) => item !== flow);
+    this._navigate(null);
+    this._toast(this._t("deleted", { name: flow.name.trim() || this._t("unnamed") }));
+    this._requestPreview();
   }
 
   _discard() {
@@ -1214,26 +1445,24 @@ class LightPlannerPanel extends HTMLElement {
     const saved = this._saved[flow.id];
     if (!saved) return;
     this._flows[this._flows.indexOf(flow)] = JSON.parse(saved);
-    this._selectedBar = null;
-    this._selectedRow = null;
-    this._renderFlows();
-    this._renderEditor();
+    this._open(flow.id);
     this._requestPreview();
   }
 
-  _error(text) {
-    text = I18N[this._language][`err.${text}`] ?? text;
-    if (this._errorEl) this._errorEl.textContent = text;
+  async _clearManual(entityId) {
+    await this._call({ type: "light_planner/clear_manual", entity_id: entityId }).catch(() => null);
+    this._requestPreview();
   }
 
   // Times on the timeline, all in minutes of the simulated day
 
   _sunMinutes(kind) {
     const hours = this._preview?.sun?.[kind];
-    if (hours !== null && hours !== undefined) return hours * 60;
+    if (typeof hours === "number") return hours * 60;
     return kind === "sunset" ? 18 * 60 : 6 * 60;
   }
 
+  // The sun's elevation is known in steps; between two of them the time is interpolated.
   _belowMinutes(degrees) {
     const points = this._preview?.sun?.below ?? [];
     if (!points.length) return this._sunMinutes("sunset");
@@ -1244,25 +1473,19 @@ class LightPlannerPanel extends HTMLElement {
       if (point[0] >= degrees && point[0] <= upper[0]) upper = point;
     }
     if (lower[0] === upper[0]) return lower[1] * 60;
-    const share = (degrees - lower[0]) / (upper[0] - lower[0]);
-    return (lower[1] + (upper[1] - lower[1]) * share) * 60;
+    return lerp(lower[1], upper[1], (degrees - lower[0]) / (upper[0] - lower[0])) * 60;
   }
 
   _degreesAt(minutes) {
     const points = this._preview?.sun?.below ?? [];
     if (!points.length) return 12;
-    let best = points[0];
-    let next = null;
-    for (const point of points) {
-      if (Math.abs(point[1] * 60 - minutes) < Math.abs(best[1] * 60 - minutes)) best = point;
-    }
-    for (const point of points) {
-      const between = (point[1] * 60 - minutes) * (best[1] * 60 - minutes) < 0;
-      if (between && (!next || Math.abs(point[1] * 60 - minutes) < Math.abs(next[1] * 60 - minutes))) next = point;
-    }
+    const gap = ([, hours]) => hours * 60 - minutes;
+    const closest = (list) => list.reduce((best, point) => (best && Math.abs(gap(best)) <= Math.abs(gap(point)) ? best : point), null);
+    const best = closest(points);
+    const next = closest(points.filter((point) => gap(point) * gap(best) < 0));
     if (!next) return best[0];
-    const share = (minutes - best[1] * 60) / ((next[1] - best[1]) * 60);
-    return Math.round((best[0] + (next[0] - best[0]) * share) * 2) / 2;
+    const share = -gap(best) / (gap(next) - gap(best));
+    return Math.round(lerp(best[0], next[0], share) * 2) / 2;
   }
 
   _startMinutes(start) {
@@ -1279,18 +1502,15 @@ class LightPlannerPanel extends HTMLElement {
 
   _span(bar) {
     const start = mod(this._startMinutes(bar.start) ?? 18 * 60);
-    let end = this._endMinutes(bar.end) ?? start + 60;
-    end = mod(end);
+    let end = mod(this._endMinutes(bar.end) ?? start + 60);
     if (end <= start) end += DAY;
     return [start, end];
   }
 
+  // The timeline starts at an hour no bar crosses, as close to noon as possible.
   _axisHour(flow) {
     const spans = flow.rows.flatMap((row) => row.bars.map((bar) => this._span(bar)));
-    const crosses = (hour) =>
-      spans.some(([start, end]) =>
-        [hour * 60, hour * 60 + DAY].some((moment) => start < moment && moment < end)
-      );
+    const crosses = (hour) => spans.some(([start, end]) => [hour * 60, hour * 60 + DAY].some((moment) => start < moment && moment < end));
     for (let distance = 0; distance < 12; distance++) {
       for (const hour of [mod(12 + distance, 24), mod(12 - distance, 24)]) {
         if (!crosses(hour)) return hour;
@@ -1312,396 +1532,757 @@ class LightPlannerPanel extends HTMLElement {
       let moment = mod(minutes);
       if (isStart && anchor.time) moment = Math.max(moment, toMinutes(anchor.time));
       const offset = mod(moment - this._sunMinutes(anchor.type) + 720) - 720;
-      anchor.offset = Math.max(-720, Math.min(720, snap(offset)));
+      anchor.offset = clamp(snap(offset), -720, 720);
     }
   }
 
-  // Flow list
-
   _paint(row, bar) {
-    if (this._onlyScenes(row)) return ["paint-scene", ""];
-    if (this._onlySwitches(row) && bar.look.mode !== "off" && bar.look.mode !== "unchanged") return ["paint-scene", ""];
-    if (bar.look.mode === "off") return ["paint-off", ""];
-    if (bar.look.mode === "unchanged") return ["paint-unchanged", ""];
+    if (this._onlyScenes(row) || this._switchedOn(row, bar.look)) return ["paint-scene", ""];
+    if (bar.look.mode === "off" || bar.look.mode === "unchanged") return [`paint-${bar.look.mode}`, ""];
     const [background, color] = lookColors(bar.look);
     return ["", `background:${background};color:${color};`];
   }
 
-  _renderFlows() {
-    this._showingEl.textContent = this._t("showing", { day: this._dayNames[this._pvDay] });
-    const today = (new Date().getDay() + 6) % 7;
-    const now = new Date();
-    const nowHours = now.getHours() + now.getMinutes() / 60;
-    this._flowsEl.replaceChildren(
-      ...this._flows.map((flow) => {
-        const details = this._preview?.flows?.[flow.id];
-        const height = 40 / Math.max(1, flow.rows.length);
-        const marks = flow.rows.flatMap((row, index) =>
-          row.bars.flatMap((bar) =>
-            (details?.bars?.[bar.id] ?? []).map(([from, to]) => {
-              const [paint, style] = this._paint(row, bar);
-              return h("div", {
-                class: paint,
-                style: `${style}left:${(from / 24) * 100}%;width:${((to - from) / 24) * 100}%;top:${4 + index * height}px;height:${Math.max(3, height - 1)}px`,
-              });
-            })
-          )
-        );
-        const conditionText = this._t(`condition.${flow.condition}`);
-        return h(
+  // What a time window does when it starts or ends, in a few words.
+  _startEffect(row, bar) {
+    const { look } = bar;
+    if (this._onlyScenes(row)) return this._t("agenda.scene");
+    if (look.mode === "off" || look.mode === "unchanged") return this._t(`agenda.${look.mode}`);
+    if (this._onlySwitches(row)) return this._t("on");
+    if (bar.at_start !== "adjust") return this._lookLabel(look);
+    if (look.mode === "keep" && look.brightness === null) return this._t("agenda.keep");
+    return this._t("agenda.adjust", { look: this._lookLabel(look) });
+  }
+
+  _endEffect(bar, handover) {
+    if (bar.look.mode === "unchanged") return this._t("agenda.end");
+    if (handover) return this._t("agenda.handover");
+    if (bar.at_end === "restore") return this._t("agenda.end_restore");
+    if (bar.at_end === "turn_off" && bar.look.mode !== "off") return this._t("agenda.end_off");
+    return this._t("agenda.end");
+  }
+
+  // Overview: every flow on the simulated day, with a cursor for the simulated moment.
+
+  _buildOverview() {
+    if (!this._flows.length) {
+      return h(
+        "ha-card",
+        {},
+        h(
+          "div",
+          { class: "empty" },
+          h("div", { class: "art" }, icon("mdi:chart-gantt")),
+          h("h2", {}, this._t("empty_title")),
+          h("p", {}, this._t("empty_body")),
+          haButton(this._t("new_flow"), { icon: "mdi:plus", appearance: "accent", onclick: () => this._addFlow() }),
+        ),
+      );
+    }
+    const days = segmented(
+      this._dayNames.map((label, index) => ({ value: String(index), label })),
+      String(this._day),
+      (value) => this._simulate(Number(value), this._minute),
+      { label: this._t("day"), className: "day-select" },
+    );
+    const scroller = h("div", {
+      class: "tl-scroll",
+      onscroll: () => this._scrolled(),
+      onscrollend: () => this._scrollEnded(),
+      onpointerdown: (event) => this._panStart(event),
+      onpointermove: (event) => this._panMove(event),
+      onpointerup: () => this._panEnd(),
+      onpointercancel: () => this._panEnd(),
+    });
+    // Someone scrolling the day themselves takes over from a scroll set here.
+    scroller.addEventListener("wheel", () => this._scrollEnded(), { passive: true });
+    const knob = h("div", {
+      class: "knob",
+      tabindex: 0,
+      role: "slider",
+      "aria-label": this._t("time_cursor"),
+      "aria-valuemin": 0,
+      "aria-valuemax": DAY - 1,
+      onkeydown: (event) => this._knobKey(event),
+    });
+    this._ov = {
+      days,
+      scroller,
+      knob,
+      content: h("div", { class: "tl-content" }),
+      timeline: h("div", { class: "timeline" }, scroller, h("div", { class: "playhead" }, knob)),
+      lightsTitle: h("h3"),
+      lights: h("div"),
+      agendaTitle: h("h3"),
+      agenda: h("div", { class: "agenda" }),
+    };
+    const card = h(
+      "ha-card",
+      {},
+      h(
+        "div",
+        { class: "ov-head" },
+        h("h2", {}, this._t("flows")),
+        haButton(this._t("new_flow"), { icon: "mdi:plus", appearance: "accent", onclick: () => this._addFlow() }),
+      ),
+      h(
+        "div",
+        { class: "ov-controls" },
+        days,
+        haButton(this._t("now"), {
+          icon: "mdi:clock-outline",
+          appearance: "plain",
+          onclick: () => this._simulate(weekdayOf(new Date()), minuteOf(new Date())),
+        }),
+      ),
+      this._ov.timeline,
+      h(
+        "div",
+        { class: "ov-bottom" },
+        h("section", {}, this._ov.lightsTitle, h("p", { class: "hint" }, this._t("sim_note")), this._ov.lights),
+        h("section", {}, this._ov.agendaTitle, this._ov.agenda),
+      ),
+    );
+    scroller.append(this._ov.content);
+    // The width of a day follows the card: half a day fits on a wide screen, a quarter on a phone.
+    new ResizeObserver(() => this._sizeTimeline()).observe(scroller);
+    this._renderRows();
+    this._renderLights();
+    this._renderAgenda();
+    return card;
+  }
+
+  _sizeTimeline() {
+    const { scroller, timeline } = this._ov ?? {};
+    if (!scroller?.isConnected) return;
+    const visible = scroller.clientWidth - parseFloat(getComputedStyle(timeline).getPropertyValue("--lp-list-col"));
+    if (visible <= 0) return;
+    timeline.style.setProperty("--lp-side", `${visible / 2}px`);
+    timeline.style.setProperty("--lp-day", `${visible * (visible < 480 ? 4 : 2)}px`);
+    this._scrollTo(this._minute);
+  }
+
+  _dayWidth() {
+    return this._ov.content.querySelector(".tl-day")?.getBoundingClientRect().width || 1;
+  }
+
+  // The red line stands in the middle, so scrolling by one day's width covers 00:00 to 24:00.
+  // While the day scrolls to a time set here, the positions on the way aren't times anyone picked: they're ignored
+  // until the scroll ends, or someone scrolls, swipes or drags the day themselves.
+  _scrollTo(minute, smooth = false) {
+    this._scrollTarget = minute;
+    clearTimeout(this._scrollTimer);
+    this._scrollTimer = setTimeout(() => this._scrollEnded(), smooth ? 1000 : 100);
+    this._ov.scroller.scrollTo({ left: (minute / DAY) * this._dayWidth(), behavior: smooth ? "smooth" : "instant" });
+  }
+
+  _scrollEnded() {
+    this._scrollTarget = undefined;
+  }
+
+  _scrolled() {
+    if (this._scrollTarget !== undefined) return;
+    const minute = clamp(Math.round((this._ov.scroller.scrollLeft / this._dayWidth()) * DAY), 0, DAY - 1);
+    if (minute !== this._minute) this._simulate(this._day, minute, true);
+  }
+
+  // A mouse drags the day the way a finger does.
+  _panStart(event) {
+    this._scrollEnded();
+    if (event.pointerType !== "mouse" || event.button !== 0 || event.target.closest(".flow-name")) return;
+    this._pan = { x: event.clientX, left: this._ov.scroller.scrollLeft };
+    this._ov.scroller.setPointerCapture(event.pointerId);
+    this._ov.scroller.classList.add("panning");
+  }
+
+  _panMove(event) {
+    if (!this._pan) return;
+    this._ov.scroller.scrollLeft = this._pan.left - (event.clientX - this._pan.x);
+  }
+
+  _panEnd() {
+    this._pan = null;
+    this._ov?.scroller.classList.remove("panning");
+  }
+
+  _renderRows() {
+    const sun = this._preview?.sun;
+    const nights =
+      typeof sun?.sunset === "number" && typeof sun?.sunrise === "number"
+        ? [
+            [sun.sunset, 24],
+            [0, sun.sunrise],
+          ]
+        : [];
+    const axis = h(
+      "div",
+      { class: "ov-row axis" },
+      h("div"),
+      h(
+        "div",
+        { class: "tl-day" },
+        [...Array(24).keys()].map((hour) => h("span", { style: `left:${(hour / 24) * 100}%` }, pad(hour))),
+      ),
+    );
+    const rows = this._flows.map((flow) => {
+      const bars = this._preview?.flows?.[flow.id]?.bars ?? {};
+      const height = 40 / Math.max(1, flow.rows.length);
+      const marks = flow.rows.flatMap((row, index) =>
+        row.bars.flatMap((bar) =>
+          (bars[bar.id] ?? []).map(([from, to]) => {
+            const [paint, style] = this._paint(row, bar);
+            return h("div", {
+              class: `mark ${paint}`,
+              title: `${toClock(from * 60)}–${toClock(to * 60)} · ${this._rowName(row)} · ${this._startEffect(row, bar)}`,
+              style: `${style}${placed(from * 60, (to - from) * 60)};top:${8 + index * height}px;height:${Math.max(3, height - 2)}px`,
+            });
+          }),
+        ),
+      );
+      const conditionIcon = ICONS.condition[flow.condition];
+      return h(
+        "div",
+        { class: `ov-row${flow.enabled ? "" : " off"}` },
+        h(
           "button",
-          {
-            class: `flow${flow.id === this._selected ? " sel" : ""}`,
-            "aria-expanded": String(flow.id === this._selected),
-            onclick: () => this._select(flow.id),
-          },
+          { type: "button", class: "flow-name", onclick: () => this._navigate(flow.id) },
           h(
-            "div",
-            { class: "flow-name" },
-            flow.name.trim() || this._t("unnamed"),
-            this._isDirty(flow) ? h("span", { class: "dot", title: this._t("unsaved") }, " ●") : null,
-            h(
-              "span",
-              { class: "muted" },
-              icon(ICONS.condition[flow.condition], conditionText),
-              flow.condition === "nobody_home"
-                ? null
-                : icon(ICONS.on_arrival[flow.on_arrival], `${this._t("on_arrival")}: ${this._t(`on_arrival.${flow.on_arrival}`)}`),
-              flow.respect_manual ? icon(ICONS.respect_manual, this._t("respect_manual")) : null,
-              `${this._plural("row", flow.rows.length)} · ${this._daysText(flow.days)}`
-            )
+            "span",
+            { class: "flow-title" },
+            h("span", {}, flow.name.trim() || this._t("unnamed")),
+            this._isDirty(flow)
+              ? h("span", { class: "dot", title: this._t("unsaved"), role: "img", "aria-label": this._t("unsaved") })
+              : null,
+            flow.enabled ? null : h("span", { class: "pill" }, this._t("disabled")),
           ),
           h(
-            "div",
-            { class: `mini${flow.enabled ? "" : " off"}` },
-            marks,
-            this._pvDay === today ? h("div", { class: "now", style: `left:${(nowHours / 24) * 100}%` }) : null
-          )
-        );
-      })
-    );
+            "span",
+            { class: "flow-meta" },
+            conditionIcon ? icon(conditionIcon, this._t(`csum.${flow.condition}`, { person: this._personName(flow.person) })) : null,
+            flow.respect_manual ? icon(ICONS.respect_manual, this._t("ctype.manual")) : null,
+            h("span", {}, `${this._plural("row", flow.rows.length)} · ${this._daysText(flow.days)}`),
+          ),
+        ),
+        h(
+          "div",
+          { class: "tl-day" },
+          nights.map(([from, to]) => h("i", { style: placed(from * 60, (to - from) * 60) })),
+          marks,
+        ),
+      );
+    });
+    fill(this._ov.content, axis, ...rows);
+    this._placeCursor();
   }
 
-  // Editor
-
-  _select_(label, value, options, onchange) {
-    const select = h(
-      "select",
-      { onchange: (e) => onchange(e.target.value) },
-      options.map(([id, text]) => h("option", { value: id, selected: id === value }, text))
-    );
-    select.value = value ?? "";
-    return label ? h("label", { class: "fld" }, label, select) : select;
-  }
-
-  _options_(prefix, ids) {
-    return ids.map((id) => [id, this._t(`${prefix}.${id}`)]);
-  }
-
-  _fieldLabel(iconName, text) {
-    return h("span", { class: "field-icon" }, icon(iconName), text);
-  }
-
-  _renderNoFlow() {
-    this._errorEl = null;
-    this._summaryEl = null;
-    this._linesEl = null;
-    this._simEls = [];
-    if (this._flows.length) {
-      this._editorEl.replaceChildren();
+  _renderLights() {
+    const result = this._preview;
+    if (!result) return;
+    if (!result.lights.length && !result.scenes.length) {
+      fill(this._ov.lights, h("p", { class: "hint" }, this._t("no_lights")));
       return;
     }
-    this._editorEl.replaceChildren(
-      h(
+    const tiles = result.lights.map((light) => {
+      const { action } = light;
+      const off = action?.kind === "off";
+      const plain = isSwitch(light.id);
+      let tint = "var(--secondary-text-color)";
+      if (action && !off) tint = plain || action.mode === "keep" ? "var(--state-light-active-color, var(--primary-color))" : lookColors(action)[0];
+      const { primary, secondary } = this._entityParts(light.id);
+      const shown = off ? this._t("off") : plain ? this._t("on") : action && this._lookLabel(action);
+      const state = action ? `${shown} · ${light.flow.trim() || this._t("unnamed")}` : this._t("unchanged");
+      let badge = off ? "mdi:lightbulb-off-outline" : action ? "mdi:lightbulb-on" : "mdi:lightbulb-outline";
+      if (plain) badge = off ? "mdi:toggle-switch-off-outline" : action ? "mdi:toggle-switch" : "mdi:toggle-switch-outline";
+      return h(
         "div",
-        { class: "card empty" },
-        h("h2", {}, this._t("empty_title")),
-        h("p", {}, this._t("empty_body")),
-        h("button", { class: "primary", onclick: () => this._addFlow() }, `+ ${this._t("new_flow")}`)
-      )
+        { class: "tile" },
+        h(
+          "span",
+          { class: "badge", style: `--tint:${tint}` },
+          icon(badge),
+        ),
+        h("span", { class: "two-line" }, h("span", {}, primary), secondary ? h("small", {}, secondary) : null, h("small", {}, state)),
+      );
+    });
+    const scenes = result.scenes.length
+      ? h(
+          "p",
+          { class: "hint", style: "margin-top:12px" },
+          this._t("also_activated", { scenes: this._list(result.scenes.map((s) => this._entityLabel(s.id))) }),
+        )
+      : null;
+    fill(this._ov.lights, h("div", { class: "tiles" }, tiles), scenes);
+  }
+
+  // Every start and end of the simulated day; selecting one moves the cursor there.
+  _renderAgenda() {
+    const dayName = this._weekdays("long")[this._day];
+    this._ov.agendaTitle.textContent = this._t("schedule", { day: dayName });
+    const items = this._preview?.agenda;
+    if (!items) return;
+    if (!items.length) {
+      fill(this._ov.agenda, h("p", { class: "hint" }, this._t("nothing_scheduled", { day: dayName })));
+      return;
+    }
+    const now = h("div", { class: "agenda-now" }, toClock(this._minute));
+    const entries = items.map((item) => this._agendaItem(item)).filter(Boolean);
+    const next = entries.findIndex((entry) => Number(entry.dataset.minute) > this._minute);
+    entries.splice(next === -1 ? entries.length : next, 0, now);
+    fill(this._ov.agenda, ...entries);
+  }
+
+  _agendaItem(item) {
+    const flow = this._flows.find((f) => f.id === item.flow);
+    const row = flow?.rows.find((r) => r.id === item.row);
+    const bar = row?.bars.find((b) => b.id === item.bar);
+    if (!bar) return null;
+    const minute = toMinutes(item.at);
+    const start = item.kind === "start";
+    const anchor = start ? bar.start : bar.end;
+    let tint = "var(--secondary-text-color)";
+    let badge = item.handover ? "mdi:swap-horizontal" : (ICONS.at_end[bar.at_end] ?? "mdi:ray-end");
+    if (start) {
+      const lit = !this._onlyScenes(row) && bar.look.mode !== "off" && bar.look.mode !== "unchanged";
+      tint = lit ? (bar.look.mode === "keep" ? "var(--state-light-active-color, var(--primary-color))" : lookColors(bar.look)[0]) : tint;
+      badge = this._onlyScenes(row) ? ICONS.type.scene : (ICONS.look[bar.look.mode] ?? "mdi:lightbulb-on");
+      if (this._switchedOn(row, bar.look)) [tint, badge] = ["var(--state-light-active-color, var(--primary-color))", "mdi:toggle-switch"];
+    }
+    const effect = start ? this._startEffect(row, bar) : this._endEffect(bar, item.handover);
+    const when = anchor.type === "time" ? null : start ? this._startText(anchor) : this._sunText(anchor);
+    return h(
+      "button",
+      {
+        type: "button",
+        class: `agenda-item${minute <= this._minute ? " past" : ""}`,
+        "data-minute": minute,
+        onclick: () => this._simulate(this._day, minute),
+      },
+      h("time", {}, item.at),
+      h("span", { class: "badge", style: `--tint:${tint}` }, icon(badge)),
+      h(
+        "span",
+        { class: "two-line" },
+        h("span", {}, `${this._rowName(row)} · ${effect}`),
+        h(
+          "small",
+          {},
+          [flow.name.trim() || this._t("unnamed"), when && capitalize(when.replace(/ \(\d\d:\d\d\)$/, ""))].filter(Boolean).join(" · "),
+        ),
+      ),
     );
   }
 
-  _flowHead(flow) {
-    const name = h("input", {
-      type: "text",
-      value: flow.name,
-      placeholder: this._t("name_placeholder"),
-      oninput: (e) => {
-        flow.name = e.target.value;
-        this._renderFlows();
-        this._refreshEditorState();
-      },
+  _simulate(day, minute, fromScroll = false) {
+    const dayChanged = day !== this._day;
+    this._day = day;
+    this._minute = clamp(minute, 0, DAY - 1);
+    if (this._ov && !fromScroll) this._scrollTo(this._minute, true);
+    this._placeCursor();
+    if (this._ov && dayChanged) this._renderAgenda();
+    this._requestPreview();
+  }
+
+  _placeCursor() {
+    const minute = this._minute;
+    if (this._ov) {
+      const { days, knob } = this._ov;
+      days.value = String(this._day);
+      this._ov.lightsTitle.textContent = this._t("lights_at", { time: toClock(minute) });
+      knob.textContent = toClock(minute);
+      knob.setAttribute("aria-valuenow", minute);
+      knob.setAttribute("aria-valuetext", toClock(minute));
+      if (this._preview?.agenda) this._renderAgenda();
+    }
+    this._ed?.simLine.style.setProperty("--at", this._relative(minute, this._axis ?? 0) / DAY);
+  }
+
+  _knobKey(event) {
+    const step = event.shiftKey ? 60 : SNAP;
+    const moves = { ArrowLeft: -step, ArrowDown: -step, ArrowRight: step, ArrowUp: step };
+    if (event.key in moves) this._simulate(this._day, this._minute + moves[event.key]);
+    else if (event.key === "Home") this._simulate(this._day, 0);
+    else if (event.key === "End") this._simulate(this._day, DAY - 1);
+    else return;
+    event.preventDefault();
+  }
+
+  // Editor, laid out like Home Assistant's automation editor
+
+  _buildEditor(flow) {
+    const ed = (this._ed = {
+      alerts: h("div"),
+      enabled: h("ha-switch", {
+        checked: flow.enabled,
+        onchange: (event) => {
+          flow.enabled = event.target.checked;
+          this._changed();
+        },
+      }),
+      days: h("div", { class: "chips" }),
+      lines: h("div", { class: "lines" }),
+      simLine: h("i", { class: "cursor" }),
+      hint: h("p", { class: "hint timeline-hint" }, this._t(isTouch() ? "timeline_hint_touch" : "timeline_hint")),
+      detail: h("div", { class: "detail outlined" }),
+      conditions: h("div", { class: "conditions" }),
+      summary: h("div", { class: "summary" }),
+      error: h("ha-alert", { "alert-type": "error", hidden: true }),
+      discard: haButton(this._t("discard"), { appearance: "plain", onclick: () => this._discard() }),
+      save: haButton(this._t("save"), { icon: "mdi:content-save", appearance: "accent", onclick: () => this._save() }),
     });
-    const enabled = h("input", {
-      type: "checkbox",
-      checked: flow.enabled,
-      onchange: (e) => {
-        flow.enabled = e.target.checked;
+    ed.settings = this._form(
+      this._settingsSchema(flow),
+      flow,
+      { name: this._t("name"), on_arrival: this._t("on_arrival") },
+      (value) => {
+        flow.name = value.name ?? "";
+        flow.on_arrival = value.on_arrival;
+        ed.settings.data = flow;
+        this._titleEl.textContent = flow.name.trim() || this._t("unnamed");
         this._changed();
       },
-    });
-    return h(
-      "div",
-      { class: "head" },
-      h("label", { class: "fld", style: "flex:1;min-width:200px" }, this._t("name"), name),
-      h("label", { class: "check" }, enabled, this._t("enabled"))
+      { on_arrival: this._t("on_arrival_helper") },
     );
-  }
-
-  _flowActions() {
-    return h(
+    ed.savebar = h("div", { class: "savebar" }, h("span", {}, this._t("unsaved")), ed.discard, ed.save);
+    const view = h(
       "div",
-      { class: "actions" },
-      this._statusEl,
-      h("button", { class: "danger", onclick: (e) => this._delete(e.currentTarget) }, this._t("delete")),
-      h("button", { title: this._t("duplicate_title"), onclick: () => this._duplicate() }, this._t("duplicate")),
+      { style: "display:contents" },
+      ed.alerts,
       h(
-        "button",
-        { title: this._t("apply_now_title"), onclick: (e) => this._applyNow(e.currentTarget) },
-        this._t("apply_now")
+        "ha-card",
+        {},
+        h(
+          "div",
+          { class: "card-content" },
+          h("div", { class: "settings-head" }, ed.settings, h("label", { class: "switch-label" }, this._t("enabled"), ed.enabled)),
+          h("div", { class: "days" }, h("span", { class: "label" }, this._t("days")), ed.days),
+        ),
       ),
-      this._discardBtn,
-      this._saveBtn
+      h("h2", { class: "section" }, this._t("time_windows")),
+      h("div", { class: "frame" }, h("div", { class: "scroll" }, ed.lines), ed.hint),
+      this._addRowPicker(),
+      ed.detail,
+      h("h2", { class: "section" }, this._t("conditions"), h("small", {}, this._t("optional"))),
+      ed.conditions,
+      h("h2", { class: "section" }, this._t("plain_words")),
+      h("ha-card", {}, ed.summary),
+      ed.error,
+      ed.savebar,
     );
-  }
-
-  _renderEditor() {
-    const flow = this._current;
-    if (!flow) {
-      this._renderNoFlow();
-      return;
-    }
-    this._daysEl = h("div", { class: "days" });
-    this._behaviorEl = h("div", { class: "grid" });
-    this._manualEl = h("div", {});
-    this._linesEl = h("div", { class: "lines" });
-    this._detailEl = h("div", { class: "detail" });
-    this._summaryEl = h("div", { class: "summary" });
-    this._errorEl = h("p", { class: "error" });
-    this._statusEl = h("span", { class: "muted status" });
-    this._saveBtn = h("button", { class: "primary", onclick: () => this._save() }, this._t("save"));
-    this._discardBtn = h("button", { onclick: () => this._discard() }, this._t("discard"));
-
-    this._targetType = "light";
-    this._targetTypeEl = this._select_(null, "light", this._options_("type", ["light", "area", "label", "scene"]), (value) => {
-      this._targetType = value;
-      this._fillTargetChoices();
-    });
-    this._targetTypeEl.classList.add("type");
-    this._targetChoiceEl = h("select", { "aria-label": this._t("row_target") });
-
-    this._editorEl.replaceChildren(
-      h(
-        "div",
-        { class: "card" },
-        this._flowHead(flow),
-        this._behaviorEl,
-        this._daysEl,
-        this._manualEl,
-        h("div", { class: "sec" }, this._t("timeline")),
-        h("p", { class: "hint", style: "margin:0 0 8px" }, this._t(isTouch() ? "timeline_hint_touch" : "timeline_hint")),
-        h("div", { class: "scroll" }, this._linesEl),
-        this._addRowArea(),
-        h("p", { class: "hint" }, this._t("own_row_hint")),
-        this._detailEl,
-        h("div", { class: "plain" }, h("div", { class: "sec" }, this._t("plain_words")), this._summaryEl),
-        this._legend(),
-        this._errorEl,
-        this._flowActions()
-      )
-    );
-    this._fillTargetChoices();
-    this._renderBehavior();
     this._renderDays();
-    this._renderManual();
+    this._renderConditions();
     this._renderTimeline();
     this._renderDetail();
-    this._refreshEditorState();
+    this._refreshEditor();
+    return view;
   }
 
-  _renderManual() {
-    const flow = this._current;
-    if (!flow || !this._manualEl) return;
-    const toggle = h("input", {
-      type: "checkbox",
-      checked: flow.respect_manual,
-      onchange: (e) => {
-        flow.respect_manual = e.target.checked;
-        this._renderManual();
-        this._changed();
+  _settingsSchema(flow) {
+    return [
+      {
+        type: "grid",
+        name: "",
+        schema: [
+          { name: "name", required: true, selector: { text: {} } },
+          ...(flow.condition === "nobody_home"
+            ? []
+            : [{ name: "on_arrival", required: true, selector: this._choices("on_arrival", ["apply", "nothing"]) }]),
+        ],
       },
-    });
-    const children = [
-      h(
-        "label",
-        { class: "check", style: "margin-top:12px" },
-        toggle,
-        this._fieldLabel(ICONS.respect_manual, this._t("respect_manual"))
-      ),
     ];
-    if (flow.respect_manual) {
-      children.push(
-        h("p", { class: "hint" }, this._t("manual_hint")),
-        h(
-          "label",
-          { class: "fld", style: "margin-top:8px;max-width:320px" },
-          this._t("manual_hours"),
-          h("input", {
-            type: "number",
-            min: 1,
-            max: 24,
-            step: 1,
-            value: flow.manual_hours,
-            onchange: (e) => {
-              flow.manual_hours = Math.max(1, Math.min(24, Math.round(Number(e.target.value) || 4)));
-              e.target.value = flow.manual_hours;
-              this._changed();
-            },
-          })
-        )
-      );
-      const lights = this._preview?.flows?.[flow.id]?.manual ?? [];
-      if (lights.length) {
-        const format = new Intl.DateTimeFormat(this._locale, { hour: "2-digit", minute: "2-digit" });
-        children.push(
-          h("div", { class: "sec" }, this._t("manual_now")),
-          h(
-            "div",
-            { class: "chips" },
-            lights.map((light) =>
-              h(
-                "span",
-                { class: "chip" },
-                this._t("manual_since", { name: this._entityLabel(light.id), time: format.format(new Date(light.at)) }),
-                h(
-                  "button",
-                  {
-                    "aria-label": this._t("manual_clear", { name: this._entityLabel(light.id) }),
-                    title: this._t("manual_clear", { name: this._entityLabel(light.id) }),
-                    onclick: () => this._clearManual(light.id),
-                  },
-                  "×"
-                )
-              )
-            )
-          )
-        );
-      }
-    }
-    this._manualEl.replaceChildren(...children);
   }
 
-  async _clearManual(entityId) {
-    this._error("");
-    try {
-      await this._hass.callWS({ type: "light_planner/clear_manual", entity_id: entityId });
-      this._requestPreview();
-    } catch (err) {
-      this._error(err.message);
+  _refreshEditor() {
+    const flow = this._current;
+    const ed = this._ed;
+    if (!flow || !ed) return;
+    fill(ed.summary, this._summary(flow));
+    const dirty = this._isDirty(flow);
+    ed.savebar.hidden = !dirty;
+    ed.discard.hidden = !this._saved[flow.id];
+    ed.enabled.checked = flow.enabled;
+    // Built once while the flow is off, so the Enable button keeps focus through edits.
+    if (!flow.enabled && !ed.alerts.querySelector("[alert-type=info]")) {
+      const enable = haButton(this._t("enable"), { slot: "action", appearance: "plain", onclick: () => this._menuAction("enable") });
+      fill(ed.alerts, h("ha-alert", { "alert-type": "info" }, this._t("disabled_alert"), enable));
+    } else if (flow.enabled && ed.alerts.querySelector("[alert-type=info]")) {
+      fill(ed.alerts);
     }
+    if (this._toolbarEnabled !== flow.enabled) this._renderToolbar();
   }
 
-  _legend() {
-    const item = (name, text) => h("div", {}, icon(name), h("span", {}, text));
-    const group = (title, items) => [h("h3", {}, title), ...items];
-    return h(
-      "details",
-      { class: "legend" },
-      h("summary", {}, this._t("icons")),
-      h(
-        "div",
-        { class: "legend-grid" },
-        group(this._t("icons_when"), Object.entries(ICONS.start).map(([key, name]) => item(name, this._t(`start.${key}`)))),
-        group(this._t("icons_what"), [
-          item(ICONS.at_start.turn_on, this._t("at_start.turn_on")),
-          item(ICONS.at_start.adjust, this._t("at_start.adjust")),
-          item(ICONS.look.off, this._t("look_mode.off")),
-          item(ICONS.look.unchanged, this._t("look_mode.unchanged")),
-        ]),
-        group(this._t("icons_after"), [
-          item(ICONS.at_end.turn_off, this._t("at_end.turn_off")),
-          item(ICONS.at_end.restore, this._t("at_end.restore")),
-        ]),
-        group(this._t("icons_condition"), Object.entries(ICONS.condition).map(([key, name]) => item(name, this._t(`condition.${key}`)))),
-        group(this._t("icons_arrival"), Object.entries(ICONS.on_arrival).map(([key, name]) => item(name, this._t(`on_arrival.${key}`)))),
-        group(this._t("respect_manual"), [item(ICONS.respect_manual, this._t("respect_manual"))]),
-        group(this._t("icons_row"), Object.entries(ICONS.type).map(([key, name]) => item(name, this._t(`type.${key}`))))
-      )
+  _renderDays() {
+    const flow = this._current;
+    fill(
+      this._ed.days,
+      ...this._weekdays("short").map((label, index) =>
+        h("ha-filter-chip", {
+          label,
+          selected: flow.days.includes(index),
+          onclick: () => {
+            flow.days = flow.days.includes(index) ? flow.days.filter((d) => d !== index) : [...flow.days, index].sort();
+            this._renderDays();
+            this._changed();
+          },
+        }),
+      ),
     );
   }
 
-  _refreshEditorState() {
+  // Conditions: presence and manual changes, shown like the conditions of an automation.
+
+  _renderConditions() {
     const flow = this._current;
-    if (!flow || !this._summaryEl) return;
-    this._summaryEl.replaceChildren(...this._renderSummary(flow).filter(Boolean));
-    const dirty = this._isDirty(flow);
-    const known = Boolean(this._saved[flow.id]);
-    this._statusEl.textContent = dirty ? this._t("unsaved") : this._t("saved");
-    this._discardBtn.hidden = !dirty || !known;
-    this._saveBtn.hidden = !dirty;
+    const rows = [];
+    if (flow.condition !== "always") {
+      rows.push(
+        this._conditionRow(
+          "presence",
+          ICONS.condition[flow.condition],
+          () => this._presenceSummary(flow),
+          (summary) => this._presenceForm(flow, summary),
+          () => {
+            flow.condition = "always";
+            flow.person = null;
+          },
+        ),
+      );
+    }
+    if (flow.respect_manual) {
+      rows.push(
+        this._conditionRow(
+          "manual",
+          ICONS.respect_manual,
+          () => this._t("csum.manual", { hours: flow.manual_hours }),
+          (summary) => this._manualBody(flow, summary),
+          () => {
+            flow.respect_manual = false;
+          },
+        ),
+      );
+    }
+    const available = [flow.condition === "always" ? "presence" : null, flow.respect_manual ? null : "manual"].filter(Boolean);
+    const add = (kind) => {
+      if (kind === "presence") flow.condition = "anyone_home";
+      else flow.respect_manual = true;
+      this._pickingCondition = false;
+      this._expanded.add(kind);
+      this._conditionsChanged();
+    };
+    const picker = this._pickingCondition
+      ? h(
+          "div",
+          { class: "picker outlined" },
+          available.map((kind) =>
+            h(
+              "button",
+              { type: "button", class: "pick", onclick: () => add(kind) },
+              icon(kind === "presence" ? "mdi:home-account" : ICONS.respect_manual),
+              h("span", { class: "two-line" }, h("span", {}, this._t(`ctype.${kind}`)), h("small", {}, this._t(`ctype.${kind}_desc`))),
+            ),
+          ),
+        )
+      : null;
+    const addButton = available.length
+      ? haButton(this._t("add_condition"), {
+          icon: "mdi:plus",
+          appearance: "accent",
+          onclick: () => {
+            this._pickingCondition = !this._pickingCondition;
+            this._renderConditions();
+          },
+        })
+      : null;
+    fill(this._ed.conditions, rows, picker, addButton);
   }
 
-  // Home Assistant's own target picker, like in automations. It only offers what can hold a
-  // light, switch or scene and brings "exclude" from 2026.11 on. Plain lists if it's ever missing.
+  _conditionsChanged() {
+    const flow = this._current;
+    this._ed.settings.schema = this._settingsSchema(flow);
+    this._renderConditions();
+    this._changed();
+  }
+
+  _conditionRow(kind, iconName, summaryText, body, remove) {
+    const open = this._expanded.has(kind);
+    const summary = h("span", {}, summaryText());
+    const refresh = () => (summary.textContent = summaryText());
+    return h(
+      "div",
+      { class: "cond outlined" },
+      h(
+        "div",
+        { class: "cond-head" },
+        h(
+          "button",
+          {
+            type: "button",
+            class: "cond-toggle",
+            "aria-expanded": String(open),
+            onclick: () => {
+              if (open) this._expanded.delete(kind);
+              else this._expanded.add(kind);
+              this._renderConditions();
+            },
+          },
+          icon(iconName),
+          summary,
+          icon(open ? "mdi:chevron-up" : "mdi:chevron-down"),
+        ),
+        iconButton("mdi:delete-outline", this._t("remove_condition"), () => {
+          remove();
+          this._expanded.delete(kind);
+          this._conditionsChanged();
+        }),
+      ),
+      open ? h("div", { class: "cond-body" }, body(refresh)) : null,
+    );
+  }
+
+  _presenceSummary(flow) {
+    return this._t(`csum.${flow.condition}`, { person: this._personName(flow.person) });
+  }
+
+  _presenceForm(flow, refresh) {
+    const schema = () => [
+      {
+        type: "grid",
+        name: "",
+        schema: [
+          { name: "condition", required: true, selector: this._choices("presence", PRESENCE) },
+          ...(flow.condition === "person"
+            ? [{ name: "person", required: true, selector: { entity: { filter: { domain: "person" } } } }]
+            : []),
+        ],
+      },
+    ];
+    return this._form(schema(), flow, { condition: this._t("presence"), person: this._t("person") }, (value, form) => {
+      const changed = value.condition !== flow.condition;
+      flow.condition = value.condition;
+      flow.person = flow.condition === "person" ? (value.person ?? this._options.person[0]?.id ?? null) : null;
+      if (changed) {
+        this._conditionsChanged();
+        return;
+      }
+      form.data = flow;
+      refresh();
+      this._changed();
+    });
+  }
+
+  _manualBody(flow, refresh) {
+    const form = this._form(
+      [{ name: "manual_hours", required: true, selector: { number: { min: 1, max: 24, mode: "box", unit_of_measurement: "h" } } }],
+      flow,
+      { manual_hours: this._t("manual_hours") },
+      (value) => {
+        flow.manual_hours = clamp(Math.round(Number(value.manual_hours) || 4), 1, 24);
+        refresh();
+        this._changed();
+      },
+      { manual_hours: this._t("manual_hint") },
+    );
+    this._ed.manualNow = h("div");
+    this._renderManualNow();
+    return [form, this._ed.manualNow];
+  }
+
+  _renderManualNow() {
+    const target = this._ed?.manualNow;
+    if (!target) return;
+    const lights = this._preview?.flows?.[this._selected]?.manual ?? [];
+    const format = new Intl.DateTimeFormat(this._language, { hour: "2-digit", minute: "2-digit" });
+    fill(
+      target,
+      ...(lights.length
+        ? [
+            h("span", { class: "label" }, this._t("manual_now")),
+            h(
+              "div",
+              { class: "chips" },
+              lights.map((light) =>
+                h("ha-input-chip", {
+                  label: this._t("manual_since", { name: this._entityLabel(light.id), time: format.format(new Date(light.at)) }),
+                  removable: true,
+                  onremove: () => this._clearManual(light.id),
+                }),
+              ),
+            ),
+          ]
+        : []),
+    );
+  }
+
+  // How to drag, how rows combine and what the icons mean: behind the help button, like Home Assistant's own
+  // pages, in a dialog that becomes a bottom sheet on a phone.
+  _showHelp() {
+    this._helpDialog ??= this.shadowRoot.appendChild(
+      h(
+        "ha-adaptive-dialog",
+        // Closed by Escape or its X, the dialog says so; without noting it, the next open would change nothing.
+        { headerTitle: this._t("help"), width: "medium", onclosed: (event) => (event.target.open = false) },
+        this._helpBody(),
+      ),
+    );
+    this._helpDialog.open = true;
+  }
+
+  _helpBody() {
+    const item = (name, text) => h("div", {}, icon(name), h("span", {}, text));
+    const group = (title, entries) => [h("h4", {}, title), ...entries.map(([name, key]) => item(name, this._t(key)))];
+    const keyed = (prefix, icons) => Object.entries(icons).map(([key, name]) => [name, `${prefix}.${key}`]);
+    return h(
+      "div",
+      { class: "help-body" },
+      h("p", {}, this._t(isTouch() ? "timeline_hint_touch" : "timeline_hint")),
+      h("p", {}, this._t("own_row_hint")),
+      h("h3", {}, this._t("icons")),
+      h(
+        "div",
+        { class: "legend" },
+        group(this._t("icons_when"), keyed("start", ICONS.start)),
+        group(this._t("icons_what"), [
+          [ICONS.at_start.turn_on, "at_start.turn_on"],
+          [ICONS.at_start.adjust, "at_start.adjust"],
+          [ICONS.look.off, "look_mode.off"],
+          [ICONS.look.unchanged, "look_mode.unchanged"],
+        ]),
+        group(this._t("icons_after"), keyed("at_end", ICONS.at_end)),
+        group(this._t("ctype.presence"), keyed("presence", ICONS.condition)),
+        group(this._t("on_arrival"), keyed("on_arrival", ICONS.on_arrival)),
+        group(this._t("icons_row"), keyed("type", ICONS.type)),
+      ),
+    );
+  }
+
+  // Home Assistant's own target picker, like in automations. It only offers what can hold a light or scene.
   _targetPicker(value, onchange) {
     const picker = document.createElement("ha-selector");
     picker.hass = this._hass;
     picker.selector = { target: { entity: { domain: ["light", "switch", "input_boolean", "scene"] } } };
     picker.value = value;
-    picker.addEventListener("value-changed", (e) => onchange(cleanTarget(e.detail.value), picker));
+    picker.addEventListener("value-changed", (event) => {
+      event.stopPropagation();
+      onchange(cleanTarget(event.detail.value), picker);
+    });
     return picker;
   }
 
-  _addRowArea() {
-    if (customElements.get("ha-selector")) {
-      return h(
-        "div",
-        { class: "add-row" },
-        h("div", { class: "sec" }, this._t("add_row")),
-        this._targetPicker(undefined, (target, picker) => {
-          picker.value = undefined;
-          if (!this._targetItems(target).length) return;
-          const row = { id: randomId(), target, bars: [] };
-          this._current.rows.push(row);
-          this._selectedRow = row.id;
-          this._selectedBar = null;
-          this._renderDetail();
-          this._changed();
-        })
-      );
-    }
-    customElements.whenDefined("ha-selector").then(() => this._renderEditor());
+  _addRowPicker() {
     return h(
       "div",
-      { class: "inline" },
-      this._targetTypeEl,
-      this._targetChoiceEl,
-      h("button", { onclick: () => this._addRow() }, `+ ${this._t("add_row")}`)
+      { class: "add-row" },
+      h("span", { class: "label" }, this._t("add_row")),
+      this._targetPicker(undefined, (target, picker) => {
+        picker.value = undefined;
+        if (!this._targetItems(target).length) return;
+        const row = { id: randomId(), target, bars: [] };
+        this._current.rows.push(row);
+        this._selectedRow = row.id;
+        this._selectedBar = null;
+        this._renderDetail();
+        this._changed();
+      }),
     );
-  }
-
-  _fillTargetChoices() {
-    const entities = this._targetType === "light" || this._targetType === "scene";
-    const items = (this._options[this._targetType] ?? [])
-      .map((item) => ({ id: item.id, name: entities ? this._entityLabel(item.id) : item.name }))
-      .sort((a, b) => a.name.localeCompare(b.name, this._locale));
-    this._targetChoiceEl.replaceChildren(
-      ...(items.length
-        ? items.map((item) => h("option", { value: item.id }, item.name))
-        : [h("option", { value: "" }, this._t("no_options"))])
-    );
-  }
-
-  _addRow() {
-    const flow = this._current;
-    const id = this._targetChoiceEl.value;
-    if (!id) return;
-    const key = { light: "entity_id", scene: "entity_id", area: "area_id", label: "label_id" }[this._targetType];
-    if (!flow.rows.some((r) => ensureList(r.target[key]).includes(id))) {
-      flow.rows.push({ id: randomId(), target: { [key]: [id] }, bars: [] });
-    }
-    this._changed();
   }
 
   _removeRow(row) {
@@ -1721,197 +2302,136 @@ class LightPlannerPanel extends HTMLElement {
     return null;
   }
 
-  _renderDays() {
-    const flow = this._current;
-    this._daysEl.replaceChildren(
-      ...this._dayNames.map((name, index) =>
-        h(
-          "button",
-          {
-            "aria-pressed": String(flow.days.includes(index)),
-            onclick: () => {
-              flow.days = flow.days.includes(index)
-                ? flow.days.filter((d) => d !== index)
-                : [...flow.days, index].sort();
-              this._renderDays();
-              this._changed();
-            },
-          },
-          name
-        )
-      )
-    );
+  _select(rowId, barId) {
+    this._selectedRow = rowId;
+    this._selectedBar = barId;
+    this._renderDetail();
+    this._renderTimeline();
+    if (barId) this._revealDetail();
   }
 
-  _renderBehavior() {
-    const flow = this._current;
-    const set = (key) => (value) => {
-      flow[key] = value;
-      this._renderBehavior();
-      this._changed();
-    };
-    const fields = [
-      this._select_(
-        this._fieldLabel(ICONS.condition[flow.condition], this._t("only_when")),
-        flow.condition,
-        this._options_("condition", ["always", "anyone_home", "everyone_home", "nobody_home", "person"]),
-        set("condition")
-      ),
-    ];
-    if (flow.condition === "person") {
-      const persons = this._options.person;
-      if (!flow.person && persons.length) flow.person = persons[0].id;
-      fields.push(
-        this._select_(
-          this._t("person"),
-          flow.person,
-          persons.length ? persons.map((p) => [p.id, p.name]) : [["", this._t("no_options")]],
-          set("person")
-        )
-      );
-    }
-    if (flow.condition !== "nobody_home") {
-      fields.push(
-        this._select_(
-          this._fieldLabel(ICONS.on_arrival[flow.on_arrival], this._t("on_arrival")),
-          flow.on_arrival,
-          this._options_("on_arrival", ["apply", "nothing"]),
-          set("on_arrival")
-        )
-      );
-    }
-    this._behaviorEl.replaceChildren(...fields);
+  // A picked time window's settings come into view, unless they're on screen already. Measured once the
+  // row's target picker above them has drawn, since it moves them down.
+  _revealDetail() {
+    const bar = this._selectedBar;
+    clearTimeout(this._revealTimer);
+    this._revealTimer = setTimeout(() => {
+      const head = this._ed?.detail.querySelector(".detail-head");
+      if (!head || this._selectedBar !== bar) return;
+      const top = head.getBoundingClientRect().top;
+      const below = this._toolbar?.getBoundingClientRect().bottom ?? 0;
+      if (top >= below && top <= innerHeight * 0.6) return;
+      head.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }, 150);
   }
 
   // Timeline
 
   _renderTimeline() {
     const flow = this._current;
-    if (!flow || !this._linesEl || this._drag) return;
+    const ed = this._ed;
+    if (!flow || !ed || this._drag) return;
     const focused = this.shadowRoot.activeElement?.dataset?.bar;
     this._axis = this._axisHour(flow);
     this._barEls = new Map();
-    const percent = (minutes) => (this._relative(minutes, this._axis) / DAY) * 100;
-    const sunLines = () =>
-      ["sunset", "sunrise"].map((kind) => h("i", { class: "sunline", style: `left:${percent(this._sunMinutes(kind))}%` }));
+    const at = (minutes) => percent(this._relative(minutes, this._axis));
+    const sunsets = ["sunset", "sunrise"].map((kind) => this._sunMinutes(kind));
+    // Shades the time between sunset and sunrise, in two pieces when it crosses the edge.
+    const [dusk, dawn] = sunsets.map((minutes) => this._relative(minutes, this._axis));
+    const nightSpans =
+      dusk < dawn
+        ? [[dusk, dawn]]
+        : [
+            [dusk, DAY],
+            [0, dawn],
+          ];
+    const decorations = () => [
+      ...nightSpans.map(([from, to]) => h("i", { class: "night", style: placed(from, to - from) })),
+      ...sunsets.map((minutes) => h("i", { class: "sunline", style: `left:${at(minutes)}` })),
+    ];
     const ticks = [...Array(12).keys()].map((index) =>
-      h(
-        "span",
-        { class: `tick${index === 0 ? " first" : ""}`, style: `left:${(index / 12) * 100}%` },
-        String(mod(this._axis + index * 2, 24)).padStart(2, "0")
-      )
+      h("span", { class: "tick", style: `left:${(index / 12) * 100}%` }, pad(mod(this._axis + index * 2, 24))),
     );
-    const sunMark = (kind) =>
+    const sunMarks = ["sunset", "sunrise"].map((kind) =>
       h(
         "span",
-        { class: "sunmark", style: `left:${percent(this._sunMinutes(kind))}%` },
+        { class: "sunmark", style: `left:${at(this._sunMinutes(kind))}` },
         icon(ICONS.start[kind]),
-        toClock(this._sunMinutes(kind))
-      );
-    const axis = h(
-      "div",
-      { class: "line axis" },
-      h("div", { class: "line-name" }),
-      h("div", { class: "grid-track" }, ticks, sunMark("sunset"), sunMark("sunrise"))
+        toClock(this._sunMinutes(kind)),
+      ),
     );
-    this._simEls = [];
+    const axis = h("div", { class: "line axis" }, h("div", { class: "line-name" }), h("div", { class: "grid-track" }, ticks, sunMarks));
     const lines = flow.rows.map((row) => {
       const members = this._preview?.flows?.[flow.id]?.rows?.[row.id] ?? [];
       const items = this._targetItems(row.target);
       const single = items.length === 1 ? items[0] : null;
-      const name = items.map((item) => this._itemName(item)).join(", ") || "?";
+      const name = this._rowName(row);
       let where = this._plural("light", members.length);
       if (isEntityType(single?.type)) where = this._entityParts(single.id).secondary;
       else if (single?.type === "device") where = [this._deviceArea(single.id), where].filter(Boolean).join(" · ");
       const excluded = this._targetItems(row.target.exclude).length;
       if (excluded) where = [where, this._t("left_out", { count: excluded })].filter(Boolean).join(" · ");
       const rowType = single?.type ?? "several";
-      const track = h("div", {
-        class: "grid-track track",
-        onclick: (e) => this._addBar(e, row, track),
-      });
-      const sim = h("i", { class: "simline" });
-      this._simEls.push(sim);
-      track.append(...sunLines(), sim);
+      const track = h("div", { class: "grid-track track", onclick: (event) => this._addBar(event, row, track) });
+      track.append(...decorations());
       for (const bar of row.bars) this._buildBar(track, row, bar);
+      const selected = this._selectedRow === row.id;
       return h(
         "div",
-        { class: "line" },
+        { class: `line${selected ? " sel" : ""}` },
         h(
           "div",
           {
-            class: `line-name${this._selectedRow === row.id ? " sel" : ""}`,
+            class: `line-name${selected ? " sel" : ""}`,
             title: members.map((m) => this._entityLabel(m.id)).join(", "),
-            onclick: () => {
-              this._selectedRow = row.id;
-              this._selectedBar = null;
-              this._renderDetail();
-              this._renderTimeline();
-            },
+            onclick: () => this._select(row.id, null),
           },
           icon(ICONS.type[rowType], this._t(`type.${rowType}`)),
           h("span", {}, h("span", { class: "clamp" }, name), where ? h("small", {}, where) : null),
-          h(
-            "button",
-            {
-              "aria-label": this._t("remove", { name }),
-              title: this._t("remove", { name }),
-              onclick: (e) => {
-                e.stopPropagation();
-                this._removeRow(row);
-              },
-            },
-            "×"
-          )
+          iconButton("mdi:close", this._t("remove", { name }), (event) => {
+            event.stopPropagation();
+            this._removeRow(row);
+          }),
         ),
-        track
+        track,
       );
     });
-    this._linesEl.replaceChildren(
-      ...(lines.length ? [axis, ...lines] : [axis, h("p", { class: "muted", style: "padding:8px 2px" }, this._t("no_rows"))])
-    );
-    this._syncSimulation();
+    fill(ed.lines, axis, ...(lines.length ? lines : [h("p", { class: "hint empty-rows" }, this._t("no_rows"))]), ed.simLine);
+    ed.simLine.hidden = !lines.length;
+    // The drag hint only until the first time window exists; after that it lives under help.
+    ed.hint.hidden = !flow.rows.length || flow.rows.some((row) => row.bars.length);
+    this._placeCursor();
     // Without preventScroll every preview update would pull the page back up to the bar.
     if (focused) this._barEls.get(focused)?.main.focus({ preventScroll: true });
   }
 
   _buildBar(track, row, bar) {
     const [paint, style] = this._paint(row, bar);
+    const dragging = (element, side) => ({
+      onpointerdown: (event) => this._dragStart(event, row, bar, element ?? event.currentTarget, side),
+      onpointermove: (event) => this._dragMove(event),
+      onpointerup: () => this._dragEnd(),
+      onpointercancel: () => this._dragEnd(),
+    });
     const piece = (extra) => {
       const element = h("div", {
-        class: `tbar ${paint} ${extra}`.trim(),
+        class: `tbar ${paint} ${extra}`,
         tabindex: extra === "wrapped" ? -1 : 0,
         role: "button",
-        onpointerdown: (e) => this._dragStart(e, row, bar, element),
-        onpointermove: (e) => this._dragMove(e),
-        onpointerup: () => this._dragEnd(),
-        onpointercancel: () => this._dragEnd(),
-        onclick: () => this._tapBar(bar),
-        onkeydown: (e) => this._barKey(e, row, bar),
+        onclick: () => this._selectedBar !== bar.id && this._select(row.id, bar.id),
+        onkeydown: (event) => this._barKey(event, row, bar),
       });
+      for (const [type, listener] of Object.entries(dragging(element))) element.addEventListener(type.slice(2), listener);
       element.dataset.bar = bar.id;
       element.dataset.paint = style;
       return element;
     };
-    const main = piece("main");
-    const wrap = piece("wrapped");
-    const handle = (side, name) =>
-      h(
-        "div",
-        {
-          class: `handle ${side}`,
-          onpointerdown: (e) => this._dragStart(e, row, bar, e.currentTarget, side),
-          onpointermove: (e) => this._dragMove(e),
-          onpointerup: () => this._dragEnd(),
-          onpointercancel: () => this._dragEnd(),
-        },
-        icon(name)
-      );
+    const handle = (side, name) => h("div", { class: `handle ${side}`, ...dragging(null, side) }, icon(name));
     const handles =
       this._selectedBar === bar.id ? { start: handle("start", "mdi:chevron-left"), end: handle("end", "mdi:chevron-right") } : null;
-    this._barEls.set(bar.id, { main, wrap, row, bar, handles });
-    track.append(main, wrap);
-    if (handles) track.append(handles.start, handles.end);
+    const parts = { main: piece("main"), wrap: piece("wrapped"), row, bar, handles };
+    this._barEls.set(bar.id, parts);
+    track.append(parts.main, parts.wrap, ...(handles ? [handles.start, handles.end] : []));
     this._paintBar(bar);
     this._fillBar(bar);
   }
@@ -1923,23 +2443,22 @@ class LightPlannerPanel extends HTMLElement {
     const length = end - start;
     const fits = from + length <= DAY;
     const firstWidth = fits ? length : DAY - from;
-    const selected = this._selectedBar === bar.id ? " sel" : "";
     const details = this._preview?.flows?.[this._selected]?.bars?.[bar.id];
-    const dim = details && !details.length ? " dim" : "";
-    const paint = this._paint(parts.row, bar)[0];
-    parts.main.className = `tbar main ${paint}${selected}${dim}${fits ? "" : " wrapping"}`;
-    parts.main.style.cssText = `${parts.main.dataset.paint}left:${(from / DAY) * 100}%;width:${(firstWidth / DAY) * 100}%`;
-    parts.wrap.className = `tbar wrapped ${paint}${selected}${dim}`;
+    const dim = Boolean(details && !details.length);
+    const state = `${this._paint(parts.row, bar)[0]}${this._selectedBar === bar.id ? " sel" : ""}${dim ? " dim" : ""}`;
+    parts.main.className = `tbar main ${state}${fits ? "" : " wrapping"}`;
+    parts.main.style.cssText = `${parts.main.dataset.paint}${placed(from, firstWidth)}`;
+    parts.wrap.className = `tbar wrapped ${state}`;
     parts.wrap.hidden = fits;
-    parts.wrap.style.cssText = `${parts.wrap.dataset.paint}left:0;width:${((length - firstWidth) / DAY) * 100}%`;
+    parts.wrap.style.cssText = `${parts.wrap.dataset.paint}${placed(0, length - firstWidth)}`;
     if (parts.handles) {
-      // Beside the bar, so that even a short bar can still be grabbed in the middle.
-      const edge = (minutes) => (mod(minutes, DAY) / DAY) * 100;
+      // Beside the bar, so even a short bar can still be grabbed in the middle.
       const place = (left) => `left:clamp(0px, ${left}, calc(100% - ${HANDLE}px))`;
-      parts.handles.start.style.cssText = place(`calc(${edge(from)}% - ${HANDLE}px)`);
-      parts.handles.end.style.cssText = place(`${edge(from + length)}%`);
+      parts.handles.start.style.cssText = place(`calc(${percent(mod(from))} - ${HANDLE}px)`);
+      parts.handles.end.style.cssText = place(percent(mod(from + length)));
     }
-    const title = `${this._startText(bar.start)} – ${this._endText(bar.end)}${dim ? `. ${this._t("not_this_day", { day: this._dayNames[this._pvDay] })}` : ""}`;
+    const notToday = dim ? `. ${this._t("not_this_day", { day: this._dayNames[this._day] })}` : "";
+    const title = `${this._startText(bar.start)} – ${this._endText(bar.end)}${notToday}`;
     parts.main.title = title;
     parts.wrap.title = title;
     parts.main.setAttribute("aria-label", `${this._targetText(parts.row)}: ${title}`);
@@ -1950,101 +2469,47 @@ class LightPlannerPanel extends HTMLElement {
     const [start, end] = this._span(bar);
     const length = end - start;
     const scene = this._onlyScenes(row);
-    const switches = this._onlySwitches(row);
-    const lookDecides = bar.look.mode !== "off" && bar.look.mode !== "unchanged";
-    const action = lookDecides ? ICONS.at_start[bar.at_start] : ICONS.look[bar.look.mode];
-    const label = this._barLabel(row, bar);
+    const { mode } = bar.look;
+    const switchedOn = this._switchedOn(row, bar.look);
+    const action = mode === "off" || mode === "unchanged" ? ICONS.look[mode] : ICONS.at_start[bar.at_start];
     const content = [
-      length >= 40 ? icon(ICONS.start[bar.start.type]) : null,
-      length >= 90 && !scene && !(switches && lookDecides) ? icon(action) : null,
-      length >= 180 ? h("span", { class: "txt" }, label) : null,
+      length >= 40 && icon(ICONS.start[bar.start.type]),
+      length >= 90 && !scene && !switchedOn && icon(action),
+      length >= 180 && h("span", { class: "txt" }, this._barLabel(row, bar)),
       h("span", { class: "spacer" }),
-      length >= 150 && bar.look.mode !== "unchanged" && ICONS.at_end[bar.at_end] ? icon(ICONS.at_end[bar.at_end]) : null,
-      length >= 120 && bar.end.type !== "time" ? icon(ICONS.start[bar.end.type]) : null,
+      length >= 150 && mode !== "unchanged" && ICONS.at_end[bar.at_end] && icon(ICONS.at_end[bar.at_end]),
+      length >= 120 && bar.end.type !== "time" && icon(ICONS.start[bar.end.type]),
     ].filter(Boolean);
     const grips = () => [h("i", { class: "grip l" }), h("i", { class: "grip r" })];
     main.replaceChildren(...grips(), ...content);
     wrap.replaceChildren(...grips());
   }
 
-  _barLabel(row, bar) {
-    if (this._onlyScenes(row)) return this._t("scene_bar");
-    const lookDecides = bar.look.mode !== "off" && bar.look.mode !== "unchanged";
-    if (this._onlySwitches(row) && lookDecides) return this._t("on");
-    return this._lookLabel(bar.look);
-  }
-
-  _removeBar(row, bar) {
-    const index = row.bars.indexOf(bar);
-    if (index < 0) return;
-    row.bars.splice(index, 1);
-    if (this._selectedBar === bar.id) this._selectedBar = null;
-    this._selectedRow = row.id;
-    this._renderDetail();
-    this._changed();
-  }
-
-  // Every time window of the row, in time order: pick one to edit it, or remove it.
-  _barList(row) {
-    if (!row.bars.length) return [];
-    const sorted = [...row.bars].sort((a, b) => this._span(a)[0] - this._span(b)[0]);
-    const items = sorted.map((bar) => {
-      const time = `${this._startText(bar.start)} – ${this._endText(bar.end)}`;
-      const [paint, style] = this._paint(row, bar);
-      return h(
-        "div",
-        { class: "bar-item" },
-        h(
-          "button",
-          {
-            class: "pick",
-            "aria-pressed": String(this._selectedBar === bar.id),
-            onclick: () => this._selectBar(bar.id),
-          },
-          h("span", { class: `swatch ${paint}`.trim(), style: style.replace(/color:[^;]*;/, "") }),
-          h("span", {}, `${time} · ${this._barLabel(row, bar)}`)
-        ),
-        h(
-          "button",
-          {
-            class: "del",
-            title: this._t("remove_bar_named", { time }),
-            "aria-label": this._t("remove_bar_named", { time }),
-            onclick: () => this._removeBar(row, bar),
-          },
-          icon("mdi:delete-outline")
-        )
-      );
-    });
-    return [h("div", { class: "sec" }, this._t("bars_of_row")), h("div", { class: "bar-list" }, items)];
-  }
-
   _addBar(event, row, track) {
     if (event.target.closest(".tbar, .handle")) return;
     if (this._selectedBar && isTouch()) {
-      this._selectBar(null);
+      this._select(this._selectedRow, null);
       return;
     }
     const box = track.getBoundingClientRect();
     const start = snap(((event.clientX - box.left) / box.width) * DAY + this._axis * 60);
-    const others = this._others(row, null);
     let limit = start + 60;
-    for (const [from] of others) {
+    for (const [from] of this._others(row, null)) {
       for (const shifted of [from - DAY, from, from + DAY]) {
         if (shifted >= start && shifted < limit) limit = shifted;
       }
     }
     if (limit - start < SHORTEST) return;
-    const scene = this._onlyScenes(row);
     const bar = {
       id: randomId(),
       start: { type: "time", time: toClock(start), elevation: null, offset: 0 },
       end: { type: "time", time: toClock(limit), offset: 0 },
       at_start: "turn_on",
       at_end: "turn_off",
-      look: scene || this._onlySwitches(row) ? { ...newLook(), mode: "keep", brightness: null } : newLook(),
+      look: this._onlyScenes(row) || this._onlySwitches(row) ? { ...newLook(), mode: "keep", brightness: null } : newLook(),
     };
     row.bars.push(bar);
+    this._selectedRow = row.id;
     this._selectedBar = bar.id;
     this._renderDetail();
     this._changed();
@@ -2068,19 +2533,9 @@ class LightPlannerPanel extends HTMLElement {
     return [low, high];
   }
 
-  _selectBar(id) {
-    this._selectedBar = id;
-    this._renderDetail();
-    this._renderTimeline();
-  }
-
-  // By touch the first tap only selects, so that a swipe over a bar still scrolls the page.
-  _tapBar(bar) {
-    if (this._selectedBar !== bar.id) this._selectBar(bar.id);
-  }
-
   _dragStart(event, row, bar, element, side = null) {
     if (event.button !== 0 && event.pointerType === "mouse") return;
+    // By touch the first tap only selects, so a swipe over a bar still scrolls the page.
     if (!side && event.pointerType !== "mouse" && this._selectedBar !== bar.id) return;
     event.preventDefault();
     event.stopPropagation();
@@ -2107,15 +2562,13 @@ class LightPlannerPanel extends HTMLElement {
     const [low, high] = drag.limits;
     const length = end - start;
     if (mode === "move") {
-      const moved = Math.max(low, Math.min(high - length, snap(start + minutes)));
+      const moved = clamp(snap(start + minutes), low, high - length);
       this._setAnchor(bar.start, moved, true);
       this._setAnchor(bar.end, moved + length, false);
     } else if (mode === "start") {
-      const lowest = Math.max(low, end - DAY + SNAP);
-      this._setAnchor(bar.start, Math.max(lowest, Math.min(end - SHORTEST, snap(start + minutes))), true);
+      this._setAnchor(bar.start, clamp(snap(start + minutes), Math.max(low, end - DAY + SNAP), end - SHORTEST), true);
     } else {
-      const highest = Math.min(high, start + DAY - SNAP);
-      this._setAnchor(bar.end, Math.max(start + SHORTEST, Math.min(highest, snap(end + minutes))), false);
+      this._setAnchor(bar.end, clamp(snap(end + minutes), start + SHORTEST, Math.min(high, start + DAY - SNAP)), false);
     }
   }
 
@@ -2129,15 +2582,8 @@ class LightPlannerPanel extends HTMLElement {
     }
     this._shift(drag, ((event.clientX - drag.x) / drag.width) * DAY);
     this._paintBar(drag.bar);
-    this._showBubble(event, drag.bar);
-  }
-
-  _showBubble(event, bar) {
-    if (!this._bubble) {
-      this._bubble = h("div", { class: "bubble" });
-      this.shadowRoot.append(this._bubble);
-    }
-    this._bubble.textContent = `${this._startText(bar.start)} – ${this._endText(bar.end)}`;
+    this._bubble ??= this.shadowRoot.appendChild(h("div", { class: "bubble" }));
+    this._bubble.textContent = `${this._startText(drag.bar.start)} – ${this._endText(drag.bar.end)}`;
     this._bubble.style.left = `${event.clientX}px`;
     this._bubble.style.top = `${event.clientY}px`;
   }
@@ -2148,10 +2594,14 @@ class LightPlannerPanel extends HTMLElement {
     this._drag = null;
     this._bubble?.remove();
     this._bubble = null;
+    this._selectedRow = drag.row.id;
     this._selectedBar = drag.bar.id;
     this._renderDetail();
     if (drag.moved) this._changed();
-    else this._renderTimeline();
+    else {
+      this._renderTimeline();
+      this._revealDetail();
+    }
   }
 
   _barKey(event, row, bar) {
@@ -2162,523 +2612,587 @@ class LightPlannerPanel extends HTMLElement {
     }
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      this._selectedBar = bar.id;
-      this._renderDetail();
-      this._renderTimeline();
+      this._select(row.id, bar.id);
       return;
     }
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     const [start, end] = this._span(bar);
     const step = (event.key === "ArrowLeft" ? -1 : 1) * (event.shiftKey ? 30 : SNAP);
-    const drag = { bar, mode: "move", start, end, limits: this._limits(row, bar, start, end) };
-    this._shift(drag, step);
+    this._shift({ bar, mode: "move", start, end, limits: this._limits(row, bar, start, end) }, step);
+    this._selectedRow = row.id;
     this._selectedBar = bar.id;
     this._renderDetail();
     this._changed();
   }
 
-  // Selected bar
+  _barLabel(row, bar) {
+    if (this._onlyScenes(row)) return this._t("scene_bar");
+    if (this._switchedOn(row, bar.look)) return this._t("on");
+    return this._lookLabel(bar.look);
+  }
+
+  _removeBar(row, bar) {
+    const index = row.bars.indexOf(bar);
+    if (index < 0) return;
+    row.bars.splice(index, 1);
+    if (this._selectedBar === bar.id) this._selectedBar = null;
+    this._selectedRow = row.id;
+    this._renderDetail();
+    this._changed();
+  }
+
+  // Every time window of the row, in time order: pick one to edit it, or remove it.
+  _barList(row) {
+    if (!row.bars.length) return null;
+    const sorted = [...row.bars].sort((a, b) => this._span(a)[0] - this._span(b)[0]);
+    const items = sorted.map((bar) => {
+      const time = `${this._startText(bar.start)} – ${this._endText(bar.end)}`;
+      const [paint, style] = this._paint(row, bar);
+      return h(
+        "div",
+        { class: "bar-item" },
+        h(
+          "button",
+          {
+            class: "bar-pick",
+            type: "button",
+            "aria-pressed": String(this._selectedBar === bar.id),
+            onclick: () => this._select(row.id, bar.id),
+          },
+          h("span", { class: `swatch ${paint}`.trim(), style: style.replace(/color:[^;]*;/, "") }),
+          h("span", {}, `${time} · ${this._barLabel(row, bar)}`),
+        ),
+        iconButton("mdi:delete-outline", this._t("remove_bar_named", { time }), () => this._removeBar(row, bar)),
+      );
+    });
+    return h("div", { class: "bar-list" }, h("span", { class: "label" }, this._t("bars_of_row")), items);
+  }
+
+  // Selected row and time window
 
   _renderDetail() {
-    if (!this._detailEl) return;
+    const ed = this._ed;
+    if (!ed) return;
     const found = this._selectedBar ? this._findBar(this._selectedBar) : null;
     const row = found?.row ?? this._current?.rows.find((r) => r.id === this._selectedRow);
+    const placeholder = h(
+      "p",
+      { class: "placeholder" },
+      icon(isTouch() ? "mdi:gesture-tap" : "mdi:cursor-default-click-outline"),
+      this._t("select_bar"),
+    );
+    // Without rows there is nothing to select yet; the timeline says how to start.
+    ed.detail.hidden = !this._current?.rows.length;
     if (!row) {
-      this._detailEl.replaceChildren(h("p", { class: "hint" }, this._t("select_bar")));
+      fill(ed.detail, placeholder);
       return;
     }
     this._selectedRow = row.id;
-    const rowSection = [...this._rowSection(row), ...this._barList(row)];
+    const target = h(
+      "div",
+      {},
+      h("span", { class: "label" }, this._t("row")),
+      this._targetPicker(row.target, (value, picker) => {
+        row.target = value;
+        picker.value = value;
+        this._changed();
+      }),
+    );
     if (!found) {
-      this._detailEl.replaceChildren(...rowSection, h("p", { class: "hint" }, this._t("select_bar")));
+      fill(ed.detail, target, this._barList(row), placeholder);
       return;
     }
     const { bar } = found;
     const scene = this._onlyScenes(row);
     const switches = this._onlySwitches(row);
-    const redraw = () => {
+    fill(
+      ed.detail,
+      target,
+      this._barList(row),
+      h(
+        "div",
+        { class: "detail-head" },
+        icon(ICONS.start[bar.start.type]),
+        h("h3", {}, `${this._t("window")}: ${this._startText(bar.start)} – ${this._endText(bar.end)}`),
+        iconButton("mdi:delete-outline", this._t("remove_window"), () => this._removeBar(row, bar)),
+      ),
+      // Without a look to adjust (scenes, switches), a time window always turns on.
+      this._triggerCards(bar, scene || switches),
+      scene ? null : h("div", {}, h("span", { class: "label" }, this._t("look")), this._lookEditor(row, bar)),
+      switches ? h("p", { class: "hint" }, this._t("switch_hint")) : null,
+    );
+  }
+
+  // Start and end, each like a trigger in an automation: a card that folds up to say when, with Home Assistant's
+  // form inside. Folded is how they first show; what's open stays open while the window is edited.
+  _triggerCards(bar, scene) {
+    const { mode } = bar.look;
+    const atStart = !(scene || mode === "off" || mode === "unchanged");
+    const atEnd = mode !== "unchanged";
+    const startCard = this._triggerCard({
+      key: "start",
+      icon: () => ICONS.start[bar.start.type],
+      summary: () => `${this._t("starts")}: ${this._startText(bar.start)}`,
+      secondary: () => (atStart ? this._t(`at_start.${bar.at_start}`) : ""),
+      schema: () => [
+        { name: "type", required: true, selector: this._choices("start", START_TYPES, "list") },
+        ...{
+          time: [{ name: "time", required: true, selector: CLOCK }],
+          sun_elevation: [
+            { name: "elevation", required: true, selector: { number: { min: -20, max: 80, step: 0.5, mode: "box", unit_of_measurement: "°" } } },
+            { name: "not_before", selector: CLOCK },
+          ],
+        }[bar.start.type] ?? [
+          { name: "offset", selector: SUN_OFFSET },
+          { name: "not_before", selector: CLOCK },
+        ],
+        ...(atStart ? [{ name: "at_start", required: true, selector: this._choices("at_start", ["turn_on", "adjust"], "list") }] : []),
+      ],
+      data: () => ({
+        type: bar.start.type,
+        time: bar.start.time,
+        not_before: bar.start.time,
+        elevation: bar.start.elevation,
+        offset: toDuration(bar.start.offset ?? 0),
+        at_start: bar.at_start,
+      }),
+      labels: {
+        type: this._t("starts"),
+        time: this._t("time"),
+        not_before: this._t("not_before"),
+        elevation: this._t("sun_below"),
+        offset: this._t("offset"),
+        at_start: this._t("at_start"),
+      },
+      apply: (value) => {
+        const { start } = bar;
+        if (value.type !== start.type) return this._retype(bar, start, value.type, this._span(bar)[0]);
+        start.time = clockValue(start.type === "time" ? value.time : value.not_before);
+        start.offset = fromDuration(value.offset);
+        if (start.type === "sun_elevation") start.elevation = value.elevation ?? null;
+        bar.at_start = value.at_start ?? bar.at_start;
+        return false;
+      },
+    });
+    const endCard = this._triggerCard({
+      key: "end",
+      icon: () => ICONS.start[bar.end.type],
+      summary: () => `${this._t("ends")}: ${this._endText(bar.end)}`,
+      secondary: () => (atEnd ? this._t(`at_end.${bar.at_end}`) : ""),
+      schema: () => [
+        { name: "type", required: true, selector: this._choices("end", END_TYPES, "list") },
+        bar.end.type === "time" ? { name: "time", required: true, selector: CLOCK } : { name: "offset", selector: SUN_OFFSET },
+        ...(atEnd ? [{ name: "at_end", required: true, selector: this._choices("at_end", ["turn_off", "restore", "nothing"], "list") }] : []),
+      ],
+      data: () => ({ type: bar.end.type, time: bar.end.time, offset: toDuration(bar.end.offset ?? 0), at_end: bar.at_end }),
+      labels: { type: this._t("ends"), time: this._t("time"), offset: this._t("offset"), at_end: this._t("at_end") },
+      apply: (value) => {
+        const { end } = bar;
+        if (value.type !== end.type) return this._retype(bar, end, value.type, this._span(bar)[1]);
+        end.time = clockValue(value.time);
+        end.offset = fromDuration(value.offset);
+        bar.at_end = value.at_end ?? bar.at_end;
+        return false;
+      },
+    });
+    return h("div", { class: "triggers" }, startCard, endCard);
+  }
+
+  // A new kind of start or end begins where the window is now. Its fields change, so the card is built anew.
+  _retype(bar, anchor, type, at) {
+    anchor.type = type;
+    anchor.offset = 0;
+    anchor.time = type === "time" ? toClock(at) : null;
+    if (type === "sun_elevation") anchor.elevation ??= 12;
+    return true;
+  }
+
+  _triggerCard({ key, icon: iconOf, summary, secondary, schema, data, labels, apply }) {
+    const leading = h("ha-icon", { slot: "leading-icon", icon: iconOf() });
+    const card = h("ha-expansion-panel", { class: "when-card", outlined: true, leftChevron: true, expanded: this._openTriggers.has(key) }, leading);
+    const describe = () => {
+      card.header = summary();
+      card.secondary = secondary();
+      leading.icon = iconOf();
+    };
+    describe();
+    card.addEventListener("expanded-changed", (event) => {
+      if (event.target !== card) return;
+      if (event.detail.expanded) this._openTriggers.add(key);
+      else this._openTriggers.delete(key);
+    });
+    const form = this._form(schema(), data(), labels, (value) => {
+      const retyped = apply(value);
+      if (retyped) this._renderDetail();
+      else {
+        form.data = data();
+        describe();
+      }
+      this._changed();
+    });
+    card.append(form);
+    return card;
+  }
+
+  // Like a scene holds a light: on with a brightness, a color temperature or a color, off, or left alone. Shown as
+  // Home Assistant's tile card for a pretend light, which opens the light's dialog to set it, as on a dashboard.
+  _lookEditor(row, bar) {
+    this._shownAbilities = JSON.stringify(this._abilities(row));
+    // Loaded ahead, so the dialog opens at once.
+    this._loadLightDialog();
+    if (!customElements.get("hui-tile-card")) {
+      // Home Assistant defines the tile card as it starts; until then, its place is kept.
+      customElements.whenDefined("hui-tile-card").then(() => this._ed && this._renderDetail());
+      return h("div", { class: "look-tile" });
+    }
+    return this._lookTile(row, bar.look, () => this._openLookDialog(row, bar));
+  }
+
+  // What the row's lights can do, from their states in Home Assistant: a control for what at least one of them supports.
+  // Before the row's lights are known, every control is offered.
+  _abilities(row) {
+    // Switches only turn on and off, like a light that only switches.
+    if (this._onlySwitches(row)) return { brightness: false, temperature: false, color: false };
+    const members = this._preview?.flows?.[this._current?.id]?.rows?.[row.id] ?? [];
+    const modes = new Set(members.flatMap((member) => this._hass.states[member.id]?.attributes?.supported_color_modes ?? []));
+    if (!modes.size) return { brightness: true, temperature: true, color: true };
+    const color = ["hs", "rgb", "rgbw", "rgbww", "xy"].some((mode) => modes.has(mode));
+    const temperature = modes.has("color_temp");
+    return { brightness: color || temperature || modes.has("brightness") || modes.has("white"), temperature, color };
+  }
+
+  // The tile card reads the light from Home Assistant's "states" context, answered here for a light that doesn't
+  // exist. Tapping it asks for the light's dialog, which opens this window's instead.
+  _lookTile(row, look, open) {
+    const entityId = "light.light_planner_preview";
+    const states = () => ({ ...this._hass.states, [entityId]: this._lookState(entityId, row, look) });
+    const card = document.createElement("hui-tile-card");
+    card.setConfig({
+      type: "tile",
+      entity: entityId,
+      name: this._rowName(row),
+      vertical: false,
+      // The card says what the window does, the way the timeline does.
+      state_content: "light_planner",
+      tap_action: { action: "more-info" },
+      icon_tap_action: { action: "more-info" },
+      hold_action: { action: "none" },
+    });
+    const box = h("div", { class: "look-tile" }, card);
+    box.addEventListener("context-request", (event) => {
+      if (event.context !== "states") return;
+      event.stopPropagation();
+      event.callback(states());
+    });
+    box.addEventListener("hass-more-info", (event) => {
+      event.stopPropagation();
+      open();
+    });
+    card.hass = { ...this._hass, states: states() };
+    return box;
+  }
+
+  // The color Home Assistant gives a light in this state.
+  _lookColor(look) {
+    if (look.mode === "white") return `rgb(${temperatureRgb(look.kelvin).join(",")})`;
+    if (look.mode === "color") return `rgb(${look.rgb.join(",")})`;
+    if (look.mode === "keep") return "var(--state-light-active-color, var(--amber-color, #ffc107))";
+    return "var(--state-light-off-color, var(--state-icon-color))";
+  }
+
+  // The time window's light, as Home Assistant would show a light in that state.
+  _lookState(entityId, row, look) {
+    const [min, max] = [2000, 6500];
+    const { brightness, temperature, color } = this._abilities(row);
+    const modes = [temperature && "color_temp", color && "hs"].filter(Boolean);
+    const attributes = {
+      friendly_name: this._rowName(row),
+      supported_color_modes: modes.length ? modes : [brightness ? "brightness" : "onoff"],
+      light_planner: this._switchedOn(row, look) ? this._t("on") : this._lookLabel(look),
+      min_color_temp_kelvin: min,
+      max_color_temp_kelvin: max,
+      supported_features: 0,
+    };
+    const on = look.mode !== "off" && look.mode !== "unchanged";
+    if (this._onlySwitches(row)) attributes.icon = on ? "mdi:toggle-switch" : "mdi:toggle-switch-off-outline";
+    if (on) {
+      // Lights that only switch show no brightness.
+      attributes.brightness = look.brightness === null || !brightness ? null : Math.round((look.brightness / 100) * 255);
+      if (look.mode === "white") {
+        const kelvin = clamp(look.kelvin, min, max);
+        Object.assign(attributes, { color_mode: "color_temp", color_temp_kelvin: kelvin, rgb_color: temperatureRgb(kelvin), hs_color: null });
+      } else if (look.mode === "color") {
+        Object.assign(attributes, { color_mode: "hs", rgb_color: look.rgb, hs_color: this._hs(look.rgb) });
+      } else {
+        // Keeping the color: on, with no color of its own to show.
+        Object.assign(attributes, { color_mode: "brightness", color_temp_kelvin: null, rgb_color: null, hs_color: null });
+      }
+    }
+    const now = new Date().toISOString();
+    return { entity_id: entityId, state: on ? "on" : "off", attributes, context: { id: "", parent_id: null, user_id: null }, last_changed: now, last_updated: now };
+  }
+
+  _hs(rgb) {
+    const [hue, saturation] = hueOf(rgb);
+    return [Math.round(hue), Math.round(saturation * 100)];
+  }
+
+  // The window's light, set in Home Assistant's own dialog for a light, as if it were one, with buttons for what a
+  // light can't do: leave the lights alone, or keep their brightness or color. It works on a copy; Done puts it in
+  // the window, Cancel or closing drops it.
+  async _openLookDialog(row, bar) {
+    const abilities = this._abilities(row);
+    const draft = clone(bar.look);
+    // Turned back on, the light comes back as it was set before.
+    const plainOn = this._onlySwitches(row) ? { mode: "keep", brightness: null } : { mode: "white", brightness: 80 };
+    const lit = { ...plainOn, ...this._lastLit.get(bar) };
+    const remember = () => {
+      if (LIT.includes(draft.mode)) lit.mode = draft.mode;
+      if (draft.brightness !== null) lit.brightness = draft.brightness;
+    };
+    remember();
+    let touched = false;
+    const [loaded, favorites] = await Promise.all([this._loadLightDialog(), this._favoriteColors(row, abilities)]);
+
+    this._lookDialog ??= this.shadowRoot.appendChild(h("ha-adaptive-dialog", { width: "medium", onclosed: () => this._lookDialogClosed?.() }));
+    const dialog = this._lookDialog;
+    dialog.headerTitle = this._rowName(row);
+    dialog.headerSubtitle = `${this._startText(bar.start)} – ${this._endText(bar.end)}`;
+    dialog.preventScrimClose = false;
+    const changed = () => {
+      touched = true;
+      // A changed light isn't dropped by a stray click beside the dialog.
+      dialog.preventScrimClose = true;
+      remember();
+    };
+    const content = loaded
+      ? this._realLight(row, draft, lit, abilities, favorites, changed)
+      : h("ha-alert", { alertType: "error" }, this._t("light_dialog_failed"));
+
+    let kept = false;
+    const close = (keep) => {
+      kept = keep;
+      dialog.open = false;
+    };
+    this._lookDialogClosed = () => {
+      this._lookDialogClosed = null;
+      fill(dialog);
+      if (!kept || !touched) return;
+      Object.assign(bar.look, draft);
+      this._lastLit.set(bar, lit);
       this._renderDetail();
       this._changed();
     };
-    this._detailEl.replaceChildren(
-      ...rowSection,
-      h("div", { class: "sec" }, this._t("selected", { who: this._targetText(row) })),
+    fill(
+      dialog,
+      content,
       h(
-        "div",
-        { class: "grid" },
-        this._startFields(bar, redraw),
-        this._endFields(bar, redraw),
-        this._actionFields(bar, scene || switches, redraw)
+        "ha-dialog-footer",
+        { slot: "footer" },
+        haButton(this._t("cancel"), { slot: "secondaryAction", appearance: "plain", onclick: () => close(false) }),
+        haButton(this._t("done"), { slot: "primaryAction", onclick: () => close(true) }),
       ),
-      ...(scene
-        ? [h("p", { class: "hint" }, this._t("scene_activates"))]
-        : [h("div", { class: "sec" }, this._t("look")), this._lookEditor(bar, switches)]),
-      ...(switches ? [h("p", { class: "hint" }, this._t("switch_hint"))] : []),
-      h(
-        "div",
-        { class: "inline" },
-        h(
-          "button",
-          {
-            class: "danger",
-            onclick: () => this._removeBar(row, bar),
-          },
-          this._t("remove_bar")
-        )
-      )
     );
+    dialog.open = true;
   }
 
-  _rowSection(row) {
-    const title = h("div", { class: "sec" }, this._t("row_section"));
-    if (!customElements.get("ha-selector")) return [title, h("p", { class: "hint" }, this._targetText(row))];
-    return [
-      title,
-      this._targetPicker(row.target, (target, picker) => {
-        row.target = target;
-        picker.value = target;
-        this._changed();
-      }),
-    ];
-  }
+  // Home Assistant's dialog for a light, put together from its own parts for a light that doesn't exist: the state,
+  // the brightness slider, color wheel or color temperature, the row of buttons that picks between them, and the
+  // favorite colors. Under the slider or wheel, Keep leaves that part of the lights as it is, and in the row of
+  // buttons, Do nothing leaves the lights alone. The parts act through the "hassApi" context, answered here: what they would do to the
+  // light changes the copy of the window's light instead.
+  _realLight(row, look, lit, abilities, favorites, changed) {
+    const entityId = "light.light_planner_preview";
+    // Doing nothing still holds the light as it was set, for when it's undone.
+    const stateObj = () => this._lookState(entityId, row, look.mode === "unchanged" ? { ...look, mode: lit.mode } : look);
+    const localize = (key) => this._hass.localize?.(`ui.dialogs.more_info_control.light.${key}`) || this._t(`control.${key}`);
+    const act = async (domain, service, data = {}) => {
+      if (domain !== "light" && domain !== "homeassistant") return {};
+      const on = look.mode !== "off";
+      if (service === "turn_off" || (service === "toggle" && on)) look.mode = "off";
+      else if (service === "turn_on" || service === "toggle") {
+        if (!on || look.mode === "unchanged") look.mode = lit.mode;
+        if (data.brightness_pct != null) look.brightness = clamp(Math.round(data.brightness_pct), 1, 100);
+        if (data.brightness != null) look.brightness = clamp(Math.round((data.brightness / 255) * 100), 1, 100);
+        if (data.color_temp_kelvin != null) Object.assign(look, { mode: "white", kelvin: snap50(data.color_temp_kelvin) });
+        if (data.hs_color) Object.assign(look, { mode: "color", rgb: hsToRgb(data.hs_color[0], data.hs_color[1] / 100) });
+        // A favorite may be saved with a white channel, which a time window doesn't set.
+        const rgb = data.rgb_color ?? data.rgbw_color?.slice(0, 3) ?? data.rgbww_color?.slice(0, 3);
+        if (rgb) Object.assign(look, { mode: "color", rgb: rgb.map((channel) => clamp(Math.round(channel), 0, 255)) });
+      }
+      changed();
+      update();
+      return {};
+    };
+    const hassApi = {
+      callService: act,
+      callWS: (message) => this._hass.callWS(message),
+      sendWS: (message) => this._hass.sendWS?.(message),
+      callApi: (...args) => this._hass.callApi(...args),
+      callApiRaw: (...args) => this._hass.callApiRaw?.(...args),
+      fetchWithAuth: (...args) => this._hass.fetchWithAuth?.(...args),
+    };
 
-  _clockInput(value, onchange) {
-    return h("input", {
-      type: "time",
-      value: value ?? "",
-      onchange: (e) => {
-        onchange(e.target.value || null);
-        this._changed();
+    // As in a light's dialog: the brightness first, and a light that only switches gets a switch.
+    const controls = [abilities.brightness && "brightness", abilities.color && "color", abilities.temperature && "color_temp"].filter(Boolean);
+    let control = controls[0];
+    const mains = {
+      brightness: "ha-state-control-light-brightness",
+      color: "light-color-rgb-picker",
+      color_temp: "light-color-temp-picker",
+      toggle: "ha-state-control-toggle",
+    };
+    const main = h("div", { class: "lp-main" });
+    const state = h("p", { class: "lp-state" });
+    const hint = h("p", { class: "hint" });
+
+    const toggles = new Map();
+    const select = (value) => {
+      control = value;
+      draw();
+      update();
+    };
+    const toggle = (value, label, content) => {
+      const button = h("ha-icon-button-toggle", { label, title: label, onclick: () => select(value) }, content);
+      if (value !== "brightness") button.setAttribute("border-only", "");
+      toggles.set(value, button);
+      return button;
+    };
+    const power = abilities.brightness && h("ha-icon-button", { label: localize("toggle"), onclick: () => act("light", "toggle") }, icon("mdi:power"));
+    const idle = h(
+      "ha-icon-button-toggle",
+      {
+        label: this._t("look_nothing"),
+        title: this._t("look_nothing"),
+        onclick: () => {
+          look.mode = look.mode === "unchanged" ? lit.mode : "unchanged";
+          changed();
+          update();
+        },
+      },
+      icon(ICONS.look.unchanged),
+    );
+    const buttons = h(
+      "ha-icon-button-group",
+      {},
+      power,
+      idle,
+      controls.length > 1 && h("div", { class: "separator" }),
+      ...(controls.length > 1
+        ? [
+            abilities.brightness && toggle("brightness", this._hass.formatEntityAttributeName?.(stateObj(), "brightness") ?? this._t("control.brightness"), icon("mdi:brightness-6")),
+            abilities.color && toggle("color", localize("color"), h("span", { class: "wheel color" })),
+            abilities.temperature && toggle("color_temp", localize("color_temp"), h("span", { class: "wheel color-temp" })),
+          ]
+        : []),
+    );
+
+    // Keep, for the part of the light the slider or wheel above it sets.
+    const keep = h("ha-filter-chip", {
+      onclick: () => {
+        if (control === "brightness") look.brightness = look.brightness === null ? lit.brightness : null;
+        else look.mode = look.mode !== "keep" ? "keep" : control === "color" ? "color" : "white";
+        changed();
+        update();
       },
     });
-  }
-
-  _offsetField(anchor) {
-    return h(
-      "label",
-      { class: "fld" },
-      this._t("offset"),
-      h("input", {
-        type: "number",
-        min: -720,
-        max: 720,
-        step: SNAP,
-        value: anchor.offset ?? 0,
-        onchange: (e) => {
-          anchor.offset = Math.max(-720, Math.min(720, Math.round(Number(e.target.value) || 0)));
-          this._changed();
-        },
-      })
+    const favorite = (abilities.color || abilities.temperature) && favorites.length && h("ha-more-info-light-favorite-colors");
+    if (favorite) favorite.entry = { entity_id: entityId, options: { light: { favorite_colors: favorites } } };
+    const box = h(
+      "div",
+      { class: "real-light" },
+      state,
+      hint,
+      h("div", { class: "lp-fold" }, h("div", { class: "lp-main-box" }, main, controls.length ? keep : null)),
+      buttons,
+      favorite && h("div", { class: "lp-fold" }, h("div", {}, favorite)),
     );
-  }
+    box.addEventListener("context-request", (event) => {
+      if (event.context !== "hassApi") return;
+      event.stopPropagation();
+      event.callback(hassApi);
+    });
+    // Favorites belong to real lights, so they can't be edited here.
+    box.addEventListener("toggle-edit-mode", (event) => event.stopPropagation());
 
-  _startFields(bar, redraw) {
-    const { start } = bar;
-    const fields = [
-      this._select_(
-        this._fieldLabel(ICONS.start[start.type], this._t("starts")),
-        start.type,
-        this._options_("start", ["time", "sunset", "sunrise", "sun_elevation"]),
-        (value) => {
-          const at = this._span(bar)[0];
-          start.type = value;
-          start.offset = 0;
-          start.time = value === "time" ? toClock(at) : null;
-          if (value === "sun_elevation" && start.elevation === null) start.elevation = 12;
-          redraw();
-        }
-      ),
-    ];
-    if (start.type === "sun_elevation") {
-      fields.push(
-        h(
-          "label",
-          { class: "fld" },
-          this._t("sun_below"),
-          h("input", {
-            type: "number",
-            min: -20,
-            max: 80,
-            step: 0.5,
-            value: start.elevation ?? "",
-            onchange: (e) => {
-              start.elevation = e.target.value === "" ? null : Number(e.target.value);
-              this._changed();
-            },
-          })
-        )
-      );
-    } else if (start.type !== "time") {
-      fields.push(this._offsetField(start));
-    }
-    fields.push(
-      h(
-        "label",
-        { class: "fld" },
-        this._t(start.type === "time" ? "time" : "not_before"),
-        this._clockInput(start.time, (value) => (start.time = value))
-      )
-    );
-    return fields;
-  }
-
-  _endFields(bar, redraw) {
-    const { end } = bar;
-    return [
-      this._select_(
-        this._fieldLabel(ICONS.start[end.type], this._t("ends")),
-        end.type,
-        this._options_("end", ["time", "sunset", "sunrise"]),
-        (value) => {
-          const at = this._span(bar)[1];
-          end.type = value;
-          end.offset = 0;
-          end.time = value === "time" ? toClock(at) : null;
-          redraw();
-        }
-      ),
-      end.type === "time"
-        ? h("label", { class: "fld" }, this._t("time"), this._clockInput(end.time, (value) => (end.time = value)))
-        : this._offsetField(end),
-    ];
-  }
-
-  // Without a look to adjust (scenes, switches), a time window always turns on.
-  _actionFields(bar, scene, redraw) {
-    const fields = [];
-    const set = (key) => (value) => {
-      bar[key] = value;
-      redraw();
-    };
-    const lookDecides = bar.look.mode !== "off" && bar.look.mode !== "unchanged";
-    if (!scene && lookDecides) {
-      fields.push(
-        this._select_(
-          this._fieldLabel(ICONS.at_start[bar.at_start], this._t("at_start")),
-          bar.at_start,
-          this._options_("at_start", ["turn_on", "adjust"]),
-          set("at_start")
-        )
-      );
-    }
-    if (bar.look.mode !== "unchanged") {
-      fields.push(
-        this._select_(
-          ICONS.at_end[bar.at_end] ? this._fieldLabel(ICONS.at_end[bar.at_end], this._t("at_end")) : this._t("at_end"),
-          bar.at_end,
-          this._options_("at_end", ["turn_off", "restore", "nothing"]),
-          set("at_end")
-        )
-      );
-    }
-    return fields;
-  }
-
-  _lookEditor(bar, switches = false) {
-    const look = bar.look;
-    const body = h("div", { class: "look" });
     const draw = () => {
-      const children = [this._lookModes(look, switches)];
-      if (!switches && look.mode !== "off" && look.mode !== "unchanged") {
-        if (look.mode !== "keep") children.push(this._swatches(look, draw));
-        if (look.mode === "white") children.push(this._temperatureField(look));
-        if (look.mode === "color") children.push(this._colorWheel(look));
-        children.push(...this._brightnessFields(look, draw));
+      const element = document.createElement(mains[control ?? "toggle"]);
+      element.stateObj = stateObj();
+      fill(main, element);
+    };
+    const update = () => {
+      const nothing = look.mode === "unchanged";
+      const off = look.mode === "off";
+      const current = stateObj();
+      main.firstChild.stateObj = current;
+      if (favorite) favorite.stateObj = current;
+      if (off) fill(state, this._hass.formatEntityState?.(current) ?? this._t("off"));
+      else if (nothing) fill(state, this._t("look_nothing"));
+      else if (current.attributes.brightness != null) fill(state, this._hass.formatEntityAttributeValue?.(current, "brightness") ?? `${look.brightness} %`);
+      else fill(state, this._hass.formatEntityState?.(current) ?? "");
+      fill(hint, nothing ? this._t("unchanged_hint") : null);
+      box.classList.toggle("idle", nothing);
+      for (const fold of box.querySelectorAll(".lp-fold > div")) fold.inert = nothing;
+      idle.selected = nothing;
+      for (const [value, button] of toggles) {
+        button.selected = value === control;
+        button.disabled = off || nothing;
       }
-      body.replaceChildren(...children);
+      const kept = control === "brightness" ? look.brightness === null : look.mode === "keep";
+      // Right under the slider or wheel, so it says only what it does; what it keeps is in its tooltip.
+      keep.label = this._t("keep_as_is");
+      keep.title = this._t(control === "brightness" ? "keep_brightness" : "keep_color");
+      keep.selected = kept && !off;
+      keep.disabled = off || nothing;
     };
     draw();
-    return body;
+    update();
+    return box;
   }
 
-  _lookModes(look, switches = false) {
-    const modes = switches ? ["keep", "off", "unchanged"] : ["keep", "white", "color", "off", "unchanged"];
-    const lit = (mode) => mode !== "off" && mode !== "unchanged";
-    return h(
-      "div",
-      { class: "modes" },
-      modes.map((mode) =>
-        h(
-          "button",
-          {
-            "aria-pressed": String(switches && lit(mode) ? lit(look.mode) : look.mode === mode),
-            onclick: () => {
-              look.mode = mode;
-              if (switches && mode === "keep") look.brightness = null;
-              this._renderDetail();
-              this._changed();
-            },
-          },
-          switches && mode === "keep" ? this._t("on") : this._t(`look_mode.${mode}`)
-        )
-      )
+  // The favorite colors saved on the row's lights, as their dialogs show them; without any, Home Assistant's own
+  // choice for a light that can do what the row's lights can.
+  async _favoriteColors(row, abilities) {
+    const members = this._preview?.flows?.[this._current?.id]?.rows?.[row.id] ?? [];
+    const entries = await Promise.all(
+      members
+        .filter((member) => member.id.startsWith("light."))
+        .slice(0, 10)
+        .map((member) => this._hass.callWS({ type: "config/entity_registry/get", entity_id: member.id }).catch(() => null)),
     );
+    const saved = new Map();
+    for (const color of entries.flatMap((entry) => entry?.options?.light?.favorite_colors ?? [])) saved.set(JSON.stringify(color), color);
+    if (saved.size) return [...saved.values()].slice(0, 12);
+    const whites = abilities.temperature ? [2000, 3500, 5000, 6500].map((kelvin) => ({ color_temp_kelvin: kelvin })) : [];
+    const colors = abilities.color ? DEFAULT_FAVORITE_COLORS.map((rgb) => ({ rgb_color: rgb })) : [];
+    return [...whites, ...colors];
   }
 
-  _swatches(look, draw) {
-    return h(
-      "div",
-      { class: "swatches" },
-      PRESETS.map(([key, preset]) => {
-        const [background] = lookColors({ ...newLook(), ...preset });
-        return h("button", {
-          "aria-label": this._t(key),
-          title: this._t(key),
-          style: `background:${background}`,
-          onclick: () => {
-            Object.assign(look, preset);
-            draw();
-            this._changed();
-          },
-        });
-      })
-    );
-  }
-
-  _temperatureField(look) {
-    const value = h("span", {}, `${look.kelvin} K`);
-    const setKelvin = (kelvin) => {
-      look.kelvin = kelvin;
-      value.textContent = `${kelvin} K`;
-      this._changed();
-    };
-    const clamped = Math.min(6500, Math.max(2000, look.kelvin));
-    let slider;
-    if (customElements.get("ha-selector")) {
-      slider = document.createElement("ha-selector");
-      slider.hass = this._hass;
-      slider.selector = { color_temp: { unit: "kelvin", min: 2000, max: 6500 } };
-      slider.value = clamped;
-      slider.addEventListener("value-changed", (e) => setKelvin(Number(e.detail.value)));
-    } else {
-      slider = h("input", {
-        type: "range",
-        min: 2000,
-        max: 6500,
-        step: 50,
-        value: clamped,
-        oninput: (e) => setKelvin(Number(e.target.value)),
-      });
-    }
-    return h("div", { class: "fld" }, h("span", {}, `${this._t("temperature")} `, value), slider);
-  }
-
-  _brightnessFields(look, draw) {
-    const fields = [
-      h(
-        "label",
-        { class: "check" },
-        h("input", {
-          type: "checkbox",
-          checked: look.brightness !== null,
-          onchange: (e) => {
-            look.brightness = e.target.checked ? 80 : null;
-            draw();
-            this._changed();
-          },
-        }),
-        this._t("set_brightness")
-      ),
-    ];
-    if (look.brightness === null) return fields;
-    const percent = h("span", {}, `${look.brightness}%`);
-    fields.push(
-      h(
-        "label",
-        { class: "fld" },
-        h("span", {}, `${this._t("brightness")} `, percent),
-        h("input", {
-          type: "range",
-          min: 1,
-          max: 100,
-          step: 1,
-          value: look.brightness,
-          oninput: (e) => {
-            look.brightness = Number(e.target.value);
-            percent.textContent = `${look.brightness}%`;
-            this._changed();
-          },
-        })
-      )
-    );
-    return fields;
-  }
-
-  _colorWheel(look) {
-    const dot = h("i");
-    const set = (hue, saturation) => {
-      look.rgb = hsToRgb(hue, saturation);
-      place();
-      this._changed();
-    };
-    const pick = (event) => {
-      const box = wheel.getBoundingClientRect();
-      const x = ((event.clientX - box.left) / box.width) * 2 - 1;
-      const y = ((event.clientY - box.top) / box.height) * 2 - 1;
-      set(mod((Math.atan2(y, x) * 180) / Math.PI, 360), Math.min(1, Math.hypot(x, y)));
-    };
-    const wheel = h(
-      "div",
-      {
-        class: "wheel",
-        tabindex: 0,
-        role: "slider",
-        "aria-label": this._t("color"),
-        onpointerdown: (e) => {
-          wheel.setPointerCapture(e.pointerId);
-          pick(e);
-        },
-        onpointermove: (e) => {
-          if (wheel.hasPointerCapture(e.pointerId)) pick(e);
-        },
-        onkeydown: (e) => {
-          const [hue, saturation] = rgbToHs(look.rgb);
-          const turn = { ArrowLeft: -5, ArrowRight: 5 }[e.key] ?? 0;
-          const fade = { ArrowDown: -0.05, ArrowUp: 0.05 }[e.key] ?? 0;
-          if (!turn && !fade) return;
-          e.preventDefault();
-          set(mod(hue + turn, 360), Math.max(0, Math.min(1, saturation + fade)));
-        },
-      },
-      dot
-    );
-    const place = () => {
-      const [hue, saturation] = rgbToHs(look.rgb);
-      const angle = (hue * Math.PI) / 180;
-      const left = 50 + 50 * saturation * Math.cos(angle);
-      const top = 50 + 50 * saturation * Math.sin(angle);
-      dot.style.cssText = `left:${left}%;top:${top}%;background:rgb(${look.rgb.join(",")})`;
-    };
-    place();
-    return wheel;
-  }
-
-  // Arrival preview
-
-  _buildPreviewControls() {
-    this._previewResult = h("div");
-    this._pvTimeInput = h("input", {
-      type: "time",
-      value: this._pvTime,
-      onchange: (e) => {
-        if (!e.target.value) return;
-        this._pvTime = e.target.value;
-        this._syncSimulation();
-        this._requestPreview();
-      },
-    });
-    this._pvSlider = h("input", {
-      type: "range",
-      class: "sim-slider",
-      min: 0,
-      max: DAY - 1,
-      step: 1,
-      "aria-label": this._t("at"),
-      oninput: (e) => {
-        this._pvTime = toClock(Number(e.target.value));
-        this._pvTimeInput.value = this._pvTime;
-        this._syncSimulation(true);
-        this._requestPreview();
-      },
-    });
-    this._pvDayButtons = this._dayNames.map((name, index) =>
-      h("button", { type: "button", onclick: () => this._setSimulation(index, this._pvTime) }, name)
-    );
-    this._previewEl.replaceChildren(
-      h("div", { class: "sec", style: "margin-top:0" }, this._t("simulation")),
-      h(
-        "div",
-        { class: "sim-head" },
-        h("div", { class: "fld" }, this._t("day"), h("div", { class: "days" }, this._pvDayButtons)),
-        h(
-          "div",
-          { class: "sim-time" },
-          h("label", { class: "fld" }, this._t("time"), this._pvTimeInput),
-          h(
-            "button",
-            {
-              type: "button",
-              onclick: () => {
-                const now = new Date();
-                this._setSimulation((now.getDay() + 6) % 7, clockOf(now));
-              },
-            },
-            this._t("now")
-          )
-        )
-      ),
-      this._pvSlider,
-      this._previewResult
-    );
-    this._syncSimulation();
-  }
-
-  _setSimulation(day, time) {
-    this._pvDay = day;
-    this._pvTime = time;
-    this._pvTimeInput.value = time;
-    this._syncSimulation();
-    this._renderFlows();
-    this._requestPreview();
-  }
-
-  _syncSimulation(fromSlider = false) {
-    const minutes = toMinutes(this._pvTime);
-    const position = this._relative(minutes, this._axis ?? 0);
-    if (!fromSlider && this._pvSlider) this._pvSlider.value = minutes;
-    this._pvSlider?.style.setProperty("--pos", `${(minutes / DAY) * 100}%`);
-    this._pvDayButtons?.forEach((button, index) => button.setAttribute("aria-pressed", String(index === this._pvDay)));
-    for (const line of this._simEls ?? []) {
-      line.style.left = `${(position / DAY) * 100}%`;
-    }
-  }
-
-  _renderPreviewResult() {
-    const result = this._preview;
-    if (!result) return;
-    if (!result.lights.length && !result.scenes.length) {
-      this._previewResult.replaceChildren(h("p", { class: "muted" }, this._t("no_lights")));
-      return;
-    }
-    const tiles = result.lights.map((light) => {
-      const { action } = light;
-      const off = action?.kind === "off";
-      const plain = isSwitch(light.id);
-      let tint = "var(--secondary-text-color)";
-      if (action && !off) {
-        tint = plain || action.mode === "keep" ? "var(--state-light-active-color, var(--primary-color))" : lookColors(action)[0];
-      }
-      const { primary, secondary } = this._entityParts(light.id);
-      let state = this._t("unchanged");
-      let shown = off ? this._t("off") : action && this._lookLabel(action);
-      if (action && !off && plain) shown = this._t("on");
-      if (action) state = `${shown} · ${light.flow.trim() || this._t("unnamed")}`;
-      let badge = off ? "mdi:lightbulb-off-outline" : action ? "mdi:lightbulb-on" : "mdi:lightbulb-outline";
-      if (plain) badge = off ? "mdi:toggle-switch-off-outline" : action ? "mdi:toggle-switch" : "mdi:toggle-switch-outline";
-      return h(
-        "div",
-        { class: "sim-tile" },
-        h(
-          "span",
-          { class: "sim-badge", style: `--tint:${tint}` },
-          icon(badge)
-        ),
-        h(
-          "span",
-          { class: "sim-text" },
-          h("span", {}, primary),
-          secondary ? h("small", {}, secondary) : null,
-          h("small", {}, state)
-        )
-      );
-    });
-    const children = [h("div", { class: "sim-tiles" }, tiles)];
-    if (result.scenes.length) {
-      const scenes = this._list(result.scenes.map((s) => this._entityLabel(s.id)));
-      children.push(h("p", { class: "muted" }, this._t("also_activated", { scenes })));
-    }
-    this._previewResult.replaceChildren(...children);
+  // Home Assistant loads its dialog content for lights, and the color wheel with it, when that dialog first opens.
+  // Showing that content once, out of sight, for a light that doesn't exist, loads it.
+  _loadLightDialog() {
+    if (customElements.get("more-info-light")) return Promise.resolve(true);
+    this._lightDialogLoad ??= (async () => {
+      if (!customElements.get("more-info-content")) return false;
+      const content = document.createElement("more-info-content");
+      const holder = h("div", { hidden: true, "aria-hidden": "true" }, content);
+      this.shadowRoot.append(holder);
+      content.hass = this._hass;
+      content.stateObj = {
+        entity_id: "light.light_planner_preview",
+        state: "off",
+        attributes: { supported_color_modes: ["hs"], friendly_name: "" },
+        context: { id: "", parent_id: null, user_id: null },
+        last_changed: "",
+        last_updated: "",
+      };
+      const timeout = new Promise((resolve) => setTimeout(() => resolve(false), 10000));
+      const loaded = await Promise.race([customElements.whenDefined("more-info-light").then(() => true), timeout]);
+      holder.remove();
+      return loaded;
+    })();
+    return this._lightDialogLoad;
   }
 }
 

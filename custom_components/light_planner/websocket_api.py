@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Iterator
 from datetime import time
 from typing import Any
 
@@ -33,12 +34,13 @@ def _engine(hass: HomeAssistant) -> Engine:
     return hass.data[DOMAIN]
 
 
-def _by_name(items: list[dict[str, str]]) -> list[dict[str, str]]:
+def _by_name(pairs: Iterable[tuple[str, str]]) -> list[dict[str, str]]:
+    items = [{"id": id_, "name": name} for id_, name in pairs]
     return sorted(items, key=lambda item: item["name"].casefold())
 
 
 def _states(hass: HomeAssistant, domain: str) -> list[dict[str, str]]:
-    return _by_name([{"id": s.entity_id, "name": s.name} for s in hass.states.async_all(domain)])
+    return _by_name((state.entity_id, state.name) for state in hass.states.async_all(domain))
 
 
 @websocket_api.websocket_command({vol.Required("type"): f"{DOMAIN}/options"})
@@ -51,14 +53,9 @@ def ws_options(hass: HomeAssistant, connection: Any, msg: dict[str, Any]) -> Non
             "light": _states(hass, "light"),
             "scene": _states(hass, "scene"),
             "person": _states(hass, "person"),
-            "area": _by_name(
-                [{"id": a.id, "name": a.name} for a in ar.async_get(hass).async_list_areas()]
-            ),
+            "area": _by_name((area.id, area.name) for area in ar.async_get(hass).async_list_areas()),
             "label": _by_name(
-                [
-                    {"id": label.label_id, "name": label.name}
-                    for label in lr.async_get(hass).async_list_labels()
-                ]
+                (label.label_id, label.name) for label in lr.async_get(hass).async_list_labels()
             ),
         },
     )
@@ -107,10 +104,7 @@ async def ws_delete(hass: HomeAssistant, connection: Any, msg: dict[str, Any]) -
 
 
 @websocket_api.websocket_command(
-    {
-        vol.Required("type"): f"{DOMAIN}/apply_now",
-        vol.Required("flow"): dict,
-    }
+    {vol.Required("type"): f"{DOMAIN}/apply_now", vol.Required("flow"): dict}
 )
 @websocket_api.require_admin
 @websocket_api.async_response
@@ -143,15 +137,18 @@ async def ws_clear_manual(hass: HomeAssistant, connection: Any, msg: dict[str, A
 @callback
 def ws_preview(hass: HomeAssistant, connection: Any, msg: dict[str, Any]) -> None:
     """Works on unsaved drafts; a draft that can't be parsed yet is just left out."""
-    flows = []
-    for raw in msg["flows"]:
-        try:
-            flows.append(Flow.from_dict(FLOW_SCHEMA(raw)))
-        except vol.Invalid:
-            continue
     try:
         clock = time.fromisoformat(msg["time"])
     except ValueError:
         connection.send_error(msg["id"], "invalid", "Pick a time.")
         return
+    flows = list(_drafts(msg["flows"]))
     connection.send_result(msg["id"], _engine(hass).preview(flows, msg["weekday"], clock))
+
+
+def _drafts(raws: Iterable[dict[str, Any]]) -> Iterator[Flow]:
+    for raw in raws:
+        try:
+            yield Flow.from_dict(FLOW_SCHEMA(raw))
+        except vol.Invalid:
+            continue

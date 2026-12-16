@@ -12,6 +12,7 @@ from custom_components.light_planner.schedule import (
     Look,
     Row,
     active_window,
+    day_events,
     day_segments,
     decide,
     events_between,
@@ -425,3 +426,45 @@ def test_manual_counts_while_recent_or_during_the_run() -> None:
 
 def test_manual_never_counts_without_the_flag() -> None:
     assert not manual_counts(make(), at(18), at(18, 1), env())
+
+
+def test_day_events_cover_exactly_that_day() -> None:
+    overnight = make(end="06:00")
+    events = day_events([overnight], MONDAY, env())
+    assert [(e.kind, e.moment) for e in events] == [("end", at(6)), ("start", at(18))]
+    midnight = make(at="00:00", end="01:00")
+    assert [e.moment for e in day_events([midnight], MONDAY, env())] == [at(0), at(1)]
+
+
+def test_day_events_skip_disabled_flows_and_other_days() -> None:
+    assert day_events([make(enabled=False)], MONDAY, env()) == []
+    assert day_events([make(days=[1])], MONDAY, env()) == []
+
+
+def presence_flow(condition: str, person: str | None = None) -> Flow:
+    return Flow.from_dict(
+        FLOW_SCHEMA(
+            {"id": "p", "name": "p", "days": [0], "condition": condition, "person": person, "rows": []}
+        )
+    )
+
+
+def test_presence_conditions() -> None:
+    nobody, one, both = {"a": False, "b": False}, {"a": True, "b": False}, {"a": True, "b": True}
+    assert presence_flow("always").present(nobody)
+    assert presence_flow("anyone_home").present(one) and not presence_flow("anyone_home").present(nobody)
+    assert presence_flow("everyone_home").present(both) and not presence_flow("everyone_home").present(one)
+    assert not presence_flow("everyone_home").present({})
+    assert presence_flow("nobody_home").present(nobody) and not presence_flow("nobody_home").present(one)
+    assert presence_flow("person", "a").present(one) and not presence_flow("person", "b").present(one)
+    assert not presence_flow("person").present(both)
+
+
+def test_arrival_is_the_condition_becoming_true() -> None:
+    nobody, one, both = {"a": False, "b": False}, {"a": True, "b": False}, {"a": True, "b": True}
+    assert presence_flow("always").arrival(nobody, one)
+    assert not presence_flow("always").arrival(one, both)
+    assert presence_flow("everyone_home").arrival(one, both)
+    assert presence_flow("nobody_home").arrival(one, nobody)
+    assert presence_flow("person", "b").arrival(one, both)
+    assert not presence_flow("person", "a").arrival(one, both)

@@ -880,6 +880,19 @@ async def test_preview_on_unsaved_drafts(hass, client) -> None:
     assert result["flows"]["long"]["rows"]["long-0"] == [{"id": "light.a", "name": "a"}]
 
 
+async def test_preview_lists_what_happens_when(hass, client) -> None:
+    late = flow("late", at="23:00", end="23:30")
+    agenda = (await preview(client, flow(), late, flow("off", enabled=False)))["agenda"]
+    assert [(item["at"], item["kind"], item["flow"], item.get("handover")) for item in agenda] == [
+        ("18:00", "start", "s", None),
+        ("23:00", "end", "s", True),
+        ("23:00", "start", "late", None),
+        ("23:30", "end", "late", False),
+    ]
+    assert agenda[0]["row"] == "s-0"
+    assert agenda[0]["bar"] == "s-0-0"
+
+
 async def test_preview_gives_the_sun_of_that_day(hass, client) -> None:
     sun = (await preview(client))["sun"]
     assert (sun["sunset"], sun["sunrise"]) == (17.0, 7.0)
